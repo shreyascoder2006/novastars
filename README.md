@@ -275,3 +275,20 @@ flowchart LR
 * The 3D landing scene pauses its render loop when scrolled out of view and caps its quality tier, so it holds about 60 fps on an integrated GPU.
 
 More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+---
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Web app | Next.js 16 (app router, Turbopack), React 19, TypeScript, Tailwind CSS 4 |
+| 3D and motion | Three.js through React Three Fiber, drei and postprocessing; motion; GSAP; Lenis |
+| Charts and maps | Recharts, custom SVG charts, Leaflet with react-leaflet |
+| State | Zustand |
+| Vision | Tesseract.js (OCR) |
+| API | FastAPI, Pydantic, SQLAlchemy, Alembic, SQLite (default) or Postgres |
+| Optimisation | SciPy `linprog` with HiGHS |
+| ML | LightGBM, scikit-learn, pandas; PyTorch, sentence-transformers and FAISS for retraining |
+| Tests | pytest, Node test runner, Playwright, ESLint, `tsc` |
+| CI | GitHub Actions (API job and web job) |
