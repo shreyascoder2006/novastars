@@ -69,3 +69,59 @@ The flow it supports is simple: **cut the waste first, then cut the carbon in th
 4. **Plan the city.** Roll it up per cluster and size one shared plant per district.
 
 Press **Ctrl+K** anywhere to jump to any page.
+
+---
+
+## Prototype screenshots
+
+All screenshots below are from the running prototype (local build, 1440×900 desktop and 390×844 mobile). Factory data is synthetic and labelled as such in the app. To regenerate them, start the app and run `node scripts/capture-screenshots.cjs`.
+
+### Landing
+
+| Hero with the live 3D city | Four scales, one platform |
+|---|---|
+| <img src="docs/screenshots/01-landing.jpg" alt="Landing hero with a 3D city of factories, solar roofs and power lines" /> | <img src="docs/screenshots/02-landing-scales.jpg" alt="Landing section: City, Grid, Carbon and Plant cards with links" /> |
+| **How the energy flows** | **Mobile** |
+| <img src="docs/screenshots/03-landing-flow.jpg" alt="Four steps: measure the plant, optimise the microgrid, account for carbon, plan the city" /> | <img src="docs/screenshots/20-mobile-landing.jpg" alt="Landing page on a phone" width="300" /> |
+
+### City: clusters as districts
+
+<img src="docs/screenshots/04-city.jpg" alt="City view: emissions, Scope 2 share, microgrid potential and bill savings, with a map of Gujarat clusters and sliders to size a shared plant per cluster" width="100%" />
+
+| Regulator rollup | CO₂ exchange |
+|---|---|
+| <img src="docs/screenshots/13-regulator.jpg" alt="Regulator rollup: clusters ranked by avoidable CO2e on a bubble map, with a slider to scale the result across Gujarat" /> | <img src="docs/screenshots/14-co2-exchange.jpg" alt="CO2 exchange: suppliers of captured CO2, an offtake network on a map and an exchange proposal" /> |
+
+### Grid: the microgrid optimiser
+
+| Plant, equipment and headline results | One day, 96 decisions |
+|---|---|
+| <img src="docs/screenshots/05-grid.jpg" alt="Microgrid optimiser: load source, solar and battery sliders, savings per day, CO2e avoided, peak demand and optimiser versus rule-based" /> | <img src="docs/screenshots/06-grid-dispatch.jpg" alt="Dispatch chart for one day in 15-minute steps: solar, battery discharge, grid import and plant load, battery state of charge, and a scorecard of four controllers" /> |
+
+<img src="docs/screenshots/18-energy.jpg" alt="Plant energy: a Sankey of 923 kWh a day from grid to production, utilities and building, with idle running and compressed-air leaks highlighted and priced" width="100%" />
+
+### Carbon: ledger, hotspots and action plan
+
+| Scope 1 and 2 ledger | Costed action plan |
+|---|---|
+| <img src="docs/screenshots/07-ledger.jpg" alt="Carbon ledger: total, Scope 1, Scope 2 and intensity, a month-by-month stacked bar chart and emissions by fuel with factors" /> | <img src="docs/screenshots/12-action-plan.jpg" alt="Costed action plan in 30-day, 90-day and 6 to 12 month phases with capex, saving, CO2 cut and payback per action" /> |
+
+**Hotspots with a 3D factory twin.** Each factory is drawn as a schematic twin whose machines are coloured by how far they run from their sector benchmark (red hotspot, amber elevated, green on benchmark). Click a machine to see its diagnosis.
+
+| Ceramics (Morbi) | Chemicals (Vapi) |
+|---|---|
+| <img src="docs/screenshots/08-hotspots-ceramics.jpg" alt="Ceramics factory twin: roller kiln, spray dryer, compressor house, effluent treatment plant and glazing line" /> | <img src="docs/screenshots/09-hotspots-chemicals.jpg" alt="Chemicals factory twin: steam boiler, reactor heating, distillation column, effluent treatment plant and compressor house" /> |
+| **Textiles (Surat)** | **Engineering (Rajkot)** |
+| <img src="docs/screenshots/10-hotspots-textiles.jpg" alt="Textiles factory twin: thermic fluid heater, stenter, dyeing line, effluent treatment plant and compressor house" /> | <img src="docs/screenshots/11-hotspots-engineering.jpg" alt="Engineering factory twin: induction furnace, heat treatment, compressor house, effluent and slag yard and sand drying" /> |
+
+### Plant: the shop floor
+
+<img src="docs/screenshots/15-plant-floor.jpg" alt="3D plant floor with six machines, labels and status, and one machine carrying an inspection tag" width="100%" />
+
+| Digital twin with failure replay | Explainable diagnosis |
+|---|---|
+| <img src="docs/screenshots/16-digital-twin.jpg" alt="CNC-04 digital twin with exterior, x-ray, exploded and thermal views, failure scenarios and live engine channels" /> | <img src="docs/screenshots/17-diagnosis.jpg" alt="Ten-step diagnosis pipeline for a spindle bearing, a time-to-alarm chart and the scripted agents' investigation log" /> |
+
+### One interface
+
+<img src="docs/screenshots/19-command-palette.jpg" alt="Command palette open over the city page, filtered to carbon pages" width="100%" />
