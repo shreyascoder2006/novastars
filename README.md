@@ -292,3 +292,33 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | ML | LightGBM, scikit-learn, pandas; PyTorch, sentence-transformers and FAISS for retraining |
 | Tests | pytest, Node test runner, Playwright, ESLint, `tsc` |
 | CI | GitHub Actions (API job and web job) |
+
+---
+
+## API reference
+
+Interactive docs run at `http://127.0.0.1:8811/docs` when the API is up. From the web app, call the same paths under `/core/` instead of `/api/`.
+
+| Area | Endpoints |
+|---|---|
+| **Microgrid** | `POST /api/microgrid/simulate` · `GET /api/microgrid/source` · `GET /api/microgrid/defaults` |
+| **City** | `GET /api/city/overview` · `GET /api/scale-projection` |
+| **Carbon** | `GET /api/carbon/factories/{id}/ledger` · `GET /api/emission-factors` |
+| **Factories** | `GET /api/factories` · `GET /api/factories/summary` · `GET /api/factories/{id}` · `POST /api/factories` · `POST /api/factories/{id}/recompute` · `POST /api/factories/{id}/activity` |
+| **Factory analysis** | `GET /api/factories/{id}/emissions` · `.../equipment` · `.../anomalies` · `.../benchmark` · `.../recommendations` · `.../diagnosis/{anomaly_id}` · `.../symbiosis-matches` · `.../brsr-report` |
+| **Clusters** | `GET /api/clusters` · `GET /api/clusters/{id}/factories` · `GET /api/symbiosis/network` |
+| **Explainer** | `POST /api/factories/ask` · `POST /api/factories/ask/stream` · `POST /api/factories/{id}/ask` |
+| **Consent** | `GET /api/consent-ledger` · `PATCH /api/factories/{id}/consent` |
+| **Business** | `GET /api/organizations` · `POST /api/organizations` · `PATCH /api/organizations/{id}/tier` · `POST /api/organizations/{id}/api-keys` · `PATCH /api/factories/{id}/organization` · `GET /api/usage` · `POST /api/usage/track` · `GET /api/vendors` · `GET /api/interventions` |
+| **Public API** | `GET /api/public/v1/factories/{id}` |
+| **ML** | `GET /api/ml/status` |
+
+Example:
+
+```bash
+curl -X POST http://127.0.0.1:8811/api/microgrid/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"source": {"type": "demo_plant"}, "solar_kwp": 55, "battery_kwh": 111, "battery_kw": 37}'
+```
+
+Use `{"type": "factory", "factory_id": "morbi-ceramics-01"}` for a seeded factory. Optional fields set the month, cloud factor, round-trip efficiency, battery wear, carbon price, demand charge, export rate and tariff blocks. The response (`hours`, `inputs`, `scenarios`, `deltas`, `source`, `indicative_annual`, `provenance`) carries the 96-step series and metrics for each controller, the deltas against grid only, an indicative annual figure and the sources behind every input. The full schema is in `/docs`.
