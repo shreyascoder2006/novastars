@@ -125,3 +125,63 @@ All screenshots below are from the running prototype (local build, 1440×900 des
 ### One interface
 
 <img src="docs/screenshots/19-command-palette.jpg" alt="Command palette open over the city page, filtered to carbon pages" width="100%" />
+
+---
+
+## Features in depth
+
+### City
+
+* **City map** (`/city`). Nine Gujarat industrial clusters drawn as districts on a Leaflet map. Circle area is total emissions; colour runs from coral (mostly fuel) to blue (mostly electricity). Two sliders size one shared solar and battery plant for every cluster at once, and each cluster card shows emissions, Scope 2 share, CO₂e avoided and bill savings.
+* **Privacy floor.** A cluster with fewer than three factories is shown without numbers (k-anonymity), in the map, the API and the regulator view.
+* **Regulator rollup** (`/regulator`). Where avoidable emissions concentrate, by cluster and sector, with a slider that scales the 120-factory result to 500 – 10,000 factories across Gujarat.
+* **CO₂ exchange** (`/co2-exchange`). A screening marketplace for captured process CO₂: suppliers, nearby users within 90 km drawn as an offtake network, and a proposal with flow, distance and estimated value. Marked as screening only; no deal is binding.
+* **Consultant portfolio** (`/portfolio`) and **consent ledger** (`/consent`). Every client factory through the same diagnostic engine, sortable by avoidable CO₂e or deviation, and a record of which factories agreed to share their data.
+
+### Grid
+
+* **Microgrid optimiser** (`/grid`). Pick the demo plant or any seeded factory, size solar, battery energy and battery power, set the demand charge and a price on carbon, and choose the day. The optimiser plans the day in 96 fifteen-minute steps and is scored against three simpler controllers on identical inputs (see [the optimiser](#the-microgrid-optimiser)).
+* **Plant energy** (`/energy`). A flowing Sankey of where the demo plant's 923 kWh a day goes, with idle running and compressed-air leaks priced in rupees a year, and a demand guard that shows how staggered restarts flatten the 15-minute peak.
+* **Rooftop solar planner** (`/growth`). Sizes an array on the real roof using PVGIS yield.
+
+### Carbon
+
+* **Carbon ledger** (`/ledger`). Monthly Scope 1 and Scope 2 for any factory, traced to each fuel and its cited emission factor, with intensity per tonne of output and a CSV export. It also shows how much of the footprint a site microgrid can reach and how much it cannot.
+* **Hotspots** (`/hotspots`). For each factory: annual CO₂e, energy, waste, circularity, hotspot count and a screening carbon-credit value. The process breakdown ranks machines by share of emissions, and the **3D factory twin** draws them.
+* **Simulator** (`/simulate`) and **action plan** (`/plan`). Choose interventions, see the cost, saving, CO₂ cut and payback, and get a phased plan (30-day quick wins, 90-day upgrades, 6 – 12 month capital projects) with owner, prerequisite and confidence for each action. Export as Markdown or print to PDF.
+* **BRSR report** (`/report/[factoryId]`). A decarbonisation report shaped for Business Responsibility and Sustainability Reporting.
+* **CO₂ per part** (`/carbon`). Carbon per machined part on the demo plant.
+
+#### The machines in the factory twin
+
+Every factory twin is built from its own process list. Across the 120 factories there are **15 machine types, drawn with 6 3D models**:
+
+| 3D model | Machine types it draws | Sectors |
+|---|---|---|
+| Kiln | Roller Kiln, Induction Furnace, Reactor Heating | Ceramics, Engineering, Chemicals |
+| Spray dryer | Spray Dryer, Stenter (Drying), Sand Drying | Ceramics, Textiles, Engineering |
+| Boiler | Steam Boiler, Thermic Fluid Heater / Boiler | Chemicals, Textiles |
+| Compressor house | Compressor House | All four |
+| Effluent plant | Effluent Treatment Plant, Effluent / Slag Yard | All four |
+| Process line | Glazing Line, Dyeing Line, Distillation Column, Heat Treatment | Ceramics, Textiles, Chemicals, Engineering |
+
+Each machine glows by severity and shows its share of emissions. The twin is labelled as a sector-typical schematic, not CAD.
+
+### Plant
+
+* **3D plant floor** (`/floor`). Six machines (four CNC machining centres, a lathe and a screw compressor) with live status, a heat map, a fly-through and click-to-fly into any machine.
+* **Digital twins** (`/twins/[machine]`). Four detailed twins (CNC-04, LATHE-05, COMP-06 and the PV-ROOF array) with exterior, x-ray, exploded and thermal views. Thirteen failure scenarios replay from first symptom to repair, and the evidence lights up the exact component.
+* **Signal processing** (`/signals`, `/live`). FFT, Hilbert envelope, band-pass filtering, STFT, kurtosis, crest factor and bearing defect frequencies, in TypeScript, in the browser and on the server. Works on simulated data, real CWRU bearing recordings, imported files or a phone's accelerometer.
+* **Explainable diagnosis** (`/diagnosis`). A ten-step pipeline (validate, operating state, features, baseline, score, hypotheses, evidence, risk, recommendation, feedback). Evidence strength is a score, never a fake probability. A time-to-alarm band is compared with the planned repair window.
+* **Repair economics** (`/maintenance`). Planned repair against breakdown, in rupees, with sensitivity.
+* **OEE, flow, jobs, alerts and andon** (`/oee`, `/flow`, `/jobs`, `/alerts`, `/andon`). OEE from a current clamp, a line model that finds the bottleneck, work orders, alerts and a shop-floor TV board.
+* **Visual inspection and nameplate OCR** (`/vision`, `/onboard`). Tesseract.js reads a machine nameplate photo to onboard it; classical vision screens parts.
+* **Personas.** Owner, Supervisor and Mistri (technician), each with its own permissions. The demo PINs are shown in the persona bar; production PINs come from environment variables.
+
+### Across the app
+
+* **Command palette** (Ctrl+K) to every page, grouped by Story, City, Grid, Carbon, Plant and Platform.
+* **Assistants.** *Ask* on the plant pages answers on the device, or through Claude when `ANTHROPIC_API_KEY` is set. *Ask JARVIS* on the cluster pages calls the API's explainer (below).
+* **Agent feed.** Scripted agents (signal analyst, diagnostic, machine specialist, energy, solar, risk, planner) narrate live engine values with links to the evidence. No language model is called and no number is invented.
+* **Story mode.** A self-running demo that walks the plant chapters.
+* **Languages.** The cluster pages switch between English, Gujarati and Hindi.
