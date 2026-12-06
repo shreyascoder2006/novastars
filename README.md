@@ -464,3 +464,17 @@ Not built yet:
 * A lighter factory-list endpoint (the cluster pages load about 1 MB on first visit).
 
 The full list is in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+---
+
+## Where it came from
+
+NovaStar joins two earlier projects into one product and adds the energy layer between them.
+
+| Source | What NovaStar takes |
+|---|---|
+| **Karkhana AI** ([vizsh/KarKhana-Build2036](https://github.com/vizsh/KarKhana-Build2036)) | The Next.js app shell and the plant workspaces: 3D floor, digital twins, signal processing, diagnosis, repair economics, OEE, energy, rooftop solar, the assistant and story mode. The demo plant's loads also feed the optimiser |
+| **Induscope** ([shreyascoder2006/gandhinagar_hackout](https://github.com/shreyascoder2006/gandhinagar_hackout)) | The cluster and carbon workspaces (hotspots with the 3D factory twin, simulator, action plan, regulator, portfolio, CO₂ exchange, consent, intake, BRSR report, public carbon API) and the FastAPI backend with its data, maths and ML |
+| **New in NovaStar** | The microgrid optimiser, cluster microgrid sizing, the city map, the carbon ledger, the 3D landing page, the "Night grid" design system and the unified navigation |
+
+How the merge was done is in [apps/web/NOVASTAR.md](apps/web/NOVASTAR.md).
