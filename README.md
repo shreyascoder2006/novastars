@@ -448,3 +448,19 @@ docs/                      architecture, provenance, roadmap, screenshots
 | Carbon | `#ff7a5c` | Emissions, Scope 1, hotspots |
 
 The tokens live in `apps/web/app/globals.css`. The plant pages and the cluster pages kept their own class names, which were remapped to the same palette, so the whole app shares one look.
+
+---
+
+## Roadmap
+
+Not built yet:
+
+* Feed live machine readings into `/grid` as an observed load, and use PVGIS yield in the optimiser.
+* One plant record and one sign-in across the plant and cluster pages; authentication on the API.
+* Real tariff orders, hourly grid intensity, multi-day optimisation, backup reserve and net-metering rules.
+* Scope 3 starter (materials and transport).
+* Peer-to-peer and virtual net metering across plants, to make the cluster microgrid legally real.
+* A pilot with real meters (the ESP32 firmware and a Modbus gateway).
+* A lighter factory-list endpoint (the cluster pages load about 1 MB on first visit).
+
+The full list is in [docs/ROADMAP.md](docs/ROADMAP.md).
