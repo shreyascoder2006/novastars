@@ -233,3 +233,45 @@ soc_end ≥ soc_start                           no borrowing from tomorrow
 | **Explainer** (JARVIS) | A tool-calling agent on a local Ollama model (`llama3.1:8b`) that answers questions by running the real optimiser and engines. Without Ollama it falls back to the same computation with templated wording | `ml/explainer.py` |
 | **Plant diagnosis** | Real DSP plus rule-weighted hypotheses, validated against published CWRU bearing data; an accuracy check runs in CI | `apps/web/lib/engine/` |
 | **Plant assistant** | Answers on the device; uses Claude when `ANTHROPIC_API_KEY` is set | `apps/web/app/api/ask/` |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B([Browser]) --> W
+
+    subgraph W["NovaStar web app · Next.js 16 · :3100"]
+        direction TB
+        P1["City · Grid · Carbon pages<br/>(nova/, induscope/)"]
+        P2["Plant workspaces<br/>(components/, lib/engine)"]
+        R1["/api/* route handlers<br/>plant store, ingest, alerts,<br/>work orders, records, assistant"]
+        R2["/core/* rewrite"]
+    end
+
+    R2 -->|"proxied, same origin"| A
+
+    subgraph A["FastAPI · :8811"]
+        direction TB
+        M["microgrid/<br/>LP dispatch, cluster sizing"]
+        C["routers/<br/>city, carbon, factories,<br/>clusters, consent, BRSR, explainer"]
+        E["engine/ · intelligence/<br/>Scope 1/2, hotspots,<br/>root cause, simulator"]
+        D[("SQLite or Postgres<br/>120 synthetic factories")]
+        ML["ml/<br/>benchmark, symbiosis, explainer"]
+    end
+
+    C --> E --> D
+    C --> M
+    C --> ML
+    R1 -.->|"optional"| PG[("Postgres<br/>DATABASE_URL")]
+    R1 -.->|"optional"| CL["Claude API"]
+    ML -.->|"optional"| OL["Ollama"]
+```
+
+* The browser never calls the API cross-origin: `next.config.ts` rewrites `/core/*` to `${API_ORIGIN}/api/*` (default `http://127.0.0.1:8811`).
+* The plant workspaces run on their own; the city, grid, carbon and cluster pages need the API.
+* Pages that depend on the browser (WebGL, Leaflet, localStorage) render on the client. Path-aware chrome sits inside `Suspense` so dynamic routes can stream.
+* The 3D landing scene pauses its render loop when scrolled out of view and caps its quality tier, so it holds about 60 fps on an integrated GPU.
+
+More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
