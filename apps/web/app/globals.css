@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+/*
+  NovaStar design tokens: "Night grid".
+  A dark, faintly green-black field; aurora green for clean energy and the primary action,
+  solar amber for generation and labels, sky blue for storage, coral for carbon and faults.
+  The original Karkhana token names are kept (graphite, brass, signal, paper) so every
+  plant screen picks up the new palette without being rewritten.
+*/
+:root {
+  /* surfaces */
+  --graphite: #0b1110;
+  --graphite-2: #111a18;
+  --graphite-3: #182220;
+  --steel: #2a3633;
+  --aluminium: #c6d4ce;
+  --aluminium-hi: #dde8e3;
+  --aluminium-lo: #a3b3ad;
+  --ink: #08100e;
+  --ink-soft: #3d4a46;
+  --brass: #e3ad4f; /* solar amber: kickers, labels, sunlight */
+  --brass-lo: #b4862f;
+  --paper: #e6efeb;
+  --paper-lo: #cfdcd6;
+
+  /* states */
+  --ok: #5fd39a;
+  --inspect: #f0a35e;
+  --stop: #f0705a;
+  --signal: #74e3c4; /* aurora */
+
+  /* text */
+  --fg: #e6efeb;
+  --fg-dim: #9db0a9;
+  --fg-faint: #6f807a;
+  --rule: rgb(230 239 235 / 0.12);
+
+  /* NovaStar energy palette */
+  --aurora: #3ee6b0;
+  --aurora-2: #22c7d8;
+  --solar: #f5b942;
+  --battery: #5ab8ff;
+  --grid: #9b8cff;
+  --carbon: #ff7a5c;
+
+  /* Induscope's tokens, mapped onto the same palette */
+  --color-bg: var(--graphite);
+  --color-panel: #0f1715;
+  --color-panel-2: #16201e;
+  --color-border: rgb(230 239 235 / 0.09);
+  --color-text: var(--fg);
+  --color-muted: var(--fg-dim);
+  --color-accent: var(--aurora);
+  --color-warn: #f5b942;
+  --color-crit: #ff6b55;
+}
+
+@theme inline {
+  --color-graphite: var(--graphite);
+  --color-graphite-2: var(--graphite-2);
+  --color-graphite-3: var(--graphite-3);
+  --color-steel: var(--steel);
+  --color-aluminium: var(--aluminium);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brass: var(--brass);
+  --color-paper: var(--paper);
+  --color-ok: var(--ok);
+  --color-inspect: var(--inspect);
+  --color-stop: var(--stop);
+  --color-signal: var(--signal);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
+  --color-aurora: var(--aurora);
+  --color-aurora-2: var(--aurora-2);
+  --color-solar: var(--solar);
+  --color-battery: var(--battery);
+  --color-gridline: var(--grid);
+  --color-carbon: var(--carbon);
+
+  --font-sans: var(--font-geist);
+  --font-headline: var(--font-geist);
+  --font-display: var(--font-barlow-condensed);
+  --font-mono: var(--font-geist-mono);
+  --font-deva: var(--font-mukta);
+}
+
+html {
+  background: var(--graphite);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--graphite);
+  color: var(--fg);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--aurora);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--signal);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel) transparent;
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Workspace canvas height below the top rail */
+.workspace {
+  height: calc(100dvh - 3.5rem);
+}
+
+/* Instrument panel: matte, for analytical content */
+.instrument {
+  background: #111a18;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+/* Range inputs */
+input[type="range"].machined {
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  width: 100%;
+}
+input[type="range"].machined::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--aurora) var(--p, 50%), #2a3633 var(--p, 50%));
+}
+input[type="range"].machined::-moz-range-track {
+  height: 3px;
+  background: #2a3633;
+}
+input[type="range"].machined::-moz-range-progress {
+  height: 3px;
+  background: var(--aurora);
+}
+input[type="range"].machined::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, #ffffff, #c6f5e4 60%, #7fdcbc);
+  box-shadow: 0 0 0 4px rgb(62 230 176 / 0.18), 0 2px 6px rgb(0 0 0 / 0.6);
+}
+input[type="range"].machined::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, #ffffff, #c6f5e4 60%, #7fdcbc);
+}
+
+/* ---------- Materials (used by the plant screens and 3D tags) ---------- */
+
+.mat-aluminium {
+  background-color: var(--aluminium);
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 38%, rgb(0 0 0 / 0.06) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.07) 0px,
+      rgb(255 255 255 / 0.07) 1px,
+      rgb(0 0 0 / 0.035) 1px,
+      rgb(0 0 0 / 0.035) 2px,
+      rgb(255 255 255 / 0) 2px,
+      rgb(255 255 255 / 0) 3px
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 1px 1px rgb(0 0 0 / 0.35),
+    0 10px 24px -10px rgb(0 0 0 / 0.6);
+  color: var(--ink);
+}
+
+.mat-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgb(40 90 70 / 0.06) 0.6px, transparent 0.7px),
+    linear-gradient(170deg, rgb(255 255 255 / 0.25), rgb(0 0 0 / 0.05));
+  background-size: 3px 3px, 100% 100%;
+  color: var(--ink);
+}
+
+.mat-board {
+  background-color: var(--graphite-2);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(0 0 0 / 0.12));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), inset 0 0 0 1px rgb(0 0 0 / 0.4);
+}
+
+.engraved {
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.55), 0 -0.5px 0 rgb(0 0 0 / 0.35);
+}
+
+.stamped {
+  color: var(--ink);
+  text-shadow: 0 0 0.4px rgb(8 16 14 / 0.5);
+}
+
+.rivet {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #f1f5f3 0%, #b4c2bc 45%, #67736f 100%);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.45), inset 0 -0.5px 0.5px rgb(0 0 0 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Glass HUD panel */
+.glass {
+  background: rgb(10 18 16 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+
+/* Landing: marquee */
+.marquee-row { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: inline-flex; width: max-content; animation: marquee 42s linear infinite; }
+.marquee-reverse { animation-direction: reverse; animation-duration: 60s; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Bento cell with depth */
+.bento-cell {
+  background: linear-gradient(165deg, #111a18 0%, #0b1110 100%);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 30px 60px -40px rgb(0 0 0 / 0.9);
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1), border-color 0.4s;
+}
+.bento-cell:hover { transform: translateY(-3px); border-color: rgb(62 230 176 / 0.25); }
+
+/* Film grain, very light */
+.landing::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Popover surface for menus and drawers */
+.surface-pop {
+  background: #0d1513;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.85);
+}
+
+/* ---------- NovaStar premium layer ---------- */
+
+/* Aurora wash behind a page: three soft light sources, fixed so content scrolls over it */
+.ns-aurora {
+  position: relative;
+  isolation: isolate;
+}
+.ns-aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 12% -8%, rgb(62 230 176 / 0.13), transparent 60%),
+    radial-gradient(48rem 26rem at 92% 2%, rgb(34 199 216 / 0.1), transparent 62%),
+    radial-gradient(40rem 22rem at 70% 110%, rgb(245 185 66 / 0.07), transparent 60%);
+}
+
+/* Blueprint grid, masked so it fades out at the edges */
+.ns-grid {
+  background-image:
+    linear-gradient(rgb(230 239 235 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(230 239 235 / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+
+.text-grad-aurora {
+  background: linear-gradient(100deg, #e6fff5 0%, #7ff2cc 38%, #3ee6b0 62%, #22c7d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-grad-solar {
+  background: linear-gradient(100deg, #fff3d6 0%, #f5b942 60%, #ff8f5c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Premium card: hairline gradient border, inner highlight, soft drop */
+.ns-card {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgb(17 26 24 / 0.92), rgb(10 16 15 / 0.92));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 30px 60px -40px rgb(0 0 0 / 0.9);
+}
+.ns-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgb(116 227 196 / 0.28), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0.03) 70%, rgb(245 185 66 / 0.18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.ns-card-hover { transition: transform 0.5s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.5s; }
+.ns-card-hover:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 70px -40px rgb(62 230 176 / 0.35); }
+
+.ns-kicker {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.ns-pulse { animation: ns-pulse 2.4s ease-in-out infinite; }
+@keyframes ns-pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(62 230 176 / 0.55); } 50% { opacity: 0.75; box-shadow: 0 0 0 6px rgb(62 230 176 / 0); } }
+
+.ns-flow { stroke-dasharray: 6 10; animation: ns-flow 1.6s linear infinite; }
+@keyframes ns-flow { to { stroke-dashoffset: -32; } }
+
+/* ---------- Induscope components ---------- */
+
+/* dark basemap without a keyed tile provider */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(170deg) brightness(0.55) contrast(1.2) saturate(0.3);
+}
+.leaflet-container {
+  font-family: inherit;
+  background: #0b1110;
+}
+.leaflet-tooltip {
+  background: #0f1715;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  color: var(--fg);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
+}
+.leaflet-tooltip-top:before {
+  border-top-color: rgb(255 255 255 / 0.1);
+}
+.leaflet-control-zoom a {
+  background: #0f1715 !important;
+  color: var(--fg) !important;
+  border-color: rgb(255 255 255 / 0.1) !important;
+}
+.leaflet-control-attribution {
+  background: rgb(11 17 16 / 0.7) !important;
+  color: var(--fg-faint) !important;
+}
+.leaflet-control-attribution a { color: var(--fg-dim) !important; }
+
+/* Selected-cluster factories drawn as tiny built environments rising from the map */
+.factory-marker-wrap { background: transparent; border: 0; }
+.factory-marker { position: relative; width: 44px; height: 56px; transform-origin: bottom center; animation: factory-rise 620ms cubic-bezier(.2,.8,.25,1) both; animation-delay: var(--build-delay); filter: drop-shadow(0 8px 5px color-mix(in srgb, var(--factory-glow) 45%, transparent)); }
+.factory-marker::after { content: ""; position: absolute; bottom: 0; left: 4px; width: 36px; height: 9px; background: color-mix(in srgb, var(--factory-glow) 40%, #0f1715); border: 1px solid var(--factory-glow); border-radius: 50%; transform: rotateX(65deg); }
+.factory-marker i, .factory-marker b, .factory-marker em { position: absolute; display: block; border: 1px solid color-mix(in srgb, var(--factory-glow) 75%, white); background: #13201d; box-shadow: inset 0 0 10px color-mix(in srgb, var(--factory-glow) 32%, transparent); }
+.factory-marker i { bottom: 7px; left: 7px; width: 30px; height: 21px; clip-path: polygon(0 32%, 50% 0, 100% 32%, 100% 100%, 0 100%); }
+.factory-marker b { bottom: 27px; left: 26px; width: 7px; height: 20px; border-radius: 2px 2px 0 0; }
+.factory-marker em { bottom: 15px; left: 12px; width: 5px; height: 5px; border-radius: 50%; background: var(--factory-glow); box-shadow: 0 0 8px var(--factory-glow); }
+@keyframes factory-rise { from { opacity: 0; transform: translateY(30px) scaleY(.08) scaleX(.65); } 65% { opacity: 1; transform: translateY(-3px) scaleY(1.04) scaleX(1.02); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.co2-node-wrap { background: transparent; border: 0; }
+.co2-node { display: grid; height: 42px; width: 42px; place-items: center; border: 2px solid; border-radius: 50%; color: var(--fg); font-size: 10px; font-weight: 800; animation: co2-pop 480ms cubic-bezier(.2,.8,.25,1) both; animation-delay: var(--node-delay); }
+.co2-node.provider { border-color: #22c7d8; background: #0d2a2e; box-shadow: 0 0 0 7px #22c7d820, 0 0 20px #22c7d880; }
+.co2-node.recipient { border-color: #3ee6b0; background: #0f2e24; box-shadow: 0 0 0 5px #3ee6b016; }
+@keyframes co2-pop { from { opacity: 0; transform: scale(.2) translateY(24px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+.jarvis-orb { display: inline-block; width: 12px; height: 12px; border-radius: 999px; background: var(--aurora); box-shadow: 0 0 0 4px #3ee6b022, 0 0 15px var(--aurora); animation: jarvis-pulse 1.8s ease-in-out infinite; }
+@keyframes jarvis-pulse { 50% { transform: scale(1.25); box-shadow: 0 0 0 7px #3ee6b010, 0 0 22px var(--aurora); } }
+
+.jarvis-cursor { display: inline-block; width: 6px; height: 12px; margin-left: 2px; background: var(--aurora); vertical-align: -1px; animation: jarvis-blink 0.9s step-end infinite; }
+@keyframes jarvis-blink { 50% { opacity: 0; } }
+
+@media print {
+  html, body { height: auto; background: #fff; color: #111; }
+  header, .ns-noprint { display: none !important; }
+  .glass { background: #fff; border-color: #ccc; backdrop-filter: none; }
+  main { overflow: visible !important; }
+}
