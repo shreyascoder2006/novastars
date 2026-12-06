@@ -1,0 +1,74 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+scripts/.raw/
+
+/test-results/
+/playwright-report/
+
+# local editor/preview config
+/.claude/
+shots/out/
+
+# generated media (large; regenerate from docs/film-pitch and docs/deck scripts)
+docs/film-pitch/*.mp4
+docs/film-pitch/*.wav
+docs/film-pitch/clips/
+docs/film-pitch/pitch.html
+docs/film-pitch/final.log
+docs/film-pitch/stills.txt
+docs/deck/*.pptx
+!docs/deck/template.pptx
+docs/deck/*.mp4
+docs/deck/~$*
+docs/report/build/*.pdf
+docs/report/build/*.html
+docs/report/build/png/
+docs/report/build/toc.json
+docs/report/build/sections.json
+
+# personal contact details and team photos: kept local, not published
+docs/report/
+docs/deck/photos/
+docs/deck/build-deck.py
+!.env.example
+docs/dossier/dossier.html
