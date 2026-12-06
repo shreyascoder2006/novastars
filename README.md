@@ -341,3 +341,47 @@ Use `{"type": "factory", "factory_id": "morbi-ceramics-01"}` for a seeded factor
 | Plant machines | Simulated, plus real CWRU bearing recordings where the page says so |
 
 Details and caveats are in [docs/PROVENANCE.md](docs/PROVENANCE.md) and [services/api/data-pipeline/SYNTHETIC_DATA_DISCLOSURE.md](services/api/data-pipeline/SYNTHETIC_DATA_DISCLOSURE.md).
+
+---
+
+## Run it locally
+
+You need **Python 3.12+** and **Node 20+**.
+
+```bash
+git clone https://github.com/shreyascoder2006/novastars.git
+cd novastars
+make setup     # Python and Node dependencies
+make seed      # create the database and load 120 synthetic factories
+make dev       # API on :8811 and NovaStar on http://localhost:3100
+```
+
+On Windows without `make`, the same tasks run through Node:
+
+```powershell
+node scripts/novastar.mjs setup
+node scripts/novastar.mjs seed
+node scripts/novastar.mjs dev          # both
+node scripts/novastar.mjs dev api      # or one: api, web
+```
+
+Set `PYTHON` to use a particular interpreter (`$env:PYTHON = "C:\path\to\python.exe"`). A virtual environment is recommended.
+
+| Port | Service |
+|---|---|
+| 3100 | NovaStar web app |
+| 8811 | FastAPI (docs at `/docs`) |
+
+### Configuration
+
+Everything is optional for a local demo. Copy `apps/web/.env.example` to `apps/web/.env.local` to set:
+
+| Variable | Effect |
+|---|---|
+| `API_ORIGIN` | Where `/core/*` is proxied (default `http://127.0.0.1:8811`) |
+| `DATABASE_URL` | Postgres for the plant state; without it the plant state lives in server memory and resets on restart |
+| `ANTHROPIC_API_KEY` | Lets the plant assistant use Claude; it answers on the device without it |
+| `SESSION_SECRET`, `OWNER_PIN`, `SUPERVISOR_PIN`, `MISTRI_PIN` | Production sign-in |
+| `WHATSAPP_*` | WhatsApp alerts and repair approvals |
+
+The API uses SQLite at `services/api/backend/induscope.db` by default. For the JARVIS explainer, run Ollama locally with `llama3.1:8b`; without it the explainer still answers through its deterministic fallback.
