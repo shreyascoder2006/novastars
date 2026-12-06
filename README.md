@@ -185,3 +185,37 @@ Each machine glows by severity and shows its share of emissions. The twin is lab
 * **Agent feed.** Scripted agents (signal analyst, diagnostic, machine specialist, energy, solar, risk, planner) narrate live engine values with links to the evidence. No language model is called and no number is invented.
 * **Story mode.** A self-running demo that walks the plant chapters.
 * **Languages.** The cluster pages switch between English, Gujarati and Hindi.
+
+---
+
+## The microgrid optimiser
+
+The engine lives in `services/api/backend/app/microgrid/`. For each 15-minute step `t` (Δt = 0.25 h) it solves a linear programme with scipy's HiGHS solver.
+
+**Minimise**
+
+```
+Σ (price_t + λ·ci_t) · g_t · Δt   −   export_rate · Σ e_t · Δt   +   wear · Σ d_t · Δt   +   demand_rate / 30 / pf · P
+```
+
+**Subject to**
+
+```
+u_t + g_t + d_t = load_t + c_t + e_t          power balance
+0 ≤ u_t ≤ solar_t,   e_t ≤ u_t,   g_t ≤ P     solar, export, peak
+soc_t = soc_(t−1) + η·c_t·Δt − d_t·Δt/η       battery, with SoC and power limits
+soc_end ≥ soc_start                           no borrowing from tomorrow
+```
+
+`g` is grid import, `u` solar used, `e` export, `c`/`d` battery charge and discharge, `P` the day's maximum grid demand, `ci` the grid carbon intensity and `λ` a shadow price on carbon (a weight in the objective, never counted as cash).
+
+| Module | Job |
+|---|---|
+| `profiles.py` | Solar per kWp (NOAA sun position, Kasten-Young air mass, Meinel clear-sky irradiance on a tilted plane), tariff blocks and a carbon-intensity vector whose mean is the CEA annual factor |
+| `plant.py` | Load profiles: the demo plant (nine consumers) and a two-shift template for any seeded factory, scaled to its recorded energy |
+| `dispatch.py` | Four controllers (grid only, solar only, rule-based battery, optimised) and one scorer |
+| `service.py` | Runs all four on one input set, checks the power-balance residual, returns series, metrics and deltas |
+| `cluster.py` | Averages the optimiser over four seasonal days and scales to the working year for the city view |
+| `sources.py` | Resolves a load source and suggests equipment sizing |
+
+**Fair comparison.** The rule-based controller could end the day with a flatter battery than it started with, which is borrowed energy. The scorer charges any shortfall at the day's cheapest tariff, so no controller wins by draining the battery. A test checks that the cost-only optimum is never worse than the rule-based result.
