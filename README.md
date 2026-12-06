@@ -322,3 +322,22 @@ curl -X POST http://127.0.0.1:8811/api/microgrid/simulate \
 ```
 
 Use `{"type": "factory", "factory_id": "morbi-ceramics-01"}` for a seeded factory. Optional fields set the month, cloud factor, round-trip efficiency, battery wear, carbon price, demand charge, export rate and tariff blocks. The response (`hours`, `inputs`, `scenarios`, `deltas`, `source`, `indicative_annual`, `provenance`) carries the 96-step series and metrics for each controller, the deltas against grid only, an indicative annual figure and the sources behind every input. The full schema is in `/docs`.
+
+---
+
+## What is real and what is modelled
+
+| Part | Status |
+|---|---|
+| Factories (120 in 9 clusters), demo plant, loads | **Synthetic**, and labelled so in the app. Cluster names and locations are real GIDC clusters. A seeded factory's daily energy comes from its records; the within-day shape is a two-shift template |
+| Emission factors | **Cited:** CEA CO₂ Baseline Database v19.0 (0.727 kgCO₂/kWh) and IPCC 2006 |
+| Sector benchmarks | Textiles from BEE PAT Cycle 1; ceramics, chemicals and engineering are documented estimates (medium confidence) |
+| Solar output in the optimiser | Clear-sky model on a tilted plane, times performance ratio and a cloud factor. **Not PVGIS.** The rooftop planner on `/growth` does use PVGIS |
+| Grid carbon intensity | Annual mean from CEA v19.0. The hourly shape around it is illustrative |
+| Tariff and demand charge | Editable demo values, not a tariff order |
+| Dispatch | Calculated exactly (HiGHS); power balance is checked on every run and covered by tests |
+| Annual figures | One day per season times 300 working days. Indicative |
+| Carbon-credit values, CO₂ exchange | Screening estimates only |
+| Plant machines | Simulated, plus real CWRU bearing recordings where the page says so |
+
+Details and caveats are in [docs/PROVENANCE.md](docs/PROVENANCE.md) and [services/api/data-pipeline/SYNTHETIC_DATA_DISCLOSURE.md](services/api/data-pipeline/SYNTHETIC_DATA_DISCLOSURE.md).
