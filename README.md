@@ -385,3 +385,21 @@ Everything is optional for a local demo. Copy `apps/web/.env.example` to `apps/w
 | `WHATSAPP_*` | WhatsApp alerts and repair approvals |
 
 The API uses SQLite at `services/api/backend/induscope.db` by default. For the JARVIS explainer, run Ollama locally with `llama3.1:8b`; without it the explainer still answers through its deterministic fallback.
+
+---
+
+## Tests and CI
+
+```bash
+make test        # needs `make seed` first
+```
+
+| Check | What it covers |
+|---|---|
+| `pytest services/api/tests` (26 tests) | Tariff wrap-around, carbon-intensity mean, solar plausibility, demo plant energy, power balance for every controller, battery limits, optimiser ≤ rule-based cost, carbon-price behaviour, determinism; API shapes, validation, the k-anonymity rule, and that cluster totals equal the sum of factory ledgers |
+| `npm run test:engine` | Plant signal-processing self-checks |
+| `npm run eval` | Diagnosis accuracy must not regress |
+| `npm run test:api` | Route handlers: pipeline, security, end to end |
+| `npm run typecheck`, `npm run lint`, `npm run build` | Types, lint and a production build (45 pages) |
+
+GitHub Actions runs two jobs on every push and pull request: **api** (seed and pytest) and **web** (typecheck, lint, engine checks, accuracy, route tests and build). See [.github/workflows/ci.yml](.github/workflows/ci.yml).
