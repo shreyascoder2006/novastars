@@ -403,3 +403,32 @@ make test        # needs `make seed` first
 | `npm run typecheck`, `npm run lint`, `npm run build` | Types, lint and a production build (45 pages) |
 
 GitHub Actions runs two jobs on every push and pull request: **api** (seed and pytest) and **web** (typecheck, lint, engine checks, accuracy, route tests and build). See [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+---
+
+## Project structure
+
+```
+apps/web/                  The NovaStar app (Next.js 16)
+  app/                     every route; app/(cluster)/ holds the cluster and carbon workspaces
+  app/api/                 the app's own route handlers (plant store, ingest, alerts, assistant)
+  components/              app shell, landing page, 3D kit and the plant workspaces
+  induscope/               cluster pages, stores, 3D factory twin and assistant (ported from Vite)
+  nova/                    the optimiser, ledger and city views and their charts
+  lib/                     plant engines (DSP, diagnosis), store, server pipeline
+  firmware/                ESP32 sensor firmware
+  tests/                   route handler and Playwright tests
+services/api/
+  backend/app/
+    microgrid/             LP dispatch, profiles, plant loads, cluster sizing
+    routers/               microgrid, city, carbon, factories, clusters, consent, explainer
+    engine/                Scope 1/2 maths, benchmarks, intensity, units
+    intelligence/          anomalies, hotspots, root cause, recommender, simulator
+    db/                    SQLAlchemy models, seed loader (Alembic migrations alongside)
+  ml/                      benchmark model, anomaly autoencoder, symbiosis matcher, explainer
+  data-pipeline/           cited factors, synthetic generator, disclosures
+  tests/                   microgrid engine and API tests
+scripts/novastar.mjs       cross-platform setup, seed and dev launcher
+scripts/capture-screenshots.cjs   regenerates docs/screenshots from the running app
+docs/                      architecture, provenance, roadmap, screenshots
+```
