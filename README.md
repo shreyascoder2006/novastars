@@ -219,3 +219,17 @@ soc_end ≥ soc_start                           no borrowing from tomorrow
 | `sources.py` | Resolves a load source and suggests equipment sizing |
 
 **Fair comparison.** The rule-based controller could end the day with a flatter battery than it started with, which is borrowed energy. The scorer charges any shortfall at the day's cheapest tariff, so no controller wins by draining the battery. A test checks that the cost-only optimum is never worse than the rule-based result.
+
+---
+
+## AI and ML
+
+| Component | What it does | Where |
+|---|---|---|
+| **Hotspot and root-cause engine** | Ranks processes by deviation from the sector benchmark and explains the likely cause with rules | `backend/app/intelligence/` |
+| **Benchmark predictor** (LightGBM) | Predicts a process's expected intensity from its profile instead of one fixed number per sector. Reported against two validation regimes (random k-fold and leave-one-cluster-out) | `ml/benchmark_model.py` |
+| **Anomaly detection** | A robust z-score rule in production. A PyTorch autoencoder was built and evaluated, did not beat the rule, and is kept out of production | `intelligence/anomaly.py`, `ml/anomaly_model.py` |
+| **Symbiosis matcher** (MiniLM + FAISS) | Matches one factory's waste to another's accepted inputs within 60 km. Run `python -m ml.symbiosis_model` to fill the matches table (it needs the extra packages in `ml/requirements.txt`) | `ml/symbiosis_model.py` |
+| **Explainer** (JARVIS) | A tool-calling agent on a local Ollama model (`llama3.1:8b`) that answers questions by running the real optimiser and engines. Without Ollama it falls back to the same computation with templated wording | `ml/explainer.py` |
+| **Plant diagnosis** | Real DSP plus rule-weighted hypotheses, validated against published CWRU bearing data; an accuracy check runs in CI | `apps/web/lib/engine/` |
+| **Plant assistant** | Answers on the device; uses Claude when `ANTHROPIC_API_KEY` is set | `apps/web/app/api/ask/` |
