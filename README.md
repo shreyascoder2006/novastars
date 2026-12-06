@@ -240,33 +240,33 @@ soc_end ≥ soc_start                           no borrowing from tomorrow
 
 ```mermaid
 flowchart LR
-    B([Browser]) --> W
-
-    subgraph W["NovaStar web app · Next.js 16 · :3100"]
-        direction TB
-        P1["City · Grid · Carbon pages<br/>(nova/, induscope/)"]
-        P2["Plant workspaces<br/>(components/, lib/engine)"]
-        R1["/api/* route handlers<br/>plant store, ingest, alerts,<br/>work orders, records, assistant"]
-        R2["/core/* rewrite"]
+    subgraph web["NovaStar web app, Next.js 16, port 3100"]
+        pages["City, Grid and Carbon pages<br/>nova/ and induscope/"]
+        plant["Plant workspaces<br/>components/ and lib/engine"]
+        handlers["Route handlers at /api/*<br/>plant store, ingest, alerts,<br/>work orders, records, assistant"]
+        proxy["Rewrite of /core/*"]
     end
 
-    R2 -->|"proxied, same origin"| A
-
-    subgraph A["FastAPI · :8811"]
-        direction TB
-        M["microgrid/<br/>LP dispatch, cluster sizing"]
-        C["routers/<br/>city, carbon, factories,<br/>clusters, consent, BRSR, explainer"]
-        E["engine/ · intelligence/<br/>Scope 1/2, hotspots,<br/>root cause, simulator"]
-        D[("SQLite or Postgres<br/>120 synthetic factories")]
-        ML["ml/<br/>benchmark, symbiosis, explainer"]
+    subgraph api["FastAPI, port 8811"]
+        routers["routers/<br/>city, carbon, factories,<br/>clusters, consent, BRSR, explainer"]
+        micro["microgrid/<br/>LP dispatch, cluster sizing"]
+        engine["engine/ and intelligence/<br/>Scope 1/2, hotspots,<br/>root cause, simulator"]
+        db[("SQLite or Postgres<br/>120 synthetic factories")]
+        ml["ml/<br/>benchmark, symbiosis, explainer"]
     end
 
-    C --> E --> D
-    C --> M
-    C --> ML
-    R1 -.->|"optional"| PG[("Postgres<br/>DATABASE_URL")]
-    R1 -.->|"optional"| CL["Claude API"]
-    ML -.->|"optional"| OL["Ollama"]
+    browser(["Browser"]) --> pages
+    browser --> plant
+    pages --> proxy
+    plant --> handlers
+    proxy -->|same origin| routers
+    routers --> micro
+    routers --> engine
+    engine --> db
+    routers --> ml
+    handlers -.->|optional| pg[("Postgres<br/>DATABASE_URL")]
+    handlers -.->|optional| claude["Claude API"]
+    ml -.->|optional| ollama["Ollama"]
 ```
 
 * The browser never calls the API cross-origin: `next.config.ts` rewrites `/core/*` to `${API_ORIGIN}/api/*` (default `http://127.0.0.1:8811`).
