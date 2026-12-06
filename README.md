@@ -432,3 +432,19 @@ scripts/novastar.mjs       cross-platform setup, seed and dev launcher
 scripts/capture-screenshots.cjs   regenerates docs/screenshots from the running app
 docs/                      architecture, provenance, roadmap, screenshots
 ```
+
+---
+
+## Design system
+
+"Night grid": a dark graphite base with one colour per kind of energy, used the same way on every page.
+
+| Token | Colour | Means |
+|---|---|---|
+| Aurora | `#3ee6b0` → `#22c7d8` | Clean energy, primary actions |
+| Solar | `#f5b942` | Solar generation, money |
+| Battery | `#5ab8ff` | Storage, Scope 2 |
+| Grid | `#9b8cff` | Grid import |
+| Carbon | `#ff7a5c` | Emissions, Scope 1, hotspots |
+
+The tokens live in `apps/web/app/globals.css`. The plant pages and the cluster pages kept their own class names, which were remapped to the same palette, so the whole app shares one look.
