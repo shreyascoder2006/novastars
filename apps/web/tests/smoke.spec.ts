@@ -382,6 +382,25 @@ test("blackout warns about overload and runs on battery", async ({ page }) => {
   await expect(page.getByTestId("blackout-result")).toContainText("kWh");
 });
 
+test("autopilot runs a day and asks before acting", async ({ page }) => {
+  test.setTimeout(90000);
+  const errs = await errorsOn(page);
+  await page.goto("/autopilot");
+  await expect(page.getByTestId("autopilot-head")).toContainText("on autopilot");
+  await page.getByRole("button", { name: "Ask me first" }).click();
+  await page.getByRole("button", { name: "Run the day" }).click();
+  const ask = page.getByRole("group", { name: "Autopilot asks" });
+  await expect(ask).toBeVisible({ timeout: 20000 });
+  await ask.getByRole("button", { name: "No", exact: true }).click();
+  await expect(page.getByTestId("autopilot-act").first()).toContainText("You said no");
+  await page.getByRole("button", { name: "Do it for me" }).click();
+  await expect(ask).toContainText("CNC-04 needs a repair slot", { timeout: 30000 });
+  await ask.getByRole("button", { name: "Yes, do it" }).click();
+  await page.getByRole("button", { name: "Take over" }).click();
+  await expect(page.getByRole("button", { name: "Carry on" })).toBeVisible();
+  expect(errs).toEqual([]);
+});
+
 test("the phone menu reaches the main pages", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/today");

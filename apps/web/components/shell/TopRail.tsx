@@ -88,6 +88,7 @@ export const GROUPS: Group[] = [
     label: "Grid",
     blurb: "Microgrid optimisation for plants and clusters",
     items: [
+      { href: "/autopilot", label: "Autopilot", desc: "Let the plant save power by itself", icon: Robot },
       { href: "/noon", label: "Noon Dial", desc: "Move jobs to the cheapest, sunniest hours", icon: ClockAfternoon },
       { href: "/xray", label: "Bill X-ray", desc: "See the avoidable charges in your bill", icon: Scan },
       { href: "/blackout", label: "Blackout", desc: "Test a power cut on your plant, in 3D", icon: LightningSlash },

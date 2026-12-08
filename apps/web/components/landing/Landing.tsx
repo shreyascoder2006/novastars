@@ -281,7 +281,7 @@ export function Landing() {
               <div className="font-display text-[22px] font-bold uppercase tracking-[0.16em] text-fg">Noonshift</div>
               <p className="mt-3 max-w-[36ch] leading-relaxed text-fg-faint">Clean power for India&apos;s industrial clusters. The factories, demo plant and prices are synthetic and labelled as such. Plant tools built on our own Karkhana AI.</p>
             </div>
-            <FooterCol title="Plan" links={[["/noon", "Noon Dial"], ["/wave", "Noon Wave"], ["/today", "Today"], ["/xray", "Bill X-ray"], ["/blackout", "Blackout"], ["/bill", "Bill to plan"], ["/sunscan", "SunScan"], ["/grid", "Microgrid optimiser"], ["/growth", "Solar roof planner"], ["/energy", "Plant energy"]]} />
+            <FooterCol title="Plan" links={[["/noon", "Noon Dial"], ["/wave", "Noon Wave"], ["/today", "Today"], ["/xray", "Bill X-ray"], ["/autopilot", "Autopilot"], ["/blackout", "Blackout"], ["/bill", "Bill to plan"], ["/sunscan", "SunScan"], ["/grid", "Microgrid optimiser"], ["/growth", "Solar roof planner"], ["/energy", "Plant energy"]]} />
             <FooterCol title="Reduce" links={[["/ledger", "Carbon ledger"], ["/hotspots", "Emission hotspots"], ["/simulate", "What-if simulator"], ["/plan", "Action plan"]]} />
             <FooterCol title="Maintain" links={[["/twins/cnc-04", "Digital twins"], ["/diagnosis", "Diagnosis"], ["/maintenance", "Repair decision"], ["/owner", "Owner phone"]]} />
           </footer>

@@ -42,6 +42,7 @@ export function CommandPalette() {
       // Grid
       { id: "today", group: "Grid", label: "Today", hint: "/today", keywords: "now cheap power price advice hindi gujarati voice whatsapp", run: go("/today") },
       { id: "xray", group: "Grid", label: "Bill X-ray", hint: "/xray", keywords: "bill penalty demand power factor hidden charges", run: go("/xray") },
+      { id: "autopilot", group: "Grid", label: "Autopilot", hint: "/autopilot", keywords: "automation automatic ai agent model forecast idle sleep", run: go("/autopilot") },
       { id: "blackout", group: "Grid", label: "Blackout", hint: "/blackout", keywords: "power cut outage backup battery diesel generator 3d", run: go("/blackout") },
       { id: "noon", group: "Grid", label: "Noon Dial", hint: "/noon", keywords: "shift load jobs tariff schedule solar hours rebate forecast", run: go("/noon") },
       { id: "bill", group: "Grid", label: "Bill to plan", hint: "/bill", keywords: "electricity bill photo ocr payback solar battery", run: go("/bill") },
