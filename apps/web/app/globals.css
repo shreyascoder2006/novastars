@@ -451,3 +451,13 @@ input[type="range"].machined::-moz-range-thumb {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(100deg, #f8f4ea, #e9e2d1);
 }
+
+/* The phone menu sits over the page, so leave room for it. */
+@media (max-width: 767px) {
+  body:has(.phone-bar) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}
+/* Pages ease in rather than snapping. Opacity only, so fixed and pinned children keep their place. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-in { animation: page-in 0.35s ease-out; }
+  @keyframes page-in { from { opacity: 0; } }
+}

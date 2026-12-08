@@ -40,6 +40,9 @@ export function CommandPalette() {
       { id: "portfolio", group: "City", label: "Lender portfolio", hint: "/portfolio", keywords: "bank finance green loan", run: go("/portfolio") },
       { id: "consent", group: "City", label: "Data consent", hint: "/consent", keywords: "privacy share k-anonymity", run: go("/consent") },
       // Grid
+      { id: "today", group: "Grid", label: "Today", hint: "/today", keywords: "now cheap power price advice hindi gujarati voice whatsapp", run: go("/today") },
+      { id: "xray", group: "Grid", label: "Bill X-ray", hint: "/xray", keywords: "bill penalty demand power factor hidden charges", run: go("/xray") },
+      { id: "blackout", group: "Grid", label: "Blackout", hint: "/blackout", keywords: "power cut outage backup battery diesel generator 3d", run: go("/blackout") },
       { id: "noon", group: "Grid", label: "Noon Dial", hint: "/noon", keywords: "shift load jobs tariff schedule solar hours rebate forecast", run: go("/noon") },
       { id: "bill", group: "Grid", label: "Bill to plan", hint: "/bill", keywords: "electricity bill photo ocr payback solar battery", run: go("/bill") },
       { id: "sunscan", group: "Grid", label: "SunScan solar inspection", hint: "/sunscan", keywords: "panel dust crack annotate label dataset coco yolo vision", run: go("/sunscan") },

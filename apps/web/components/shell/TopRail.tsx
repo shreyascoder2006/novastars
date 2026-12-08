@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowCounterClockwise,
@@ -34,6 +35,8 @@ import {
   Handshake,
   Leaf,
   Lightning,
+  LightningSlash,
+  Scan,
   List,
   ListChecks,
   MapTrifold,
@@ -86,6 +89,8 @@ export const GROUPS: Group[] = [
     blurb: "Microgrid optimisation for plants and clusters",
     items: [
       { href: "/noon", label: "Noon Dial", desc: "Move jobs to the cheapest, sunniest hours", icon: ClockAfternoon },
+      { href: "/xray", label: "Bill X-ray", desc: "See the avoidable charges in your bill", icon: Scan },
+      { href: "/blackout", label: "Blackout", desc: "Test a power cut on your plant, in 3D", icon: LightningSlash },
       { href: "/bill", label: "Bill to plan", desc: "One bill photo to a solar and battery plan", icon: Receipt },
       { href: "/sunscan", label: "SunScan", desc: "Find dust and damage on solar panels", icon: Drone },
       { href: "/grid", label: "Microgrid optimiser", desc: "Solar, battery and grid dispatched by linear programme", icon: Lightning },
@@ -149,8 +154,17 @@ const isActive = (path: string, it: Item) => {
   return path === base || path.startsWith(`${base}/`);
 };
 
+const PHONE: Item[] = [
+  { href: "/today", label: "Today", desc: "", icon: Sun },
+  { href: "/noon", label: "Dial", desc: "", icon: ClockAfternoon },
+  { href: "/xray", label: "Bill", desc: "", icon: Receipt },
+  { href: "/blackout", label: "Blackout", desc: "", icon: LightningSlash },
+];
+
 /** Hidden on the landing page and the full-screen surfaces, which carry their own chrome. */
 const BARE = (path: string) => path === "/" || path.startsWith("/owner") || path.startsWith("/andon");
+
+const noSubscribe = () => () => {};
 
 export function TopRail() {
   const path = usePathname();
@@ -162,6 +176,7 @@ export function TopRail() {
   const setFeed = useFeed((s) => s.setOpen);
   const [menu, setMenu] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const bar = useRef<HTMLElement>(null);
   const plantPage = GROUPS[3].items.some((it) => isActive(path, it)) || path.startsWith("/energy") || path.startsWith("/story");
 
@@ -193,6 +208,9 @@ export function TopRail() {
       <span aria-hidden className="hidden h-5 w-px shrink-0 bg-white/10 md:block" />
 
       <nav aria-label="Workspaces" className="hidden items-center gap-0.5 md:flex">
+        <Link href="/today" aria-current={path === "/today" ? "page" : undefined} className={clsx("inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13.5px] font-medium transition-colors", path === "/today" ? "bg-solar text-ink" : "text-solar hover:bg-solar/10")}>
+          <Sun size={15} weight="fill" /> Today
+        </Link>
         {GROUPS.map((g) => {
           const active = g.items.some((it) => isActive(path, it));
           const open = menu === g.label;
@@ -311,9 +329,28 @@ export function TopRail() {
         </button>
       </div>
 
+      {!mounted
+        ? null
+        : createPortal(
+            <>
+              {path === "/signin" ? null : (
+                <nav aria-label="Main" className="phone-bar fixed inset-x-0 bottom-0 z-[85] grid grid-cols-5 border-t border-white/10 bg-[#08100d]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+                  {PHONE.map((it) => {
+                    const here = isActive(path, it) && !sheet;
+                    return (
+                      <Link key={it.href} href={it.href} onClick={() => setSheet(false)} aria-current={here ? "page" : undefined} className={clsx("flex h-16 flex-col items-center justify-center gap-1 text-[12px]", here ? "font-semibold text-aurora" : "text-fg-dim")}>
+                        <it.icon size={23} weight={here ? "fill" : "regular"} /> {it.label}
+                      </Link>
+                    );
+                  })}
+                  <button type="button" onClick={() => setSheet(!sheet)} aria-expanded={sheet} className={clsx("flex h-16 flex-col items-center justify-center gap-1 text-[12px]", sheet ? "font-semibold text-aurora" : "text-fg-dim")}>
+                    <List size={23} /> More
+                  </button>
+                </nav>
+              )}
       <AnimatePresence>
         {sheet && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[90] overflow-y-auto bg-[#07100d]/97 p-5 md:hidden">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[84] overflow-y-auto bg-[#07100d] p-5 pb-28 md:hidden">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 text-[17px] font-semibold text-fg">
                 <NovaMark size={20} /> Noonshift
@@ -322,6 +359,9 @@ export function TopRail() {
                 <X size={19} />
               </button>
             </div>
+            <Link href="/today" onClick={() => setSheet(false)} className="mt-6 flex items-center gap-3 rounded-[16px] bg-solar px-4 py-3.5 text-[17px] font-semibold text-ink">
+              <Sun size={20} weight="fill" /> Today
+            </Link>
             {GROUPS.map((g) => (
               <div key={g.label} className="mt-6">
                 <div className="ns-kicker">{g.label}</div>
@@ -339,6 +379,9 @@ export function TopRail() {
           </motion.div>
         )}
       </AnimatePresence>
+            </>,
+            document.body,
+          )}
     </header>
   );
 }
