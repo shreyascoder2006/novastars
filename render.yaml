@@ -1,0 +1,39 @@
+# Render Blueprint: the web app and the Python API as two free web services.
+# In Render choose New > Blueprint, pick this repository and press Deploy. See docs/DEPLOY_RENDER.md.
+services:
+  - type: web
+    name: noonshift-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: services/api
+    # The example factories are loaded at build time, so every restart begins from the same data.
+    buildCommand: pip install -r backend/requirements.txt && cd backend && PYTHONPATH=. python -m alembic upgrade head && PYTHONPATH=. python -m app.db.seed_loader
+    startCommand: cd backend && PYTHONPATH=. python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off" # saves free build minutes; deploy by hand from the dashboard
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+
+  - type: web
+    name: noonshift
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: apps/web
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: NODE_OPTIONS=--max-old-space-size=384 node node_modules/next/dist/bin/next start -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: 22.20.0
+      # Read while building (next.config.ts), so rebuild the web app if the API's address changes.
+      - key: API_ORIGIN
+        fromService:
+          type: web
+          name: noonshift-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: SESSION_SECRET
+        generateValue: true
