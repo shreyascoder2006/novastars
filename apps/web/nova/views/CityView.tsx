@@ -11,7 +11,7 @@ import { DataTable, ErrorNote, Kpi, Loading, PageHero, Panel, Slider } from "../
 
 const CityMap = dynamic(() => import("../CityMap"), {
   ssr: false,
-  loading: () => <div className="grid h-[600px] place-items-center rounded-[16px] bg-black/20 font-mono text-[11px] uppercase tracking-[0.12em] text-fg-faint">Loading the map</div>,
+  loading: () => <div className="grid h-[460px] place-items-center md:h-[660px] rounded-[16px] bg-black/20 font-mono text-[11px] uppercase tracking-[0.12em] text-fg-faint">Loading the map</div>,
 });
 
 type Fac = { id: string; name: string; sector: string };
@@ -80,7 +80,7 @@ export function CityView() {
               <Panel
                 kicker="Map"
                 title="Where the carbon is"
-                sub="Circle area is total emissions. Colour runs from coral (mostly fuel) to blue (mostly electricity). Dashed circles are withheld."
+                sub="Taller columns emit more. Coral is mostly fuel, blue is mostly electricity, grey is withheld."
                 className="overflow-hidden"
               >
                 <CityMap clusters={data.clusters} selected={sel} onSelect={setSel} />
