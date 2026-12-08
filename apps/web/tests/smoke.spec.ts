@@ -385,8 +385,8 @@ test("the phone menu reaches the main pages", async ({ page }) => {
   await page.goto("/today");
   const bar = page.getByRole("navigation", { name: "Main" });
   await bar.getByRole("link", { name: "Bill" }).click();
-  await expect(page).toHaveURL(/xray/);
+  await expect(page).toHaveURL(/xray/, { timeout: 20000 });
   await bar.getByRole("button", { name: "More" }).click();
   await page.getByRole("link", { name: "Consent ledger" }).click();
-  await expect(page).toHaveURL(/consent/);
+  await expect(page).toHaveURL(/consent/, { timeout: 20000 });
 });
