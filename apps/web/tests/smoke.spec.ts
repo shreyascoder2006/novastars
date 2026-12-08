@@ -88,8 +88,8 @@ test("landing runs the engine live and links into the plant", async ({ page }) =
   await expect(page.getByText("Inside its own baseline")).toBeVisible({ timeout: 15000 });
   await wear.fill("0.95");
   await expect(page.getByText("Bearing hypothesis raised")).toBeVisible({ timeout: 15000 });
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Enter the plant" }).click();
-  await expect(page).toHaveURL(/\/floor$/);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "See today's plan" }).click();
+  await expect(page).toHaveURL(/\/today$/);
 });
 
 test("every twin loads and its scenario timeline plays", async ({ page }) => {
@@ -344,4 +344,49 @@ test("noon wave cuts the cluster peak more than rushing does", async ({ page }) 
   const wave = await value(/Noon Wave/);
   expect(wave).toBeLessThan(0);
   expect(wave).toBeLessThan(rush);
+});
+
+test("today gives advice in Hindi and answers a typed question", async ({ page }) => {
+  await page.goto("/today");
+  await expect(page.getByTestId("today-light")).toContainText("Power is");
+  await page.getByRole("textbox", { name: "Ask Noonshift" }).fill("furnace kab chalau");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/^Run the furnace from/)).toBeVisible();
+  await page.getByRole("button", { name: "हिंदी" }).click();
+  await expect(page.getByTestId("today-light")).toContainText("बिजली");
+});
+
+test("bill x-ray shows a saving when a fix is switched on", async ({ page }) => {
+  await page.goto("/xray");
+  await expect(page.getByTestId("xray-note")).toContainText("monthly bill");
+  await page.getByRole("switch", { name: /capacitor/i }).click();
+  await expect(page.getByTestId("xray-note")).toContainText("You keep ₹");
+  await page.getByRole("button", { name: "Half-empty plant" }).click();
+  await page.getByRole("switch", { name: /Right-size/ }).click();
+  await expect(page.getByTestId("xray-note")).toContainText("You keep ₹");
+});
+
+test("blackout warns about overload and runs on battery", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto("/blackout");
+  const promise = page.getByTestId("blackout-promise");
+  await expect(promise).toContainText("Lasts");
+  await page.getByRole("button", { name: /Furnace/ }).click();
+  await expect(promise).toContainText("Too much at once");
+  await page.getByRole("button", { name: /Furnace/ }).click();
+  await page.getByRole("button", { name: "Cut the power" }).click();
+  await expect(page.getByTestId("blackout-head")).toContainText("still running", { timeout: 20000 });
+  await page.getByRole("button", { name: "Bring it back" }).click();
+  await expect(page.getByTestId("blackout-result")).toContainText("kWh");
+});
+
+test("the phone menu reaches every main page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/today");
+  const bar = page.getByRole("navigation", { name: "Main" });
+  await bar.getByRole("link", { name: "Bill" }).click();
+  await expect(page).toHaveURL(/xray/);
+  await bar.getByRole("button", { name: "More" }).click();
+  await page.getByRole("link", { name: "SunScan" }).click();
+  await expect(page).toHaveURL(/sunscan/);
 });
