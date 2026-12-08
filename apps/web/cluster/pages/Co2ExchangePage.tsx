@@ -1,6 +1,7 @@
+import { Ground } from "@/cluster/components/map/Ground";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link } from "../router";
-import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { CircleMarker, MapContainer, Marker, Polyline, Tooltip, useMap } from "react-leaflet";
 import { divIcon } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useFactoryStore } from "../store/useFactoryStore";
@@ -12,7 +13,7 @@ type Decision = "accepted" | "declined";
 
 function Focus({ factory }: { factory: Factory }) {
   const map = useMap();
-  useEffect(() => { map.flyTo([factory.lat, factory.lon], 10.5, { duration: 0.8 }); }, [factory.id]);
+  useEffect(() => { map.setView([factory.lat, factory.lon], 10); }, [factory.id, factory.lat, factory.lon, map]);
   return null;
 }
 
@@ -64,8 +65,8 @@ export default function Co2ExchangePage() {
         </button>)}</div>
       </aside>
 
-      <div className="glass relative min-h-[370px] overflow-hidden rounded-xl">
-        <MapContainer center={[provider.lat, provider.lon]} zoom={10.5} className="h-full w-full" zoomControl={false} attributionControl={false}><TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" /><Focus factory={provider} />
+      <div className="glass relative isolate h-[560px] self-start overflow-hidden rounded-xl">
+        <MapContainer center={[provider.lat, provider.lon]} zoom={11} className="h-full w-full" zoomControl={false}><Ground /><Focus factory={provider} />
           <Marker position={[provider.lat, provider.lon]} icon={nodeIcon("provider", 0)} zIndexOffset={100}><Tooltip permanent direction="top" offset={[0, -24]}><b>{provider.consentToShare ? provider.name : "CO₂ provider"}</b><br />{value(co2Availability(provider))} surplus</Tooltip></Marker>
           {deals.map((deal, i) => { const recipient = recipientById[deal.recipientId]; const active = deal.id === selected?.id; const status = decisions[deal.id]; return <Fragment key={deal.id}>
             <Polyline positions={[[provider.lat, provider.lon], [recipient.lat, recipient.lon]]} pathOptions={{ color: status === "accepted" ? "#5fd39a" : status === "declined" ? "#596174" : active ? "#3ee6b0" : "#91dcc4", weight: active ? 5 : 2.5, opacity: status === "declined" ? 0.3 : 0.85, dashArray: status === "accepted" ? undefined : "8 7" }} eventHandlers={{ click: () => setSelectedDealId(deal.id) }} />

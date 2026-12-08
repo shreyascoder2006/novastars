@@ -1,5 +1,6 @@
+import { Ground } from "@/cluster/components/map/Ground";
 import { Fragment, useMemo } from "react";
-import { MapContainer, TileLayer, CircleMarker, Polyline } from "react-leaflet";
+import { MapContainer, CircleMarker, Polyline } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { matchesFor } from "../../lib/symbiosis";
 import { useFactoryStore } from "../../store/useFactoryStore";
@@ -42,8 +43,8 @@ export default function SymbiosisPanel({ factory }: { factory: Factory }) {
           </div>
 
           <div className="mx-3 h-36 overflow-hidden rounded-lg border border-[color:var(--color-border)]">
-            <MapContainer center={[factory.lat, factory.lon]} zoom={10} className="h-full w-full" zoomControl={false} attributionControl={false} dragging={false} scrollWheelZoom={false} doubleClickZoom={false}>
-              <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+            <MapContainer center={[factory.lat, factory.lon]} zoom={10} className="h-full w-full" zoomControl={false} dragging={false} scrollWheelZoom={false} doubleClickZoom={false}>
+              <Ground />
               <CircleMarker center={[factory.lat, factory.lon]} radius={7} pathOptions={{ color: "#3ee6b0", fillColor: "#3ee6b0", fillOpacity: 0.9 }} />
               {matches.map((m) => {
                 const other = factories.find((f) => f.id === (m.sourceId === factory.id ? m.targetId : m.sourceId))!;

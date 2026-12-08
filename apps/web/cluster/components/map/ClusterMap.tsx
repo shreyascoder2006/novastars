@@ -1,5 +1,6 @@
+import { Ground } from "@/cluster/components/map/Ground";
 import { useEffect } from "react";
-import { MapContainer, TileLayer, CircleMarker, Tooltip, Polyline, Marker, useMap } from "react-leaflet";
+import { MapContainer, CircleMarker, Tooltip, Polyline, Marker, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { divIcon } from "leaflet";
 import type { ClusterRollup, StateRollup } from "../../lib/rollup";
@@ -55,8 +56,8 @@ export default function ClusterMap({ state, selectedId, onSelect, factories, sel
   }
 
   return (
-    <MapContainer center={[21.9, 71.9]} zoom={7} className="h-full w-full" zoomControl={false} attributionControl={false} style={{ background: "#0b1110" }}>
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+    <MapContainer center={[21.9, 71.9]} zoom={7} className="h-full w-full" zoomControl={false} style={{ background: "#0b1110" }}>
+      <Ground />
       <ClusterFocus cluster={selectedCluster} />
 
       {[...links.entries()].map(([key, n]) => {
