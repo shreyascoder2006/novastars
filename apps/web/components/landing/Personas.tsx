@@ -8,8 +8,8 @@ import { ArrowRight, X } from "@phosphor-icons/react";
 import { DEMO_PIN, PERSONAS } from "@/lib/personas";
 import { ROLE_LABEL, useSession, type Role } from "@/lib/session";
 
-/** Everyone starts at the digital twin; the role decides what they may do there. */
-export const START = "/twins/cnc-04";
+/** Everyone starts at the digital twin of the whole factory; the role decides what they may do there. */
+export const START = "/floor";
 
 const LOOK: Record<Role, { img: string; line: string }> = {
   owner: { img: "/landing/night.jpg", line: "I decide where the money goes." },
@@ -55,7 +55,7 @@ export function PersonaSection() {
     <section id="enter" className="relative scroll-mt-20 px-5 py-24 md:px-12 md:py-32" aria-labelledby="enter-h">
       <div className="mx-auto max-w-[1400px]">
         <h2 id="enter-h" className="reveal font-headline text-[clamp(2.4rem,5vw,4.8rem)] font-semibold leading-none tracking-[-0.04em] text-fg">Who are you today?</h2>
-        <p className="reveal mb-10 mt-4 text-[18px] text-fg-dim">Pick a role and step up to the machine.</p>
+        <p className="reveal mb-10 mt-4 text-[18px] text-fg-dim">Pick a role and step inside the factory.</p>
         <Cards />
       </div>
     </section>
