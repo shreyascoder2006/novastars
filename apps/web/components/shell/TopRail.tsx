@@ -276,7 +276,7 @@ export function TopRail() {
       </nav>
 
       <div className="ml-auto flex shrink-0 items-center gap-0 md:gap-1.5">
-        <span className="hidden min-[1400px]:inline-flex"><SyncBadge tone="dark" /></span>
+        <span className="hidden min-[1536px]:inline-flex"><SyncBadge tone="dark" /></span>
         <button type="button" onClick={() => openAsk()} className="inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-[13px] text-fg-dim hover:bg-white/[0.06] hover:text-fg md:px-3" aria-label="Ask your plant">
           <ChatCircleText size={16} /> <span className="hidden lg:inline">Ask</span>
         </button>
