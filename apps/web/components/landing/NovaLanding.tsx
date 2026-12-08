@@ -17,11 +17,15 @@ import {
   Leaf,
   Lightning,
   MapTrifold,
+  Play,
   ShieldCheck,
   SolarPanel,
   Stethoscope,
 } from "@phosphor-icons/react";
 import { NovaMark } from "@/components/shell/NovaMark";
+import { startDemo } from "@/lib/demo/script";
+import { AttractPrompt } from "./AttractPrompt";
+import { PlantStory } from "./PlantStory";
 import { cityOverview, type CityOverview } from "@/nova/api";
 import { inr, num } from "@/nova/format";
 
@@ -144,6 +148,9 @@ function Hero({ data, offline }: { data: CityOverview | null; offline: boolean }
           <Link href="/grid" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 text-[14.5px] font-medium text-fg backdrop-blur transition-colors hover:bg-white/[0.08]">
             <Lightning size={16} weight="fill" className="text-solar" /> Run the optimiser
           </Link>
+          <button type="button" onClick={() => startDemo()} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 text-[14.5px] font-medium text-fg backdrop-blur transition-colors hover:bg-white/[0.08]">
+            <Play size={14} weight="fill" /> Watch it work
+          </button>
         </motion.div>
       </motion.div>
 
@@ -184,7 +191,7 @@ const FLOW = [
 const MODULES = [
   "Microgrid optimiser", "City view", "Scope 1 & 2 ledger", "Emission hotspots", "What-if simulator", "Costed action plan", "CO₂ exchange", "Regulator rollup",
   "BRSR report", "Consent ledger", "Solar roof planner", "Plant energy", "Demand guard", "Digital twins", "Diagnosis", "Repair decision", "OEE", "Line flow",
-  "Visual inspection", "Signal workbench", "Health record", "Andon screen", "Carbon API", "Plant API",
+  "Visual inspection", "Signal workbench", "Health record", "Andon screen", "Carbon API", "Plant API", "Deployment planner",
 ];
 
 export function NovaLanding() {
@@ -199,6 +206,7 @@ export function NovaLanding() {
   return (
     <main className="landing bg-[#0b1110]">
       <TopBar />
+      <AttractPrompt />
       <Hero data={data} offline={offline} />
 
       {/* Scales */}
@@ -266,11 +274,13 @@ export function NovaLanding() {
         </div>
       </section>
 
+      <PlantStory />
+
       {/* Modules marquee */}
       <section className="py-20">
         <Reveal className="mx-auto max-w-[1320px] px-5 md:px-8">
           <div className="ns-kicker">Everything inside</div>
-          <h2 className="mt-3 text-[clamp(26px,3.2vw,40px)] font-semibold tracking-[-0.035em] text-fg">24 workspaces in one interface.</h2>
+          <h2 className="mt-3 text-[clamp(26px,3.2vw,40px)] font-semibold tracking-[-0.035em] text-fg">25 workspaces in one interface.</h2>
         </Reveal>
         <div className="mt-10 space-y-3">
           {[0, 1].map((row) => (

@@ -121,6 +121,7 @@ export const GROUPS: Group[] = [
     blurb: "Onboarding, data, integrations and proof",
     items: [
       { href: "/intake", label: "Factory intake", desc: "Add a factory and its equipment", icon: UploadSimple },
+      { href: "/deploy", label: "Deployment planner", desc: "Kit cost, 30-day rollout, pilot targets", icon: Package },
       { href: "/onboard", label: "Add a machine", desc: "Nameplate OCR", icon: Plus },
       { href: "/data", label: "Import data", desc: "CSV and JSON workbench", icon: Table },
       { href: "/developers", label: "Plant API", desc: "Device ingest and machine endpoints", icon: Code },

@@ -14,12 +14,12 @@ async function errorsOn(page: Page) {
 
 test("every workspace loads without runtime errors", async ({ page }) => {
   const errs = await errorsOn(page);
-  for (const path of ["/floor", "/live", "/twins/cnc-04", "/inspect", "/signals", "/diagnosis", "/maintenance", "/flow", "/growth", "/energy", "/onboard", "/data", "/vision"]) {
+  for (const path of ["/floor", "/live", "/twins/cnc-04", "/inspect", "/signals", "/diagnosis", "/maintenance", "/flow", "/growth", "/energy", "/onboard", "/data", "/vision", "/deploy"]) {
     await page.goto(path);
     await expect(page.getByRole("link", { name: /NovaStar, home/i })).toBeVisible();
   }
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Know which machine will stop");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Clean power for India");
   await page.goto("/owner");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errs).toEqual([]);
@@ -80,7 +80,7 @@ test("PVGIS route validates input", async ({ request }) => {
 
 test("landing runs the engine live and links into the plant", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Know which machine will stop");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Clean power for India");
   await expect(page.getByText("PIB MSME factsheet, 2026")).toBeAttached();
   const wear = page.getByLabel("Outer-race wear");
   await wear.scrollIntoViewIfNeeded();
@@ -88,7 +88,7 @@ test("landing runs the engine live and links into the plant", async ({ page }) =
   await expect(page.getByText("Inside its own baseline")).toBeVisible({ timeout: 15000 });
   await wear.fill("0.95");
   await expect(page.getByText("Bearing hypothesis raised")).toBeVisible({ timeout: 15000 });
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Enter the plant" }).click();
+  await page.locator("#plant-story").getByRole("link", { name: "Enter the plant" }).click();
   await expect(page).toHaveURL(/\/floor$/);
 });
 

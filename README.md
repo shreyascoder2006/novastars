@@ -59,7 +59,7 @@ NovaStar works at four scales in one interface, with one navigation, one design 
 | **Grid** | How should this plant use solar, battery and grid, minute by minute? | `/grid`, `/energy`, `/growth` |
 | **Carbon** | Which fuel, process and month drives the footprint, and what is the cheapest way down? | `/ledger`, `/hotspots`, `/simulate`, `/plan`, `/carbon` |
 | **Plant** | Which machine is failing or wasting power, and what should we do about it? | `/floor`, `/twins/cnc-04`, `/live`, `/diagnosis`, `/maintenance`, `/signals`, `/oee`, `/flow`, `/jobs`, `/machines`, `/alerts`, `/inspect`, `/vision`, `/andon` |
-| **Platform** | Onboarding, data, developer API, reports, settings | `/intake`, `/onboard`, `/data`, `/developers`, `/carbon-api`, `/owner`, `/record`, `/validation`, `/story`, `/learn`, `/settings`, `/report/[factoryId]` |
+| **Platform** | Onboarding, data, developer API, reports, settings | `/intake`, `/deploy`, `/onboard`, `/data`, `/developers`, `/carbon-api`, `/owner`, `/record`, `/validation`, `/story`, `/learn`, `/settings`, `/report/[factoryId]` |
 
 The flow it supports is simple: **cut the waste first, then cut the carbon in the cheapest kilowatt-hours.**
 
