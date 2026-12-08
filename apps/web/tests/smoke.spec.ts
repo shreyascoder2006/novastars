@@ -380,13 +380,13 @@ test("blackout warns about overload and runs on battery", async ({ page }) => {
   await expect(page.getByTestId("blackout-result")).toContainText("kWh");
 });
 
-test("the phone menu reaches every main page", async ({ page }) => {
+test("the phone menu reaches the main pages", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/today");
   const bar = page.getByRole("navigation", { name: "Main" });
   await bar.getByRole("link", { name: "Bill" }).click();
   await expect(page).toHaveURL(/xray/);
   await bar.getByRole("button", { name: "More" }).click();
-  await page.getByRole("link", { name: "SunScan" }).click();
-  await expect(page).toHaveURL(/sunscan/);
+  await page.getByRole("link", { name: "Consent ledger" }).click();
+  await expect(page).toHaveURL(/consent/);
 });
