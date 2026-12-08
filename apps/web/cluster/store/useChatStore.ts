@@ -27,7 +27,7 @@ export const useChatStore = create<ChatState>()(
       clearMessages: () => set({ messages: [WELCOME] }),
     }),
     {
-      name: "induscope-chat-store",
+      name: "noonshift-chat-store",
       storage: createJSONStorage(() => localStorage),
     }
   )

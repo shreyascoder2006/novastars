@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo } from "react";
 import { analyze, type Analysis } from "./engine/analyze";
 import { decide } from "./engine/decision";
 import { simulateAxis, simulateSpindle, type AxisTrace, type SimParams, type VibTrace } from "./engine/sim";
-import { useKarkhana } from "./store";
+import { usePlantStore } from "./store";
 
 type Run = { params: SimParams; vib: VibTrace; axis: AxisTrace; analysis: Analysis };
 
@@ -24,14 +24,14 @@ function run(p: SimParams): Run {
 
 /** Simulation + analysis for CNC-04 from the current scenario. Deferred so sliders stay responsive. */
 export function useAnalysis() {
-  const sim = useKarkhana((s) => s.sim);
+  const sim = usePlantStore((s) => s.sim);
   const deferred = useDeferredValue(sim);
   const r = useMemo(() => run(deferred), [deferred]);
   return { ...r, stale: deferred !== sim };
 }
 
 export function useDecision() {
-  const inputs = useKarkhana((s) => s.decision);
+  const inputs = usePlantStore((s) => s.decision);
   return useMemo(() => decide(inputs), [inputs]);
 }
 
@@ -39,7 +39,7 @@ export type EffectiveTag = "ok" | "inspect" | "attention" | "stop" | "scheduled"
 
 /** Effective tag for a machine, combining analysis with work-order state. */
 export function useMachineTag(machineId: string, fallback: EffectiveTag): { tag: EffectiveTag; note: string } {
-  const wos = useKarkhana((s) => s.workOrders);
+  const wos = usePlantStore((s) => s.workOrders);
   const wo = wos.find((w) => w.machineId === machineId && w.status !== "rejected" && w.status !== "draft");
   if (wo?.status === "completed" && fallback === "ok") return { tag: "ok", note: "Repaired. Collecting a new baseline." };
   if (wo && (wo.status === "approved" || wo.status === "in-progress")) return { tag: "scheduled", note: `Repair scheduled: ${wo.window}` };

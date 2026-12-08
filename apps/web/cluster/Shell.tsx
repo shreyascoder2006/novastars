@@ -94,7 +94,7 @@ function ContextBar() {
 }
 
 /** Loads the factories from the API once, then renders the carbon and cluster workspaces. */
-export function InduscopeShell({ children }: { children: ReactNode }) {
+export function ClusterShell({ children }: { children: ReactNode }) {
   const hydrated = useFactoryStore((s) => s.hydrated);
   const loading = useFactoryStore((s) => s.loading);
   const loadError = useFactoryStore((s) => s.loadError);

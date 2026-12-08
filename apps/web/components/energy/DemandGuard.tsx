@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { simulateShift, STEPS, STEP_S, START_H, END_H, BREAKS, fmtHour } from "@/lib/engine/shift";
 import { inr } from "@/lib/engine/decision";
 import { Slide } from "@/components/ui/controls";
@@ -14,7 +14,7 @@ import { ProvenanceMark } from "@/components/world/Marks";
  * receiver. Staggering restarts flattens that peak.
  */
 export function DemandGuard() {
-  const wear = useKarkhana((s) => s.sim.bearingWear);
+  const wear = usePlantStore((s) => s.sim.bearingWear);
   const scenario = wear > 0.3 ? "degraded" : "normal";
   const [stagger, setStagger] = useState(5);
   const [contract, setContract] = useState(85);

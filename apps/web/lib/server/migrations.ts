@@ -1,13 +1,13 @@
 /*
-  Versioned Postgres schema. Applied in order, once each, tracked in karkhana_migrations.
+  Versioned Postgres schema. Applied in order, once each, tracked in noonshift_migrations.
   Add new migrations at the end; never edit one that has shipped.
 */
 export const MIGRATIONS: { id: string; statements: string[] }[] = [
   {
     id: "001_docs",
     statements: [
-      `create sequence if not exists karkhana_version`,
-      `create table if not exists karkhana_docs (
+      `create sequence if not exists noonshift_version`,
+      `create table if not exists noonshift_docs (
         kind text not null,
         id text not null,
         body jsonb not null,
@@ -15,28 +15,28 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
         updated_at timestamptz not null default now(),
         primary key (kind, id)
       )`,
-      `create index if not exists karkhana_docs_version on karkhana_docs (version)`,
-      `create index if not exists karkhana_docs_kind on karkhana_docs (kind)`,
+      `create index if not exists noonshift_docs_version on noonshift_docs (version)`,
+      `create index if not exists noonshift_docs_kind on noonshift_docs (kind)`,
     ],
   },
   {
     id: "002_readings",
     statements: [
-      `create table if not exists karkhana_readings (
+      `create table if not exists noonshift_readings (
         id bigserial primary key,
         machine_id text not null,
         channel text not null,
         ts bigint not null,
         data jsonb not null
       )`,
-      `create index if not exists karkhana_readings_mct on karkhana_readings (machine_id, channel, ts desc)`,
-      `create index if not exists karkhana_readings_ts on karkhana_readings (ts)`,
+      `create index if not exists noonshift_readings_mct on noonshift_readings (machine_id, channel, ts desc)`,
+      `create index if not exists noonshift_readings_ts on noonshift_readings (ts)`,
     ],
   },
   {
     id: "003_audit",
     statements: [
-      `create table if not exists karkhana_audit (
+      `create table if not exists noonshift_audit (
         seq bigserial primary key,
         ts bigint not null,
         actor text not null,
@@ -48,7 +48,7 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
         prev_hash text not null,
         hash text not null unique
       )`,
-      `create index if not exists karkhana_audit_entity on karkhana_audit (entity, entity_id)`,
+      `create index if not exists noonshift_audit_entity on noonshift_audit (entity, entity_id)`,
     ],
   },
 ];

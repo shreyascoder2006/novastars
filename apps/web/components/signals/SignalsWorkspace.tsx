@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import { ArrowSquareOut, Crosshair } from "@phosphor-icons/react";
 import { useAnalysis } from "@/lib/useAnalysis";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { useImported } from "@/lib/imported";
 import { assessQuality, spindleSpectra, buildBaseline, type DatasetRecord } from "@/lib/engine/analyze";
 import { bearingFrequencies, timeFeatures, amplitudeNear, noiseFloor, median } from "@/lib/engine/dsp";
@@ -30,7 +30,7 @@ type Source = "sim" | "cwru-normal-0hp" | "cwru-or007-0hp" | "imported";
 export function SignalsWorkspace() {
   const router = useRouter();
   const { analysis, vib, params } = useAnalysis();
-  const select = useKarkhana((s) => s.select);
+  const select = usePlantStore((s) => s.select);
   const imported = useImported((s) => s.signal);
   const [source, setSource] = useState<Source>("sim");
   const [channel, setChannel] = useState(0);

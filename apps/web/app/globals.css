@@ -4,7 +4,7 @@
   Noonshift design tokens: "Night grid".
   A dark, faintly green-black field; aurora green for clean energy and the primary action,
   solar amber for generation and labels, sky blue for storage, coral for carbon and faults.
-  The original Karkhana token names are kept (graphite, brass, signal, paper) so every
+  The token names are kept (graphite, brass, signal, paper) so every
   plant screen picks up the new palette without being rewritten.
 */
 :root {
@@ -43,7 +43,7 @@
   --grid: #9b8cff;
   --carbon: #ff7a5c;
 
-  /* Induscope's tokens, mapped onto the same palette */
+  /* Cluster page tokens, mapped onto the same palette */
   --color-bg: var(--graphite);
   --color-panel: #0f1715;
   --color-panel-2: #16201e;
@@ -358,7 +358,7 @@ input[type="range"].machined::-moz-range-thumb {
 .ns-flow { stroke-dasharray: 6 10; animation: ns-flow 1.6s linear infinite; }
 @keyframes ns-flow { to { stroke-dashoffset: -32; } }
 
-/* ---------- Induscope components ---------- */
+/* ---------- Cluster components ---------- */
 
 /* Cluster labels on the satellite map */
 .map-pin { display: flex; align-items: baseline; gap: 7px; padding: 5px 11px; border-radius: 99px; background: rgb(8 18 16 / 0.82); color: #fff; font-weight: 500; line-height: 1.3; font-size: 12.5px; white-space: nowrap; cursor: pointer; backdrop-filter: blur(6px); transition: background 0.2s; }

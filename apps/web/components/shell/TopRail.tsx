@@ -61,7 +61,7 @@ import {
 } from "@phosphor-icons/react";
 import { openPalette } from "./CommandPalette";
 import { startDemo } from "@/lib/demo/script";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { useFeed } from "@/lib/agents/feed";
 import { SyncBadge } from "./SyncBadge";
 import { RoleChip, AlertBell } from "./RoleGate";
@@ -169,9 +169,9 @@ const noSubscribe = () => () => {};
 
 export function TopRail() {
   const path = usePathname();
-  const scenario = useKarkhana((s) => s.scenario);
-  const setScenario = useKarkhana((s) => s.setScenario);
-  const reset = useKarkhana((s) => s.reset);
+  const scenario = usePlantStore((s) => s.scenario);
+  const setScenario = usePlantStore((s) => s.setScenario);
+  const reset = usePlantStore((s) => s.reset);
   const feedOpen = useFeed((s) => s.open);
   const unseen = useFeed((s) => s.unseen);
   const setFeed = useFeed((s) => s.setOpen);

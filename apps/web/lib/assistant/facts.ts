@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useAnalysis, useDecision } from "@/lib/useAnalysis";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { plant } from "@/lib/plant";
 import { inr } from "@/lib/engine/decision";
 import { simulateShift } from "@/lib/engine/shift";
@@ -24,10 +24,10 @@ const n = (v: number, d = 2) => (Math.abs(v) >= 100 ? Math.round(v).toLocaleStri
 export function usePlantFacts(): Fact[] {
   const { analysis } = useAnalysis();
   const decision = useDecision();
-  const sim = useKarkhana((s) => s.sim);
-  const scenario = useKarkhana((s) => s.scenario);
-  const workOrders = useKarkhana((s) => s.workOrders);
-  const inputs = useKarkhana((s) => s.decision);
+  const sim = usePlantStore((s) => s.sim);
+  const scenario = usePlantStore((s) => s.scenario);
+  const workOrders = usePlantStore((s) => s.workOrders);
+  const inputs = usePlantStore((s) => s.decision);
 
   return useMemo(() => {
     const f: Fact[] = [];
@@ -71,9 +71,9 @@ export function usePlantContext() {
   const facts = usePlantFacts();
   const { analysis } = useAnalysis();
   const result = useDecision();
-  const inputs = useKarkhana((s) => s.decision);
-  const sim = useKarkhana((s) => s.sim);
-  const scenario = useKarkhana((s) => s.scenario);
+  const inputs = usePlantStore((s) => s.decision);
+  const sim = usePlantStore((s) => s.sim);
+  const scenario = usePlantStore((s) => s.scenario);
   const role = useSession((s) => s.session?.role ?? null);
   const { draft } = usePlan(true);
   return useMemo(() => {

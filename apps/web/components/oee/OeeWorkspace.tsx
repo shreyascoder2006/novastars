@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { motion, useReducedMotion } from "motion/react";
 import { Pause, Play, Eye } from "@phosphor-icons/react";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { simulateShift, BREAKS, STEPS, STEP_S, START_H, END_H, TRUE_STATES, fmtHour, type MachineRun } from "@/lib/engine/shift";
 import { ProvenanceMark } from "@/components/world/Marks";
 
@@ -16,7 +16,7 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 export function OeeWorkspace() {
   const reduce = useReducedMotion();
-  const wear = useKarkhana((s) => s.sim.bearingWear);
+  const wear = usePlantStore((s) => s.sim.bearingWear);
   const scenario = wear > 0.3 ? "degraded" : "normal";
   const plant = useMemo(() => simulateShift(scenario, 0), [scenario]);
   const [sel, setSel] = useState("cnc-04");

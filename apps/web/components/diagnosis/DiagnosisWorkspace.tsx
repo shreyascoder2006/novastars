@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { ArrowRight, Crosshair } from "@phosphor-icons/react";
 import { useAnalysis, useDecision, useMachineTag } from "@/lib/useAnalysis";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { investigation } from "@/lib/engine/agents";
 import { PARTS, QUOTES, inr } from "@/lib/engine/decision";
 import { componentLabel } from "@/lib/components";
@@ -47,9 +47,9 @@ export function DiagnosisWorkspace() {
   const { analysis, params } = useAnalysis();
   const decision = useDecision();
   const tag = useMachineTag("cnc-04", analysis.tag);
-  const select = useKarkhana((s) => s.select);
-  const workOrders = useKarkhana((s) => s.workOrders);
-  const chosen = useKarkhana((s) => s.chosenSupplier);
+  const select = usePlantStore((s) => s.select);
+  const workOrders = usePlantStore((s) => s.workOrders);
+  const chosen = usePlantStore((s) => s.chosenSupplier);
   const approved = workOrders.some((w) => w.machineId === "cnc-04" && (w.status === "approved" || w.status === "in-progress" || w.status === "completed"));
   const top = analysis.hypotheses[0];
 

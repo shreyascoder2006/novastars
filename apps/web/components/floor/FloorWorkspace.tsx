@@ -11,7 +11,7 @@ import { useAnalysis, useMachineTag } from "@/lib/useAnalysis";
 import { twinById } from "@/lib/twins/registry";
 import { useFeed } from "@/lib/agents/feed";
 import { liveOverride, useLive } from "@/lib/live";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { Engraved, Plate, PlateField } from "@/components/world/Plate";
 import { InspectionTag } from "@/components/world/Tag";
 import { ProvenanceMark } from "@/components/world/Marks";
@@ -127,7 +127,7 @@ export function FloorWorkspace() {
     return () => window.clearInterval(id);
   }, [chal, machines]);
   const startChallenge = () => {
-    if (useKarkhana.getState().scenario !== "degraded") useKarkhana.getState().setScenario("degraded");
+    if (usePlantStore.getState().scenario !== "degraded") usePlantStore.getState().setScenario("degraded");
     setSelectedId(null);
     scene.current?.reset();
     const t0 = Date.now();

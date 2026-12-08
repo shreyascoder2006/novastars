@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Pause, Play, SkipForward, X, SpeakerHigh, SpeakerSlash, LinkSimple, Check } from "@phosphor-icons/react";
 import { TOURS, chaptersOf, chapterLink, useDemo, type Step, type TourId } from "@/lib/demo/script";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { ensureDemoOwner } from "@/lib/session";
 
 /** One shared player for the film's narration: neural voice clips in public/narration/{en,hi}/{chapter}.mp3. */
@@ -169,7 +169,7 @@ export function Autopilot() {
           return;
         }
         case "call":
-          if (s.fn === "degraded" && useKarkhana.getState().scenario !== "degraded") useKarkhana.getState().setScenario("degraded");
+          if (s.fn === "degraded" && usePlantStore.getState().scenario !== "degraded") usePlantStore.getState().setScenario("degraded");
           // the hosted demo's owner PIN is public, so the film can approve as the owner
           if (s.fn === "owner") await ensureDemoOwner();
           return;
@@ -248,7 +248,7 @@ export function Autopilot() {
           setCaption(null);
           router.push("/andon");
           await hold(45000);
-          if (useKarkhana.getState().scenario !== "degraded") useKarkhana.getState().setScenario("degraded");
+          if (usePlantStore.getState().scenario !== "degraded") usePlantStore.getState().setScenario("degraded");
           window.scrollTo(0, 0);
           i = -1;
         }

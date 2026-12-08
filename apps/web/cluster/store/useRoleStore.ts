@@ -25,6 +25,6 @@ export const useRoleStore = create<RoleState>()(
       setOrganizationId: (organizationId) => set({ organizationId }),
       setTier: (tier) => set({ tier }),
     }),
-    { name: "induscope-role-store", storage: createJSONStorage(() => localStorage) }
+    { name: "noonshift-role-store", storage: createJSONStorage(() => localStorage) }
   )
 );

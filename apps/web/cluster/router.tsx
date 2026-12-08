@@ -1,6 +1,6 @@
 "use client";
 
-// Induscope was written for react-router (HashRouter). This shim gives its pages the same three
+// The cluster pages use react-router style links. This shim gives its pages the same three
 // hooks and components on top of the Next.js app router, and maps its old paths onto Noonshift's.
 
 import NextLink from "next/link";

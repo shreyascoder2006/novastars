@@ -2,7 +2,7 @@
 Download the CC0 Poly Haven assets used by the 3D scenes into public/assets/.
 Run: python -I scripts/fetch_assets.py
 Every asset is CC0 (https://polyhaven.com/license). Attribution is listed in
-docs/context/03-tech-stack.md and public/assets/ASSETS.json anyway.
+docs/TECH_STACK.md and public/assets/ASSETS.json anyway.
 """
 import json
 import pathlib
@@ -10,7 +10,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "assets"
-UA = {"User-Agent": "karkhana-asset-fetch/1.0"}
+UA = {"User-Agent": "noonshift-asset-fetch/1.0"}
 
 HDRIS = ["empty_warehouse_01", "kloofendal_43d_clear_puresky"]
 TEXTURES = {

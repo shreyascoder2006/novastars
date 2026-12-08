@@ -92,11 +92,11 @@ export function auditHash(prevHash: string, e: Omit<AuditEntry, "seq" | "hash" |
 /* ---------------- memory ---------------- */
 
 type Mem = { version: number; docs: Map<string, Doc>; readings: Map<string, Reading[]>; audit: AuditEntry[] };
-const g = globalThis as unknown as { __karkhanaMem?: Mem };
+const g = globalThis as unknown as { __noonshiftMem?: Mem };
 const MAX_READINGS_PER_CHANNEL = 20_000;
 
 function memoryStore(): PlantStore {
-  const mem: Mem = (g.__karkhanaMem ??= { version: 0, docs: new Map(), readings: new Map(), audit: [] });
+  const mem: Mem = (g.__noonshiftMem ??= { version: 0, docs: new Map(), readings: new Map(), audit: [] });
   // instances created by an older build may lack the newer fields
   const loose = mem as Partial<Mem>;
   loose.readings ??= new Map<string, Reading[]>();
@@ -186,16 +186,16 @@ function postgresStore(url: string): PlantStore {
   let ready: Promise<unknown> | null = null;
   const init = () =>
     (ready ??= (async () => {
-      await sql`create table if not exists karkhana_migrations (id text primary key, applied_at timestamptz not null default now())`;
-      const done = new Set(((await sql`select id from karkhana_migrations`) as { id: string }[]).map((r) => r.id));
+      await sql`create table if not exists noonshift_migrations (id text primary key, applied_at timestamptz not null default now())`;
+      const done = new Set(((await sql`select id from noonshift_migrations`) as { id: string }[]).map((r) => r.id));
       for (const m of MIGRATIONS) {
         if (done.has(m.id)) continue;
         for (const stmt of m.statements) await sql.query(stmt);
-        await sql`insert into karkhana_migrations (id) values (${m.id}) on conflict do nothing`;
+        await sql`insert into noonshift_migrations (id) values (${m.id}) on conflict do nothing`;
       }
     })());
   const row = (r: Record<string, unknown>): Doc => ({ kind: r.kind as DocKind, id: String(r.id), body: r.body, version: Number(r.version), updatedAt: new Date(String(r.updated_at)).getTime() });
-  const headV = async () => Number(((await sql`select coalesce(max(version), 0) as v from karkhana_docs`)[0] as { v: string | number }).v);
+  const headV = async () => Number(((await sql`select coalesce(max(version), 0) as v from noonshift_docs`)[0] as { v: string | number }).v);
   const toReading = (r: Record<string, unknown>) => ({ ...(r.data as Reading), ts: Number(r.ts) });
   const toAudit = (r: Record<string, unknown>): AuditEntry => ({ seq: Number(r.seq), ts: Number(r.ts), actor: String(r.actor), role: String(r.role), action: String(r.action), entity: String(r.entity), entityId: String(r.entity_id), data: r.data, prevHash: String(r.prev_hash), hash: String(r.hash) });
 
@@ -204,31 +204,31 @@ function postgresStore(url: string): PlantStore {
     async since(v, kinds) {
       await init();
       const rows = (kinds
-        ? await sql`select * from karkhana_docs where version > ${v} and kind = any(${kinds}) order by version limit 2000`
-        : await sql`select * from karkhana_docs where version > ${v} order by version limit 2000`) as Record<string, unknown>[];
+        ? await sql`select * from noonshift_docs where version > ${v} and kind = any(${kinds}) order by version limit 2000`
+        : await sql`select * from noonshift_docs where version > ${v} order by version limit 2000`) as Record<string, unknown>[];
       return { version: await headV(), docs: rows.map(row) };
     },
     async put(docs) {
       await init();
       for (const d of docs) {
-        await sql`insert into karkhana_docs (kind, id, body, version, updated_at)
-          values (${d.kind}, ${d.id}, ${JSON.stringify(d.body)}::jsonb, nextval('karkhana_version'), now())
+        await sql`insert into noonshift_docs (kind, id, body, version, updated_at)
+          values (${d.kind}, ${d.id}, ${JSON.stringify(d.body)}::jsonb, nextval('noonshift_version'), now())
           on conflict (kind, id) do update set body = excluded.body, version = excluded.version, updated_at = now()`;
       }
       return headV();
     },
     async get(kind, id) {
       await init();
-      const r = (await sql`select body from karkhana_docs where kind = ${kind} and id = ${id}`) as { body: unknown }[];
+      const r = (await sql`select body from noonshift_docs where kind = ${kind} and id = ${id}`) as { body: unknown }[];
       return (r[0]?.body ?? null) as never;
     },
     async list(kind) {
       await init();
-      return ((await sql`select body from karkhana_docs where kind = ${kind} order by version`) as { body: unknown }[]).map((r) => r.body) as never;
+      return ((await sql`select body from noonshift_docs where kind = ${kind} order by version`) as { body: unknown }[]).map((r) => r.body) as never;
     },
     async remove(kind, id) {
       await init();
-      await sql`delete from karkhana_docs where kind = ${kind} and id = ${id}`;
+      await sql`delete from noonshift_docs where kind = ${kind} and id = ${id}`;
     },
     async head() {
       await init();
@@ -236,50 +236,50 @@ function postgresStore(url: string): PlantStore {
     },
     async reset() {
       await init();
-      await sql`delete from karkhana_docs where kind = any(${RESET_KINDS})`;
-      await sql`delete from karkhana_readings`;
-      await sql`insert into karkhana_docs (kind, id, body, version, updated_at)
-        values ('control', 'reset', ${JSON.stringify({ at: Date.now() })}::jsonb, nextval('karkhana_version'), now())
+      await sql`delete from noonshift_docs where kind = any(${RESET_KINDS})`;
+      await sql`delete from noonshift_readings`;
+      await sql`insert into noonshift_docs (kind, id, body, version, updated_at)
+        values ('control', 'reset', ${JSON.stringify({ at: Date.now() })}::jsonb, nextval('noonshift_version'), now())
         on conflict (kind, id) do update set body = excluded.body, version = excluded.version, updated_at = now()`;
       return headV();
     },
     async addReading(r) {
       await init();
-      await sql`insert into karkhana_readings (machine_id, channel, ts, data) values (${r.machineId}, ${r.channel}, ${r.ts}, ${JSON.stringify(r)}::jsonb)`;
+      await sql`insert into noonshift_readings (machine_id, channel, ts, data) values (${r.machineId}, ${r.channel}, ${r.ts}, ${JSON.stringify(r)}::jsonb)`;
     },
     async readings({ machineId, channel, since = 0, until = Number.MAX_SAFE_INTEGER, limit = 500 }) {
       await init();
       const rows = (channel
-        ? await sql`select ts, data from karkhana_readings where machine_id = ${machineId} and channel = ${channel} and ts between ${since} and ${until} order by ts desc limit ${limit}`
-        : await sql`select ts, data from karkhana_readings where machine_id = ${machineId} and ts between ${since} and ${until} order by ts desc limit ${limit}`) as Record<string, unknown>[];
+        ? await sql`select ts, data from noonshift_readings where machine_id = ${machineId} and channel = ${channel} and ts between ${since} and ${until} order by ts desc limit ${limit}`
+        : await sql`select ts, data from noonshift_readings where machine_id = ${machineId} and ts between ${since} and ${until} order by ts desc limit ${limit}`) as Record<string, unknown>[];
       return rows.map(toReading).reverse();
     },
     async pruneReadings(before) {
       await init();
-      const r = (await sql`with d as (delete from karkhana_readings where ts < ${before} returning 1) select count(*)::int as n from d`) as { n: number }[];
+      const r = (await sql`with d as (delete from noonshift_readings where ts < ${before} returning 1) select count(*)::int as n from d`) as { n: number }[];
       return r[0]?.n ?? 0;
     },
     async countReadings() {
       await init();
-      return Number(((await sql`select count(*)::bigint as n from karkhana_readings`)[0] as { n: string }).n);
+      return Number(((await sql`select count(*)::bigint as n from noonshift_readings`)[0] as { n: string }).n);
     },
     async appendAudit(e) {
       await init();
-      const prev = (await sql`select hash, seq from karkhana_audit order by seq desc limit 1`) as { hash: string; seq: string }[];
+      const prev = (await sql`select hash, seq from noonshift_audit order by seq desc limit 1`) as { hash: string; seq: string }[];
       const base = { ...e, ts: Date.now() };
       const prevHash = prev[0]?.hash ?? "genesis";
       const hash = auditHash(prevHash, base);
-      const r = (await sql`insert into karkhana_audit (ts, actor, role, action, entity, entity_id, data, prev_hash, hash)
+      const r = (await sql`insert into noonshift_audit (ts, actor, role, action, entity, entity_id, data, prev_hash, hash)
         values (${base.ts}, ${e.actor}, ${e.role}, ${e.action}, ${e.entity}, ${e.entityId}, ${JSON.stringify(e.data ?? null)}::jsonb, ${prevHash}, ${hash}) returning seq`) as { seq: string }[];
       return { ...base, seq: Number(r[0].seq), prevHash, hash };
     },
     async audit({ limit = 200, entity, entityId } = {}) {
       await init();
       const rows = (entity && entityId
-        ? await sql`select * from karkhana_audit where entity = ${entity} and entity_id = ${entityId} order by seq desc limit ${limit}`
+        ? await sql`select * from noonshift_audit where entity = ${entity} and entity_id = ${entityId} order by seq desc limit ${limit}`
         : entity
-          ? await sql`select * from karkhana_audit where entity = ${entity} order by seq desc limit ${limit}`
-          : await sql`select * from karkhana_audit order by seq desc limit ${limit}`) as Record<string, unknown>[];
+          ? await sql`select * from noonshift_audit where entity = ${entity} order by seq desc limit ${limit}`
+          : await sql`select * from noonshift_audit order by seq desc limit ${limit}`) as Record<string, unknown>[];
       return rows.map(toAudit).reverse();
     },
   };

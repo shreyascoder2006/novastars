@@ -1,4 +1,4 @@
-// Typed fetch client for the Induscope backend (backend/app/main.py).
+// Typed fetch client for the Noonshift backend (backend/app/main.py).
 // See backend/README.md for the endpoint list — every field returned here
 // traces to a real computation (app/engine + app/intelligence over
 // data-pipeline output), not a mock.

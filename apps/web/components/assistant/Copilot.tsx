@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Sparkle, CheckCircle } from "@phosphor-icons/react";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { decide, inr } from "@/lib/engine/decision";
 import { simulateShift } from "@/lib/engine/shift";
 import { startDemo } from "@/lib/demo/script";
@@ -95,7 +95,7 @@ export function Copilot() {
     };
 
     const run = async (actions: Action[]): Promise<CopilotOutput> => {
-      const before = { ...useKarkhana.getState().decision };
+      const before = { ...usePlantStore.getState().decision };
       useCopilot.setState({ running: true, steps: actions.map(describe), step: 0 });
       const done: string[] = [];
       const blocks: Block[] = [];
@@ -110,10 +110,10 @@ export function Copilot() {
             case "setDecision":
               if (pathRef.current !== "/maintenance") await go("/maintenance");
               await slide(DECISION_LABEL[a.key], a.value);
-              useKarkhana.getState().setDecision({ [a.key]: a.value }); // exact value even beyond the slider's range
+              usePlantStore.getState().setDecision({ [a.key]: a.value }); // exact value even beyond the slider's range
               break;
             case "setScenario":
-              useKarkhana.getState().setScenario(a.value);
+              usePlantStore.getState().setScenario(a.value);
               await sleep(600);
               break;
             case "focusMachine":
@@ -156,14 +156,14 @@ export function Copilot() {
       // read back what the prototype computed
       const kinds = new Set(actions.map((a) => a.kind));
       if (kinds.has("setDecision")) {
-        const now = useKarkhana.getState().decision;
+        const now = usePlantStore.getState().decision;
         const r0 = decide(before), r1 = decide(now);
         blocks.push({ type: "table", title: "Result from the repair screen", columns: ["", "Before", "Now on screen"], rows: [["Planned repair", inr(r0.planned.total), inr(r1.planned.total)], ["Breakdown", inr(r0.breakdown.total), inr(r1.breakdown.total)], ["**Saving by planning**", `**${inr(r0.difference)}**`, `**${inr(r1.difference)}**`]], align: ["l", "r", "r"] });
         blocks.push({ type: "actions", title: "Undo: restore the previous inputs", actions: (Object.keys(before) as (keyof typeof before)[]).filter((k) => before[k] !== now[k] && k in DECISION_LABEL).map((k) => ({ kind: "setDecision" as const, key: k as keyof typeof DECISION_LABEL, value: before[k] as number })), auto: false });
       }
       if (kinds.has("stagger")) {
         const v = (actions.find((a) => a.kind === "stagger") as { value: number }).value;
-        const sc = useKarkhana.getState().scenario === "degraded" ? "degraded" : "normal";
+        const sc = usePlantStore.getState().scenario === "degraded" ? "degraded" : "normal";
         const p0 = simulateShift(sc, 0).peakKVA, p1 = simulateShift(sc, v).peakKVA;
         blocks.push({ type: "table", title: "Result from the demand guard", columns: ["Restart pattern", "Billed peak", "Demand charge at ₹350/kVA"], rows: [["All together", `${p0.toFixed(1)} kVA`, inr(p0 * 350)], [`Staggered ${v} min`, `${p1.toFixed(1)} kVA`, inr(p1 * 350)]], align: ["l", "r", "r"] });
       }

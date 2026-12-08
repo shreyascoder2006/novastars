@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { DownloadSimple, SealCheck, SealWarning, UploadSimple, ShieldCheck } from "@phosphor-icons/react";
 import { plant } from "@/lib/plant";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { useAnalysis, useMachineTag } from "@/lib/useAnalysis";
 import { simulateShift } from "@/lib/engine/shift";
 import { seal, verify, download, canonical } from "@/lib/fingerprint";
@@ -28,9 +28,9 @@ const SECTIONS: { id: Section; label: string; desc: string }[] = [
 export function RecordWorkspace() {
   const { analysis } = useAnalysis();
   const hero = useMachineTag("cnc-04", analysis.tag);
-  const wear = useKarkhana((s) => s.sim.bearingWear);
-  const workOrders = useKarkhana((s) => s.workOrders);
-  const timeline = useKarkhana((s) => s.timeline);
+  const wear = usePlantStore((s) => s.sim.bearingWear);
+  const workOrders = usePlantStore((s) => s.workOrders);
+  const timeline = usePlantStore((s) => s.timeline);
   const shift = useMemo(() => simulateShift(wear > 0.3 ? "degraded" : "normal", 0), [wear]);
   const [machineId, setMachineId] = useState("cnc-04");
   const [on, setOn] = useState<Record<Section, boolean>>({ identity: true, utilisation: true, condition: true, maintenance: true, energy: true });
@@ -62,7 +62,7 @@ export function RecordWorkspace() {
       const r = await fetch("/api/v1/records", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ body: doc.body }) });
       if (r.ok) doc.serverRecord = (await r.json()).record;
     }
-    const name = `karkhana-health-record-${m.id}.json`;
+    const name = `noonshift-health-record-${m.id}.json`;
     download(name, JSON.stringify(doc, null, 2));
     setIssued({ value: doc.fingerprint.value, name });
   };

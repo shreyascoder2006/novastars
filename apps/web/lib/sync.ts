@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { setOutbox, useKarkhana, type OutboxOp, type TimelineEvent, type WorkOrder } from "./store";
+import { setOutbox, usePlantStore, type OutboxOp, type TimelineEvent, type WorkOrder } from "./store";
 
 /*
   Browser side of the plant API. Local writes go to an outbox that is flushed to
@@ -19,7 +19,7 @@ export type SyncState = {
 
 export const useSync = create<SyncState>(() => ({ status: "connecting", mode: null, version: 0, lastOkAt: null, pending: 0 }));
 
-const RESET_KEY = "karkhana-reset-seen";
+const RESET_KEY = "noonshift-reset-seen";
 const SEED_IDS = new Set(["t0", "t1", "t2"]);
 
 type Doc = { kind: "workorder" | "event" | "control"; id: string; body: unknown; version: number };
@@ -120,13 +120,13 @@ function apply(docs: Doc[], first: boolean) {
   }
   const workOrders = docs.filter((d) => d.kind === "workorder" && d.version > after).map((d) => d.body as WorkOrder);
   const events = docs.filter((d) => d.kind === "event" && d.version > after).map((d) => d.body as TimelineEvent);
-  if (reset || workOrders.length || events.length) useKarkhana.getState().mergeRemote({ workOrders, events, reset });
+  if (reset || workOrders.length || events.length) usePlantStore.getState().mergeRemote({ workOrders, events, reset });
 }
 
 /** First contact: send the server anything this browser has that it lacks. */
 function upload(docs: Doc[]) {
   const have = new Set(docs.map((d) => `${d.kind}:${d.id}`));
-  const s = useKarkhana.getState();
+  const s = usePlantStore.getState();
   const ops: OutboxOp[] = [
     ...s.workOrders.filter((w) => !have.has(`workorder:${w.id}`)).map((w) => ({ kind: "workorder" as const, body: w })),
     ...s.timeline.filter((e) => !SEED_IDS.has(e.id) && !have.has(`event:${e.id}`)).map((e) => ({ kind: "event" as const, body: e })),

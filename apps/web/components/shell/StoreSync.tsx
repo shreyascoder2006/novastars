@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { startSync } from "@/lib/sync";
 
-const KEY = "karkhana-demo-v1";
+const KEY = "noonshift-demo-v1";
 
 /**
  * Hydrates the persisted demo state, keeps tabs of this browser in step through storage
@@ -13,11 +13,11 @@ const KEY = "karkhana-demo-v1";
 export function StoreSync() {
   useEffect(() => {
     let stop: () => void = () => undefined;
-    void Promise.resolve(useKarkhana.persist.rehydrate()).then(() => {
+    void Promise.resolve(usePlantStore.persist.rehydrate()).then(() => {
       stop = startSync();
     });
     const onStorage = (e: StorageEvent) => {
-      if (e.key === KEY) void useKarkhana.persist.rehydrate();
+      if (e.key === KEY) void usePlantStore.persist.rehydrate();
     };
     window.addEventListener("storage", onStorage);
     return () => {

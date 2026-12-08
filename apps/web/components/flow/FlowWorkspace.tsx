@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { Pause, Play, ArrowsClockwise } from "@phosphor-icons/react";
 import { DEFAULT_LINE, simulateLine, speedupGains, type StationIn, type Snapshot } from "@/lib/engine/flow";
 import { inr } from "@/lib/engine/decision";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { PanelHead } from "@/components/ui/controls";
 import { ProvenanceMark } from "@/components/world/Marks";
 import { Plate } from "@/components/world/Plate";
@@ -14,7 +14,7 @@ const STATE_COLOR = { busy: "var(--ok)", starved: "#5a6163", blocked: "var(--bra
 const SPEEDS = [60, 300, 1200] as const;
 
 export function FlowWorkspace() {
-  const breakdownH = useKarkhana((s) => s.decision.unplannedDowntimeH);
+  const breakdownH = usePlantStore((s) => s.decision.unplannedDowntimeH);
   const [stations, setStations] = useState<StationIn[]>(DEFAULT_LINE);
   const [hours, setHours] = useState<8 | 96>(96);
   const [seed, setSeed] = useState(3);

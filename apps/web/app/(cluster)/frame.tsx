@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import { ClientOnly } from "@/components/shell/ClientOnly";
-import { InduscopeShell } from "@/induscope/Shell";
+import { ClusterShell } from "@/cluster/Shell";
 
 export function ClusterFrame({ children }: { children: ReactNode }) {
   return (
     <ClientOnly label="Opening the carbon workspace">
-      <InduscopeShell>{children}</InduscopeShell>
+      <ClusterShell>{children}</ClusterShell>
     </ClientOnly>
   );
 }

@@ -8,7 +8,7 @@ import clsx from "clsx";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Camera, ListBullets, PencilSimple, UploadSimple, Check, ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import { extractNameplate, type Extracted } from "@/lib/nameplate";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { simulateAxis, simulateSpindle, DEGRADED } from "@/lib/engine/sim";
 import { Plate, Engraved } from "@/components/world/Plate";
 import { ProvenanceMark } from "@/components/world/Marks";
@@ -45,8 +45,8 @@ type Form = { name: string; type: string; maker: string; model: string; serial: 
 
 export function OnboardWorkspace() {
   const reduce = useReducedMotion();
-  const addMachine = useKarkhana((s) => s.addMachine);
-  const onboarded = useKarkhana((s) => s.onboarded);
+  const addMachine = usePlantStore((s) => s.addMachine);
+  const onboarded = usePlantStore((s) => s.onboarded);
   const [step, setStep] = useState(0);
   const [method, setMethod] = useState<"photo" | "template" | "manual" | "upload" | null>(null);
   const [template, setTemplate] = useState<TemplateKey>("vmc");

@@ -1,12 +1,12 @@
 """
-Offline data preparation for the Karkhana AI demo.
+Offline data preparation for the Noonshift demo.
 
 Fetches small, openly available datasets and writes compact JSON into public/data:
   - CWRU Bearing Data Center: one healthy and one outer-race fault recording (12 kHz, drive end)
   - OpenStreetMap buildings (Overpass API) for the demo industrial area (fallback cache)
   - PVGIS 5.3 PVcalc result for the demo location (fallback cache)
 
-Run:  python -I scripts/fetch_data.py   (from the karkhana folder)
+Run:  python -I scripts/fetch_data.py   (from apps/web)
 Raw downloads go to scripts/.raw/ (gitignored). Outputs are deterministic.
 """
 import json
@@ -24,7 +24,7 @@ OUT = os.path.join(ROOT, "public", "data")
 os.makedirs(RAW, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 
-UA = {"User-Agent": "karkhana-ai-demo/0.1 (hackathon prototype)"}
+UA = {"User-Agent": "noonshift-ai-demo/0.1 (hackathon prototype)"}
 
 
 def get(url, dest=None, data=None):

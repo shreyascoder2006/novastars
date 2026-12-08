@@ -1,6 +1,6 @@
 "use client";
 
-import { useKarkhana, type WorkOrder } from "./store";
+import { usePlantStore, type WorkOrder } from "./store";
 import { useAnalysis, useDecision } from "./useAnalysis";
 import { PARTS, QUOTES, inr } from "./engine/decision";
 import { useSession } from "./session";
@@ -28,11 +28,11 @@ const clock = () => Date.now();
 export function usePlan(purchase = true) {
   const { analysis } = useAnalysis();
   const result = useDecision();
-  const inputs = useKarkhana((s) => s.decision);
-  const chosen = useKarkhana((s) => s.chosenSupplier);
-  const workOrders = useKarkhana((s) => s.workOrders);
-  const upsert = useKarkhana((s) => s.upsertWorkOrder);
-  const log = useKarkhana((s) => s.log);
+  const inputs = usePlantStore((s) => s.decision);
+  const chosen = usePlantStore((s) => s.chosenSupplier);
+  const workOrders = usePlantStore((s) => s.workOrders);
+  const upsert = usePlantStore((s) => s.upsertWorkOrder);
+  const log = usePlantStore((s) => s.log);
 
   const top = analysis.hypotheses[0];
   const active = workOrders.find((w) => w.machineId === "cnc-04" && w.status !== "rejected" && w.status !== "completed" && w.status !== "deferred");
@@ -79,7 +79,7 @@ export function usePlan(purchase = true) {
       simulated: true,
     });
     if (purchase) log({ machineId: "cnc-04", kind: "procurement", text: `Purchase request drafted for ${wo.parts.map((p) => p.name).join(", ")}. Simulated: no order has been placed.`, simulated: true });
-    useKarkhana.getState().setTagTorn(true);
+    usePlantStore.getState().setTagTorn(true);
   };
   const reject = () => {
     if (!canApprove) return;

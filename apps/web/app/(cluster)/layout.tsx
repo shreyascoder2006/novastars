@@ -5,7 +5,7 @@ import { ClusterFrame } from "./frame";
 // their pages are not part of a static shell and are exempt from instant-navigation checks.
 export const instant = false;
 
-/** Carbon and cluster workspaces (from Induscope): one factory context, loaded once from the API. */
+/** Carbon and cluster workspaces: one factory context, loaded once from the API. */
 export default function ClusterLayout({ children }: { children: ReactNode }) {
   return <ClusterFrame>{children}</ClusterFrame>;
 }

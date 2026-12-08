@@ -22,7 +22,7 @@ const SUGGEST = {
   hi: ["CNC-04 पर टैग क्यों लगा है?", "अगर मशीन 72 घंटे बंद रहे तो?", "टूटने तक इंतज़ार किया तो कितना खर्च?", "OEE का मतलब क्या है?", "बिजली का बिल कैसे घटेगा?", "आज प्लांट की स्थिति बताइए"],
 };
 
-export const openAsk = (q?: string) => window.dispatchEvent(new CustomEvent("karkhana:ask", { detail: { q } }));
+export const openAsk = (q?: string) => window.dispatchEvent(new CustomEvent("noonshift:ask", { detail: { q } }));
 
 /* ---------------- block renderers ---------------- */
 
@@ -322,8 +322,8 @@ export function AskPanel() {
       const d = (e as CustomEvent<{ q?: string }>).detail;
       if (d?.q) window.setTimeout(() => void ask(d.q!), 250);
     };
-    window.addEventListener("karkhana:ask", on);
-    return () => window.removeEventListener("karkhana:ask", on);
+    window.addEventListener("noonshift:ask", on);
+    return () => window.removeEventListener("noonshift:ask", on);
   }, [ask]);
 
   const listen = () => {

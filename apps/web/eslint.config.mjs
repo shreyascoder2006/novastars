@@ -5,11 +5,11 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Induscope's pages and 3D twin were ported as-is from a Vite app written before the
+  // The cluster pages and 3D twin were written before the
   // React Compiler rules existed. They behave correctly; these rules stay visible as
   // warnings until that code is refactored, instead of failing the build.
   {
-    files: ["induscope/**/*.{ts,tsx}"],
+    files: ["cluster/**/*.{ts,tsx}"],
     rules: {
       "react-hooks/set-state-in-effect": "warn",
       "react-hooks/purity": "warn",

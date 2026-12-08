@@ -16,7 +16,7 @@ export async function GET(req: Request) {
     const res = await fetch("https://overpass-api.de/api/interpreter", {
       method: "POST",
       body: new URLSearchParams({ data: query }),
-      headers: { "User-Agent": "karkhana-ai-prototype/0.1 (hackathon demo)" },
+      headers: { "User-Agent": "noonshift-ai-prototype/0.1 (hackathon demo)" },
       next: { revalidate: 86400 },
       signal: AbortSignal.timeout(25000),
     });

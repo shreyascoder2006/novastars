@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
-import { useKarkhana, type InspectMode } from "@/lib/store";
+import { usePlantStore, type InspectMode } from "@/lib/store";
 import { startDemo } from "@/lib/demo/script";
 
 type Item = { id: string; group: string; label: string; hint?: string; keywords?: string; run: () => void };
 
-export const openPalette = () => window.dispatchEvent(new Event("karkhana:palette"));
+export const openPalette = () => window.dispatchEvent(new Event("noonshift:palette"));
 
 /** Ctrl/Cmd+K: jump to any workspace or run a plant action from the keyboard. */
 export function CommandPalette() {
@@ -24,7 +24,7 @@ export function CommandPalette() {
 
   const items: Item[] = useMemo(() => {
     const go = (href: string) => () => router.push(href);
-    const st = () => useKarkhana.getState();
+    const st = () => usePlantStore.getState();
     const mode = (m: InspectMode) => () => {
       st().setMode(m);
       router.push("/inspect");
@@ -52,7 +52,7 @@ export function CommandPalette() {
       { id: "growth", group: "Grid", label: "Growth Lab: rooftop solar", hint: "/growth", keywords: "solar roof pvgis map", run: go("/growth") },
       // Carbon
       { id: "ledger", group: "Carbon", label: "Cluster carbon ledger", hint: "/ledger", keywords: "scope 1 scope 2 fuel emissions csv", run: go("/ledger") },
-      { id: "hotspots", group: "Carbon", label: "Factory hotspots", hint: "/hotspots", keywords: "induscope factory emissions breakdown", run: go("/hotspots") },
+      { id: "hotspots", group: "Carbon", label: "Factory hotspots", hint: "/hotspots", keywords: "factory emissions breakdown", run: go("/hotspots") },
       { id: "simulate", group: "Carbon", label: "Decarbonisation simulator", hint: "/simulate", keywords: "what if fuel switch measures", run: go("/simulate") },
       { id: "plan", group: "Carbon", label: "Reduction plan", hint: "/plan", keywords: "macc roadmap measures payback", run: go("/plan") },
       { id: "carbon", group: "Carbon", label: "CO₂ per part", hint: "/carbon", keywords: "co2 cbam emissions export part", run: go("/carbon") },
@@ -113,10 +113,10 @@ export function CommandPalette() {
     };
     const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("karkhana:palette", onOpen);
+    window.addEventListener("noonshift:palette", onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("karkhana:palette", onOpen);
+      window.removeEventListener("noonshift:palette", onOpen);
     };
   }, []);
 

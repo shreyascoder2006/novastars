@@ -31,14 +31,14 @@ export function ByopPanel({ peakBad, peakGood }: { peakBad: number; peakGood: nu
     setBusy(true);
     try {
       const blob = await drawCard(shop, r);
-      const file = new File([blob], "karkhana-result.png", { type: "image/png" });
+      const file = new File([blob], "noonshift-result.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: "Noonshift", text: `${inr(r.year)} a year back for a ${shop.machines}-machine shop` });
       } else {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "karkhana-result.png";
+        a.download = "noonshift-result.png";
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }

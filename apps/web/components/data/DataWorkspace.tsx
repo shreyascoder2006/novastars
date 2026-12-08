@@ -6,7 +6,7 @@ import clsx from "clsx";
 import { UploadSimple, FileCsv, Warning, CheckCircle, ArrowRight } from "@phosphor-icons/react";
 import { guessMapping, parseText, validate, type Field, type Mapping, type Parsed, type Report, type Unit } from "@/lib/ingest";
 import { useImported } from "@/lib/imported";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { PanelHead } from "@/components/ui/controls";
 import { Waveform } from "@/components/charts/Waveform";
 import { ProvenanceMark } from "@/components/world/Marks";
@@ -75,7 +75,7 @@ export function DataWorkspace() {
   const router = useRouter();
   const ingest = useIngest();
   const setImported = useImported((s) => s.set);
-  const log = useKarkhana((s) => s.log);
+  const log = usePlantStore((s) => s.log);
   const [file, setFile] = useState<{ name: string; text: string; size: number } | null>(null);
   const [preview, setPreview] = useState<{ parsed: Parsed; total: number } | null>(null);
   const [map, setMap] = useState<Mapping[]>([]);

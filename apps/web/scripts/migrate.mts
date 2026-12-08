@@ -8,15 +8,15 @@ if (!url) {
   process.exit(1);
 }
 const sql = neon(url);
-await sql`create table if not exists karkhana_migrations (id text primary key, applied_at timestamptz not null default now())`;
-const done = new Set(((await sql`select id from karkhana_migrations`) as { id: string }[]).map((r) => r.id));
+await sql`create table if not exists noonshift_migrations (id text primary key, applied_at timestamptz not null default now())`;
+const done = new Set(((await sql`select id from noonshift_migrations`) as { id: string }[]).map((r) => r.id));
 for (const m of MIGRATIONS) {
   if (done.has(m.id)) {
     console.log(`= ${m.id}`);
     continue;
   }
   for (const s of m.statements) await sql.query(s);
-  await sql`insert into karkhana_migrations (id) values (${m.id})`;
+  await sql`insert into noonshift_migrations (id) values (${m.id})`;
   console.log(`+ ${m.id}`);
 }
 console.log("schema up to date");

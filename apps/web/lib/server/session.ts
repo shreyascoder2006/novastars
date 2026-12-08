@@ -31,7 +31,7 @@ function pinFor(role: Role) {
 }
 
 function secret() {
-  return process.env.SESSION_SECRET || "karkhana-demo-secret-change-me";
+  return process.env.SESSION_SECRET || "noonshift-demo-secret-change-me";
 }
 
 const b64 = (s: string) => Buffer.from(s).toString("base64url");

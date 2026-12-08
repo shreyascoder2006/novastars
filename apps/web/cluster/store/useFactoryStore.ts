@@ -121,7 +121,7 @@ export const useFactoryStore = create<FactoryState>()(
       // addFactory/updateFactory remain for EDITING an already-onboarded factory,
       // which still runs the local client-side engine (src/lib/engine.ts) only —
       // there is no PATCH /api/factories/{id} endpoint yet to persist an edit,
-      // so this one gap remains local-only. Tracked in induscope_build_plan memory.
+      // so this one gap remains local-only. 
       addFactory: (f) => set({ factories: [...get().factories, f], baseline: f, selectedFactoryId: f.id, selectedNodeId: null, selectedInterventionIds: new Set(), simulation: simulate(f, new Set()) }),
       updateFactory: (f) => set({
         factories: get().factories.map((x) => x.id === f.id ? f : x),
@@ -150,7 +150,7 @@ export const useFactoryStore = create<FactoryState>()(
       clearInterventions: () => set({ selectedInterventionIds: new Set(), simulation: simulate(get().baseline, new Set()) }),
     }),
     {
-      name: "induscope-factory-store",
+      name: "noonshift-factory-store",
       storage: createJSONStorage(() => localStorage),
       // Only the demo-continuity slice persists — `factories`/`baseline`/
       // `symbiosisMatches` stay API-sourced every load() so a refresh never

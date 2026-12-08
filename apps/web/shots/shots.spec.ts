@@ -1,7 +1,7 @@
 import { test } from "@playwright/test";
 
-/* Screenshot sweep for before/after comparisons. SHOTS_DIR=docs/context/screenshots/<label> npx playwright test -c shots */
-const DIR = process.env.SHOTS_DIR ?? "docs/context/screenshots/latest";
+/* Screenshot sweep for before/after comparisons. SHOTS_DIR=shots/out/<label> npx playwright test -c shots */
+const DIR = process.env.SHOTS_DIR ?? "shots/out/latest";
 
 const PAGES: [string, string, number?][] = [
   ["floor", "/floor", 22000],

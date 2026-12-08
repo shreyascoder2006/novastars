@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "@phosphor-icons/react";
 import { plant } from "@/lib/plant";
 import { useAnalysis, useMachineTag } from "@/lib/useAnalysis";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { simulateShift, START_H, END_H } from "@/lib/engine/shift";
 import { useFeed } from "@/lib/agents/feed";
 import { liveOverride, useLive } from "@/lib/live";
@@ -30,7 +30,7 @@ export function AndonBoard() {
   const reduce = useReducedMotion();
   const { analysis } = useAnalysis();
   const hero = useMachineTag("cnc-04", analysis.tag);
-  const wear = useKarkhana((s) => s.sim.bearingWear);
+  const wear = usePlantStore((s) => s.sim.bearingWear);
   const shift = useMemo(() => simulateShift(wear > 0.3 ? "degraded" : "normal", 0), [wear]);
   const msgs = useFeed((s) => s.msgs);
   const [now, setNow] = useState<Date | null>(null);

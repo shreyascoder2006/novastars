@@ -130,7 +130,7 @@ const initial = () => ({
 let n = 0;
 const uid = (p: string) => `${p}-${Date.now().toString(36)}-${(n++).toString(36)}`;
 
-export const useKarkhana = create<State>()(
+export const usePlantStore = create<State>()(
   persist(
     (set, get) => ({
       ...initial(),
@@ -209,7 +209,7 @@ export const useKarkhana = create<State>()(
         }),
     }),
     {
-      name: "karkhana-demo-v1",
+      name: "noonshift-demo-v1",
       storage: createJSONStorage(() => localStorage),
       version: 1,
       skipHydration: true,

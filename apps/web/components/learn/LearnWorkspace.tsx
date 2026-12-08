@@ -9,7 +9,7 @@ import { Tex } from "./Tex";
 import { SensorLab } from "./SensorLab";
 import { MathLabs } from "./MathLabs";
 
-const ask = (q: string) => window.dispatchEvent(new CustomEvent("karkhana:ask", { detail: { q } }));
+const ask = (q: string) => window.dispatchEvent(new CustomEvent("noonshift:ask", { detail: { q } }));
 
 function Glossary() {
   const [q, setQ] = useState("");

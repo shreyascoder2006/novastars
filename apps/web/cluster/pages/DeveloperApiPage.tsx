@@ -37,7 +37,7 @@ export default function DeveloperApiPage() {
       <div>
         <h1 className="ns-title">Developer API</h1>
         <p className="text-[12px] text-[color:var(--color-muted)]">
-          A narrow, rate-limited, read-only slice of the Induscope API for ERP/accounting-software
+          A narrow, rate-limited, read-only slice of the Noonshift API for ERP/accounting-software
           integrations — the same real per-factory numbers the frontend shows, gated by an API key
           instead of open like the rest of this dev-only backend.
         </p>

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { DownloadSimple, Info } from "@phosphor-icons/react";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { simulateShift } from "@/lib/engine/shift";
 import { Slide } from "@/components/ui/controls";
 import { ProvenanceMark } from "@/components/world/Marks";
@@ -25,7 +25,7 @@ const WORKING_DAYS = 26;
  */
 export function CarbonWorkspace() {
   const reduce = useReducedMotion();
-  const wear = useKarkhana((s) => s.sim.bearingWear);
+  const wear = usePlantStore((s) => s.sim.bearingWear);
   const scenario = wear > 0.3 ? "degraded" : "normal";
   const plant = useMemo(() => simulateShift(scenario, 0), [scenario]);
   const [ef, setEf] = useState(0.727);
@@ -67,9 +67,9 @@ export function CarbonWorkspace() {
       },
       issued: new Date().toISOString(),
     });
-    download("karkhana-carbon-statement-BR-112.json", JSON.stringify(doc, null, 2));
+    download("noonshift-carbon-statement-BR-112.json", JSON.stringify(doc, null, 2));
     const csv = ["operation,machine,kWh_per_part,kgCO2e_per_part", ...steps.map((s) => `${s.op},${s.name},${(s.ownKWh + s.utilKWh).toFixed(4)},${s.kg.toFixed(4)}`), `total,,${perPartKWh.toFixed(4)},${perPartKg.toFixed(4)}`, `fingerprint_sha256,${doc.fingerprint.value},,`].join("\n");
-    download("karkhana-carbon-statement-BR-112.csv", csv, "text/csv");
+    download("noonshift-carbon-statement-BR-112.csv", csv, "text/csv");
     setBusy(false);
   };
 

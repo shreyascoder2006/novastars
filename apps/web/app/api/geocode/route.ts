@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   const params = new URLSearchParams({ q, format: "json", limit: "5", countrycodes: "in" });
   try {
     const r = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
-      headers: { "User-Agent": "karkhana-ai-prototype/0.1 (hackathon demo)", "Accept-Language": "en" },
+      headers: { "User-Agent": "noonshift-ai-prototype/0.1 (hackathon demo)", "Accept-Language": "en" },
       next: { revalidate: 86400 },
       signal: AbortSignal.timeout(8000),
     });

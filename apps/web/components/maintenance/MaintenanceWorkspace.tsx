@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import clsx from "clsx";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { FloppyDisk, X, Clock, Wrench, CheckCircle } from "@phosphor-icons/react";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { usePlan } from "@/lib/approval";
 import { OwnerGate } from "@/components/shell/RoleGate";
 import { WhatsAppAlert } from "@/components/whatsapp/WhatsAppAlert";
@@ -25,16 +25,16 @@ export function MaintenanceWorkspace() {
   const reduce = useReducedMotion();
   const { analysis } = useAnalysis();
   const result = useDecision();
-  const inputs = useKarkhana((s) => s.decision);
-  const setDecision = useKarkhana((s) => s.setDecision);
-  const saved = useKarkhana((s) => s.saved);
-  const saveScenario = useKarkhana((s) => s.saveScenario);
-  const chosen = useKarkhana((s) => s.chosenSupplier);
-  const chooseSupplier = useKarkhana((s) => s.chooseSupplier);
-  const setWO = useKarkhana((s) => s.setWorkOrder);
-  const log = useKarkhana((s) => s.log);
-  const timeline = useKarkhana((s) => s.timeline);
-  const completeRepair = useKarkhana((s) => s.completeRepair);
+  const inputs = usePlantStore((s) => s.decision);
+  const setDecision = usePlantStore((s) => s.setDecision);
+  const saved = usePlantStore((s) => s.saved);
+  const saveScenario = usePlantStore((s) => s.saveScenario);
+  const chosen = usePlantStore((s) => s.chosenSupplier);
+  const chooseSupplier = usePlantStore((s) => s.chooseSupplier);
+  const setWO = usePlantStore((s) => s.setWorkOrder);
+  const log = usePlantStore((s) => s.log);
+  const timeline = usePlantStore((s) => s.timeline);
+  const completeRepair = usePlantStore((s) => s.completeRepair);
   const tag = useMachineTag("cnc-04", analysis.tag);
   const [purchase, setPurchase] = useState(true);
   const [finding, setFinding] = useState("");
@@ -327,7 +327,7 @@ export function MaintenanceWorkspace() {
               disabled={!finding}
               onClick={() => {
                 completeRepair(active.id, finding);
-                useKarkhana.getState().setTagTorn(false);
+                usePlantStore.getState().setTagTorn(false);
                 setFinding("");
               }}
               className="h-9 rounded-[2px] bg-paper font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-ink disabled:opacity-40"

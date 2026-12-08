@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X, ArrowUpRight } from "@phosphor-icons/react";
 import { useAnalysis, useDecision } from "@/lib/useAnalysis";
-import { useKarkhana } from "@/lib/store";
+import { usePlantStore } from "@/lib/store";
 import { nextReport, useFeed, type AgentLevel } from "@/lib/agents/feed";
 import { ProvenanceMark } from "@/components/world/Marks";
 import { Briefing } from "./Briefing";
@@ -31,7 +31,7 @@ export function AgentFeed() {
   const reduce = useReducedMotion();
   const { analysis } = useAnalysis();
   const decision = useDecision();
-  const timeline = useKarkhana((s) => s.timeline);
+  const timeline = usePlantStore((s) => s.timeline);
   const { open, msgs, setOpen, push } = useFeed();
   const [tab, setTab] = useState<"agents" | "act" | "timeline">("agents");
   const [now, setNow] = useState(0);
