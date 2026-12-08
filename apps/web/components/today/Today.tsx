@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Drop, Microphone, PaperPlaneRight, Power, SpeakerHigh, SunHorizon, WhatsappLogo } from "@phosphor-icons/react";
@@ -10,6 +11,9 @@ import { HABIT, STEPS, autoShift, clearSky, clock, score, solarKw } from "@/lib/
 import { istHour, lightAt, nextChange, understand, type Lang } from "@/lib/noon/now";
 import { inr } from "@/nova/format";
 import { LOCALE, WORDS } from "./words";
+
+// the live 3D plant on larger screens; phones keep the light drawn sky
+const TodayPlant = dynamic(() => import("./TodayPlant"), { ssr: false });
 
 type Rec = { lang: string; start: () => void; onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null };
 
@@ -35,6 +39,7 @@ export function Today() {
   const [q, setQ] = useState("");
   const [answer, setAnswer] = useState("");
   const [hearing, setHearing] = useState(false);
+  const [wide] = useState(() => typeof window !== "undefined" && window.innerWidth >= 900);
   const w = WORDS[lang] ?? WORDS.en;
 
   useEffect(() => {
@@ -116,11 +121,12 @@ export function Today() {
   return (
     <div lang={lang} className={clsx("min-h-full bg-graphite pb-28", lang !== "en" && "[font-family:var(--font-mukta),'Noto_Sans_Gujarati','Gujarati_Sangam_MN',sans-serif]")}>
       <section className="relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${top}, ${bottom})`, transition: "background 2s" }} aria-label={w.light[band.light]}>
-        {!up ? <Stars /> : null}
-        <motion.div aria-hidden className="absolute rounded-full" style={{ width: 110, height: 110, marginLeft: -55, marginTop: -55, background: up ? "radial-gradient(circle,#fffbe6 32%,#ffd98a 52%,transparent 72%)" : "radial-gradient(circle at 38% 36%,#f2f5ff 30%,#c4d0ea 56%,transparent 60%)", filter: up ? "drop-shadow(0 0 50px #ffd98a)" : "drop-shadow(0 0 22px #8fa8d8)" }} initial={{ left: "0%", top: "80%", opacity: 0 }} animate={{ left: `${sx}%`, top: `${sy}%`, opacity: up ? 1 : 0.85 }} transition={{ duration: 1.8, ease: [0.2, 0, 0, 1] }} />
-        <Skyline />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b1110] via-black/30 via-45% to-transparent" />
-        <div className="relative mx-auto flex min-h-[500px] max-w-[1180px] flex-col justify-between px-5 pb-12 pt-6 md:min-h-[560px] md:px-8">
+        {wide ? <TodayPlant hour={hour} /> : null}
+        {!up && !wide ? <Stars /> : null}
+        {wide ? null : <motion.div aria-hidden className="absolute rounded-full" style={{ width: 110, height: 110, marginLeft: -55, marginTop: -55, background: up ? "radial-gradient(circle,#fffbe6 32%,#ffd98a 52%,transparent 72%)" : "radial-gradient(circle at 38% 36%,#f2f5ff 30%,#c4d0ea 56%,transparent 60%)", filter: up ? "drop-shadow(0 0 50px #ffd98a)" : "drop-shadow(0 0 22px #8fa8d8)" }} initial={{ left: "0%", top: "80%", opacity: 0 }} animate={{ left: `${sx}%`, top: `${sy}%`, opacity: up ? 1 : 0.85 }} transition={{ duration: 1.8, ease: [0.2, 0, 0, 1] }} />}
+        {wide ? null : <Skyline />}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b1110] via-black/20 via-45% to-transparent" />
+        <div className="relative mx-auto flex min-h-[500px] max-w-[1180px] flex-col justify-between px-5 pb-12 pt-6 md:min-h-[min(680px,calc(100dvh-130px))] md:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-[18px] font-medium text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">{w.hello(hour)}</p>
             <div role="group" aria-label="Language" className="flex rounded-full bg-black/45 p-1 backdrop-blur">
@@ -130,7 +136,7 @@ export function Today() {
             </div>
           </div>
           <div>
-            <h1 className="max-w-[14ch] text-[clamp(44px,7.6vw,92px)] font-semibold leading-[1] tracking-[-0.04em] text-white" data-testid="today-light">{w.light[band.light]}</h1>
+            <h1 className="max-w-[14ch] text-[clamp(44px,7.6vw,92px)] font-semibold leading-[1] tracking-[-0.04em] text-white [text-shadow:0_2px_30px_rgba(0,0,0,.55)]" data-testid="today-light">{w.light[band.light]}</h1>
             <p className="mt-4 text-[clamp(18px,2vw,23px)] text-white">
               <span className="mr-2 inline-block h-3.5 w-3.5 rounded-full" style={{ background: LIGHT[band.light], boxShadow: `0 0 20px ${LIGHT[band.light]}` }} /> {w.until(band.until)}. {w.advice[band.light](band.cheapFrom)}
             </p>

@@ -18,17 +18,19 @@ import type { LoadId } from "@/lib/blackout/model";
 /** Written by the page, read every frame. `soc` and `sun` are 0..1; flows are on or off. */
 export type Stage = { hour: number; soc: number; sun: boolean; grid: boolean; battery: boolean; lit: LoadId[] };
 export type StageRef = RefObject<Stage>;
-export type Shot = "wide" | "close" | "battery";
+export type Shot = "wide" | "close" | "battery" | "hero";
 
+/** Where the camera stands, then what it looks at. */
 const SHOTS: Record<Shot, [number, number, number, number, number, number]> = {
   wide: [39, 13.5, 34, 14.5, -0.6, 6],
   close: [34, 9, 32, 13, 0.6, 5],
+  hero: [41, 7.4, 36, 1.5, 3.6, 2],
   battery: [47, 9.5, 33, 17, -0.4, 7],
 };
 
-export function BlackoutScene({ stage, lit, shot, calm, onToggle }: { stage: StageRef; lit: LoadId[]; shot: Shot; calm: boolean; onToggle: (id: LoadId) => void }) {
+export function BlackoutScene({ stage, lit, shot, calm, onToggle, paused }: { stage: StageRef; lit: LoadId[]; shot: Shot; calm: boolean; onToggle: (id: LoadId) => void; paused?: boolean }) {
   return (
-    <KitCanvas hdri="sky" background="#0a0f18" bloom={0.8} envIntensity={0.4} aoRadius={1.2} maxTier="medium" camera={{ position: [44, 20, 40], fov: 34, near: 0.2, far: 260 }} ariaLabel="3D factory during a power cut">
+    <KitCanvas frameloop={paused ? "never" : "always"} hdri="sky" background="#0a0f18" bloom={0.8} envIntensity={0.4} aoRadius={1.2} maxTier="medium" camera={{ position: [44, 20, 40], fov: 34, near: 0.2, far: 260 }} ariaLabel="3D factory during a power cut">
       <Plant stage={stage} lit={lit} calm={calm} onToggle={onToggle} />
       <Camera shot={shot} calm={calm} />
     </KitCanvas>
@@ -41,14 +43,17 @@ function Camera({ shot, calm }: { shot: Shot; calm: boolean }) {
   useEffect(() => {
     const [x, y, z, a, b, c] = SHOTS[shot];
     // narrow screens need more distance to fit the same building
-    const k = aspect < 1 ? 1.75 : aspect < 1.5 ? 1.2 : 1;
+    const k = shot === "hero" ? 1 : aspect < 1 ? 1.75 : aspect < 1.5 ? 1.2 : 1;
     const id = window.setTimeout(() => void cc.current?.setLookAt(a + (x - a) * k, b + (y - b) * k, c + (z - c) * k, a, b, c, !calm), 30);
     return () => window.clearTimeout(id);
   }, [shot, aspect, calm]);
+  useFrame(({ clock }, dt) => {
+    if (shot === "hero" && !calm) cc.current?.rotate(Math.cos(clock.elapsedTime * 0.16) * dt * 0.012, 0, false);
+  });
+  if (shot === "hero") return <CameraControls ref={cc} enabled={false} smoothTime={2.2} maxDistance={90} />;
   return <CameraControls ref={cc} makeDefault smoothTime={1.3} draggingSmoothTime={0.15} minDistance={8} maxDistance={90} maxPolarAngle={Math.PI / 2.1} mouseButtons-wheel={0} touches-one={0} />;
 }
 
-const skyTop = [["#03060d", "#12203a"], ["#1f5f9a", "#16264a"]];
 function Sky({ stage }: { stage: StageRef }) {
   const mat = useMemo(
     () =>
@@ -62,12 +67,12 @@ function Sky({ stage }: { stage: StageRef }) {
       }),
     [],
   );
-  const c = useMemo(() => ({ night: new THREE.Color(skyTop[0][0]), day: new THREE.Color(skyTop[1][0]), nightLow: new THREE.Color("#0f1b2d"), dayLow: new THREE.Color("#b9d6e2"), dusk: new THREE.Color("#e0662c"), duskTop: new THREE.Color("#24264f") }), []);
+  const c = useMemo(() => ({ night: new THREE.Color("#03060d"), day: new THREE.Color("#0a56c8").multiplyScalar(1.7), nightLow: new THREE.Color("#0f1b2d"), dayLow: new THREE.Color("#a9d4ff").multiplyScalar(1.9), dusk: new THREE.Color("#ff6a1e").multiplyScalar(1.5), duskTop: new THREE.Color("#24264f") }), []);
   useFrame(({ scene }) => {
     const { up, low } = light(stage.current?.hour ?? 12);
     mat.uniforms.top.value.copy(c.night).lerp(c.day, up).lerp(c.duskTop, low * 0.6);
     mat.uniforms.low.value.copy(c.nightLow).lerp(c.dayLow, up).lerp(c.dusk, low * 0.75);
-    scene.fog?.color.copy(mat.uniforms.low.value).multiplyScalar(0.7);
+    scene.fog?.color.copy(mat.uniforms.low.value).multiplyScalar(0.8);
   });
   return (
     <mesh material={mat} renderOrder={-1}>
@@ -76,11 +81,26 @@ function Sky({ stage }: { stage: StageRef }) {
   );
 }
 
+function SunDisc({ stage }: { stage: StageRef }) {
+  const m = useRef<THREE.Mesh>(null);
+  useFrame(() => {
+    const { a } = light(stage.current?.hour ?? 12);
+    m.current?.position.set(-52 - Math.cos(a) * 34, 3 + Math.sin(a) * 27, -84);
+    if (m.current) m.current.visible = Math.sin(a) > -0.05;
+  });
+  return (
+    <mesh ref={m}>
+      <sphereGeometry args={[3.4, 32, 24]} />
+      <meshBasicMaterial color={[5, 3.6, 1.9]} toneMapped={false} fog={false} />
+    </mesh>
+  );
+}
+
 /** How high the sun is (0..1) and how close it is to the horizon (0..1). */
 function light(hour: number) {
   const h = ((hour % 24) + 24) % 24;
   const s = Math.sin(((h - 6) / 12) * Math.PI);
-  return { up: Math.min(1, Math.max(0, s) * 1.5), low: Math.max(0, 1 - Math.abs(s) * 2.6), a: ((h - 6) / 12) * Math.PI };
+  return { up: Math.min(1, Math.max(0, s) * 1.5), low: Math.max(0, 1 - Math.abs(s) * (s < 0 ? 4.5 : 2.4)), a: ((h - 6) / 12) * Math.PI };
 }
 
 const WARM = new THREE.Color("#ff9a52");
@@ -101,26 +121,27 @@ function Plant({ stage, lit, calm, onToggle }: { stage: StageRef; lit: LoadId[];
     const lampsOn = s.lit.includes("lights") ? 1 : 0;
     mood.current.lamps = lampsOn;
     mood.current.day = up;
-    scene.environmentIntensity = 0.06 + up * 0.5;
+    scene.environmentIntensity = 0.06 + up * 0.75;
     if (key.current) {
       const day = up > 0.02;
       key.current.position.set(11 + (day ? -Math.cos(a) * 34 : 18), day ? 8 + Math.sin(a) * 28 : 26, 22);
-      key.current.intensity = day ? 0.5 + up * 2 : 0.35;
+      key.current.intensity = day ? 0.6 + up * 3.6 : 0.35;
       key.current.color.copy(day ? WHITE : MOON);
       if (day) key.current.color.lerp(WARM, low);
     }
-    if (hemi.current) hemi.current.intensity = 0.14 + up * 0.4;
+    if (hemi.current) hemi.current.intensity = 0.14 + up * 0.9;
     if (stars.current) stars.current.visible = up < 0.35;
     lamps.current?.children.forEach((l, i) => {
       const p = l as THREE.PointLight;
       // each lamp strikes a beat after the last one
-      p.intensity = THREE.MathUtils.damp(p.intensity, lampsOn * 90, lampsOn ? 5 - i * 0.5 : 16, dt);
+      p.intensity = THREE.MathUtils.damp(p.intensity, lampsOn * (90 - up * 60), lampsOn ? 5 - i * 0.5 : 16, dt);
     });
   });
   return (
     <>
       <fog attach="fog" args={["#0d1520", 55, 135]} />
       <Sky stage={stage} />
+      <SunDisc stage={stage} />
       <group ref={stars}><Stars radius={90} depth={20} count={1600} factor={3.5} saturation={0} fade speed={0.4} /></group>
       <directionalLight ref={key} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-24} shadow-camera-right={24} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-camera-far={90} shadow-bias={-0.0004} shadow-normalBias={0.03} target-position={[11, 0, 7]} />
       <hemisphereLight ref={hemi} args={["#b9cfe6", "#2a2620", 0.3]} />
@@ -248,7 +269,7 @@ function Town({ stage }: { stage: StageRef }) {
   }, [sheds]);
   useFrame((_, dt) => {
     const s = stage.current;
-    if (s) glow.emissiveIntensity = THREE.MathUtils.damp(glow.emissiveIntensity, s.grid ? 0.3 + (1 - light(s.hour).up) * 2.2 : 0, s.grid ? 3 : 14, dt);
+    if (s) glow.emissiveIntensity = THREE.MathUtils.damp(glow.emissiveIntensity, s.grid ? (1 - light(s.hour).up) * 2.2 : 0, s.grid ? 3 : 14, dt);
   });
   return (
     <>
