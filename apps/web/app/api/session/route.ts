@@ -13,7 +13,7 @@ import { ensureSeed } from "@/lib/server/seed";
                         { role, pin, name }  a role PIN from the environment (or the demo PINs)
                         Sets an HttpOnly cookie signed with HMAC-SHA256.
   DELETE /api/session   sign out
-  Sign-in attempts are rate limited per IP (10 a minute).
+  Sign-in attempts are rate limited per IP (10 a minute; 120 for a correct public demo PIN).
 */
 
 const SignInZ = z.union([
@@ -30,9 +30,11 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const rl = rateLimit(`signin:${clientIp(req)}`, 10);
-  if (!rl.ok) return tooMany(rl.retryAfterS);
   const p = SignInZ.safeParse(await req.json().catch(() => null));
+  // the demo PINs are public and every new visitor signs in with one, so a room on one network needs more headroom
+  const publicDemo = p.success && "role" in p.data && demoMode() && checkPin(p.data.role as Role, p.data.pin);
+  const rl = publicDemo ? rateLimit(`signin-demo:${clientIp(req)}`, 120) : rateLimit(`signin:${clientIp(req)}`, 10);
+  if (!rl.ok) return tooMany(rl.retryAfterS);
   if (!p.success) return NextResponse.json({ error: "Choose a role or enter your phone, and the PIN" }, { status: 400 });
 
   if ("phone" in p.data) {
