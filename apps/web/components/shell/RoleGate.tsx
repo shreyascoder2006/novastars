@@ -76,7 +76,7 @@ export function RoleChip() {
 
 /** Under the top rail on every page of the hosted demo: who you are, and one-click persona switching with the PINs visible. */
 /** City, grid and carbon workspaces have no plant personas, so the persona bar stays off them. */
-const NO_PERSONAS = ["/city", "/grid", "/ledger", "/hotspots", "/simulate", "/plan", "/regulator", "/portfolio", "/intake", "/co2-exchange", "/report", "/consent", "/carbon-api"];
+const NO_PERSONAS = ["/today", "/xray", "/blackout", "/noon", "/wave", "/bill", "/sunscan", "/city", "/grid", "/ledger", "/hotspots", "/simulate", "/plan", "/regulator", "/portfolio", "/intake", "/co2-exchange", "/report", "/consent", "/carbon-api"];
 
 export function DemoBar() {
   const path = usePathname();
