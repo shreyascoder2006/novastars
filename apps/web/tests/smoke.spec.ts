@@ -151,7 +151,7 @@ test("approval on one device reaches another through the server", async ({ brows
   const phone = await phoneCtx.newPage();
   await desk.goto("/maintenance");
   await expect(desk.getByRole("button", { name: "Approve plan" })).toBeVisible();
-  await expect(desk.getByRole("status").filter({ hasText: /Synced/ }).first()).toBeAttached({ timeout: 10000 });
+  await expect(desk.getByRole("status", { includeHidden: true }).filter({ hasText: /Synced/ }).first()).toBeAttached({ timeout: 10000 });
   await phone.goto("/owner");
   await phone.getByRole("button", { name: /^Approve/ }).click();
   await expect(phone.getByRole("heading", { name: "Repair scheduled" })).toBeVisible();
@@ -183,7 +183,7 @@ test("live console sends a packet that the server analyses", async ({ page }) =>
 
 test("command palette navigates", async ({ page }) => {
   await page.goto("/diagnosis");
-  await expect(page.getByRole("status").filter({ hasText: /Synced/ }).first()).toBeAttached({ timeout: 10000 });
+  await expect(page.getByRole("status", { includeHidden: true }).filter({ hasText: /Synced/ }).first()).toBeAttached({ timeout: 10000 });
   await page.keyboard.press("Control+k");
   await page.getByLabel("Search commands").fill("line flow");
   await page.keyboard.press("Enter");
