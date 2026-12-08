@@ -32,7 +32,7 @@ export const FILM: Chapter[] = [
     title: "A small factory, running blind",
     hi: { title: "एक छोटा कारखाना, बिना जानकारी के", caption: { title: "डेमो प्लांट 01", body: "एक भारतीय ऑटो-पार्ट्स शॉप की छह मशीनें। उनमें से एक खराब होने लगी है, और अभी किसी को सुनाई नहीं देता।" }, narration: "यह है डेमो प्लांट 01, छह मशीनों वाली एक दुकान, जो ऑटो सप्लायर के लिए पार्ट्स बनाती है। हर मशीन पर तीन क्लिप-ऑन सेंसर लगे हैं: कंपन, करंट और तापमान के लिए। मशीन चार के स्पिंडल को देखिए। उसकी आगे वाली बेयरिंग में एक छोटी दरार है, और हर बार जब कोई बॉल उस पर से गुज़रती है, तो हाउसिंग बज उठती है। दुकान में किसी को सुनाई नहीं देता, पर कारखाना सुन लेता है।" },
     caption: { title: "Meet Demo Plant 01", body: "Six machines in an Indian auto-component shop. One of them is starting to fail, and nobody can hear it yet." },
-    narration: "This is Demo Plant 01, a six-machine shop that makes parts for an auto supplier. Each machine carries three clip-on sensors: one for vibration, one for current, and one for temperature. Watch the spindle of machine four. Its front bearing has a small crack, and every time a ball rolls over it, the housing rings. The shop can't hear it, but NovaStar can.",
+    narration: "This is Demo Plant 01, a six-machine shop that makes parts for an auto supplier. Each machine carries three clip-on sensors: one for vibration, one for current, and one for temperature. Watch the spindle of machine four. Its front bearing has a small crack, and every time a ball rolls over it, the housing rings. The shop can't hear it, but Noonshift can.",
     steps: [
       { t: "call", fn: "degraded" },
       { t: "go", path: "/inspect" },
@@ -81,7 +81,7 @@ export const FILM: Chapter[] = [
     title: "Hear it. See it grow.",
     hi: { title: "सुनिए। बढ़ते हुए देखिए।", caption: { title: "स्टेथोस्कोप व्यू", body: "कंपन को आवाज़ में बदला गया है: यह भनभनाहट ही खराबी है। नीचे, तीस दिनों के स्पेक्ट्रम एक उभार बनाते हैं।" }, narration: "यह रही उस खराबी की आवाज़। कारखाना कंपन को आवाज़ में बदल देता है, जैसे मिस्त्री स्टेथोस्कोप से सुनते हैं। यह हल्की, लगातार खटखट ही वह दरार है। नीचे, तीस दिनों के स्पेक्ट्रम में खराबी की फ़्रीक्वेंसी हर दिन बढ़ती दिखती है।" },
     caption: { title: "The stethoscope view", body: "The demodulated vibration, played as sound: the buzz is the spall. Below it, thirty days of spectra rise into a ridge." },
-    narration: "Here is what that fault sounds like. NovaStar turns the vibration into sound, the way a technician listens with a stethoscope. That faint, regular knock is the crack. Below it, thirty days of spectra show the fault frequency rising, day after day.",
+    narration: "Here is what that fault sounds like. Noonshift turns the vibration into sound, the way a technician listens with a stethoscope. That faint, regular knock is the crack. Below it, thirty days of spectra show the fault frequency rising, day after day.",
     steps: [
       { t: "go", path: "/signals" },
       { t: "wait", ms: 3000 },
@@ -152,7 +152,7 @@ export const FILM: Chapter[] = [
     title: "More than maintenance",
     hi: { title: "मेंटेनेंस से आगे", caption: { title: "उसी क्लैंप से OEE", body: "हर मशीन की उपलब्धता, रफ़्तार और गुणवत्ता, सिर्फ़ करंट से। पूरा दिन दोबारा देखिए।" }, narration: "वही करंट क्लैंप उत्पादकता भी मापता है। सिर्फ़ मोटर के करंट से कारखाना पता लगा लेता है कि हर मशीन कब कटिंग कर रही थी, कब खाली चल रही थी और कब बंद थी, और उससे ओ ई ई निकालता है। यह रहा पूरा दिन, दोबारा।" },
     caption: { title: "OEE from the same clamp", body: "Availability, speed and quality for every machine, worked out from current alone. Replay the whole day." },
-    narration: "The same current clamp also measures productivity. From the motor current alone, NovaStar works out when each machine was cutting, idling, or stopped, and turns that into OEE. Here is the whole day, replayed.",
+    narration: "The same current clamp also measures productivity. From the motor current alone, Noonshift works out when each machine was cutting, idling, or stopped, and turns that into OEE. Here is the whole day, replayed.",
     steps: [
       { t: "go", path: "/oee" },
       { t: "wait", ms: 2500 },
@@ -193,8 +193,8 @@ export const FILM: Chapter[] = [
     id: "story",
     title: "Before and after",
     hi: { title: "पहले और बाद", caption: { title: "कारखाना के साथ और बिना एक महीना", body: "वही दुकान, वही मशीनें। हर आँकड़ा उन्हीं इंजनों से आता है जो आपने अभी देखे।" }, narration: "यह रहा नतीजा: वही दुकान, वही मशीनें, एक महीना, एक बार कारखाना के बिना और एक बार उसके साथ। इस पेज का हर आँकड़ा उन्हीं इंजनों से आता है, जो आपने अभी देखे।" },
-    caption: { title: "One month, with and without NovaStar", body: "Same shop, same machines. Every number comes from the engines you just watched." },
-    narration: "Here is the result: the same shop and the same machines over one month, once without NovaStar and once with it. Every number on this page comes from the engines you have just watched.",
+    caption: { title: "One month, with and without Noonshift", body: "Same shop, same machines. Every number comes from the engines you just watched." },
+    narration: "Here is the result: the same shop and the same machines over one month, once without Noonshift and once with it. Every number on this page comes from the engines you have just watched.",
     steps: [
       { t: "go", path: "/story" },
       { t: "wait", ms: 15500 },

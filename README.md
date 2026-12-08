@@ -1,6 +1,6 @@
 <div align="center">
 
-# NovaStar
+# Noonshift
 
 **Clean power for India's industrial clusters.**
 
@@ -10,7 +10,7 @@ Plan solar, battery and grid power for a factory or a whole cluster, keep the ca
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs) ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react) ![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?logo=fastapi) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-R3F-000?logo=threedotjs) ![HiGHS LP](https://img.shields.io/badge/optimiser-HiGHS%20LP-3ee6b0)
 
-<img src="docs/screenshots/01-landing.jpg" alt="NovaStar landing page: a 3D night city of factories with solar roofs, battery packs and power lines, under the headline Clean power for India's industrial clusters" width="100%" />
+<img src="docs/screenshots/01-landing.jpg" alt="Noonshift landing page: a 3D night city of factories with solar roofs, battery packs and power lines, under the headline Clean power for India's industrial clusters" width="100%" />
 
 </div>
 
@@ -19,7 +19,7 @@ Plan solar, battery and grid power for a factory or a whole cluster, keep the ca
 ## Contents
 
 1. [The problem](#the-problem)
-2. [What NovaStar does](#what-novastar-does)
+2. [What Noonshift does](#what-noonshift-does)
 3. [Prototype screenshots](#prototype-screenshots)
 4. [Features in depth](#features-in-depth)
 5. [The microgrid optimiser](#the-microgrid-optimiser)
@@ -49,14 +49,22 @@ India's small and medium factories sit in dense industrial clusters: ceramics in
 
 A city planner or regulator sees the same gap one level up. There is no view of where a cluster's emissions sit, how much of it is electricity, or what one shared solar and battery plant per cluster would change.
 
-## What NovaStar does
+## What Noonshift does
 
-NovaStar works at four scales in one interface, with one navigation, one design system and one API.
+**Why "Noonshift":** in April 2026 Gujarat replaced its HT night-time concession with a rebate for power used [between 11:00 and 15:00](https://gercin.org/wp-content/uploads/2026/03/English-Press-Note-.pdf). Cheap power moved to noon. Noonshift helps a factory move with it.
+
+| Start here | What it does |
+|---|---|
+| **Noon Dial** (`/noon`) | Moves flexible jobs around a 24-hour clock to the cheapest, sunniest hours, with a live sunlight forecast |
+| **Bill to plan** (`/bill`) | Reads one electricity bill in the browser and compares five solar and battery systems with the optimiser |
+| **SunScan** (`/sunscan`) | Computer vision for solar panels: find faults, correct the labels, price the loss, export COCO, YOLO or Pascal VOC |
+
+Noonshift works at four scales in one interface, with one navigation, one design system and one API.
 
 | Scale | Question it answers | Main pages |
 |---|---|---|
 | **City** | Where is the carbon, and what would a shared microgrid per cluster do? | `/city`, `/regulator`, `/co2-exchange`, `/portfolio`, `/consent` |
-| **Grid** | How should this plant use solar, battery and grid, minute by minute? | `/grid`, `/energy`, `/growth` |
+| **Grid** | How should this plant use solar, battery and grid, minute by minute? | `/noon`, `/bill`, `/sunscan`, `/grid`, `/energy`, `/growth` |
 | **Carbon** | Which fuel, process and month drives the footprint, and what is the cheapest way down? | `/ledger`, `/hotspots`, `/simulate`, `/plan`, `/carbon` |
 | **Plant** | Which machine is failing or wasting power, and what should we do about it? | `/floor`, `/twins/cnc-04`, `/live`, `/diagnosis`, `/maintenance`, `/signals`, `/oee`, `/flow`, `/jobs`, `/machines`, `/alerts`, `/inspect`, `/vision`, `/andon` |
 | **Platform** | Onboarding, data, developer API, reports, settings | `/intake`, `/deploy`, `/onboard`, `/data`, `/developers`, `/carbon-api`, `/owner`, `/record`, `/validation`, `/story`, `/learn`, `/settings`, `/report/[factoryId]` |
@@ -240,7 +248,7 @@ soc_end ≥ soc_start                           no borrowing from tomorrow
 
 ```mermaid
 flowchart LR
-    subgraph web["NovaStar web app, Next.js 16, port 3100"]
+    subgraph web["Noonshift web app, Next.js 16, port 3100"]
         pages["City, Grid and Carbon pages<br/>nova/ and induscope/"]
         plant["Plant workspaces<br/>components/ and lib/engine"]
         handlers["Route handlers at /api/*<br/>plant store, ingest, alerts,<br/>work orders, records, assistant"]
@@ -353,23 +361,23 @@ git clone https://github.com/shreyascoder2006/novastars.git
 cd novastars
 make setup     # Python and Node dependencies
 make seed      # create the database and load 120 synthetic factories
-make dev       # API on :8811 and NovaStar on http://localhost:3100
+make dev       # API on :8811 and Noonshift on http://localhost:3100
 ```
 
 On Windows without `make`, the same tasks run through Node:
 
 ```powershell
-node scripts/novastar.mjs setup
-node scripts/novastar.mjs seed
-node scripts/novastar.mjs dev          # both
-node scripts/novastar.mjs dev api      # or one: api, web
+node scripts/noonshift.mjs setup
+node scripts/noonshift.mjs seed
+node scripts/noonshift.mjs dev          # both
+node scripts/noonshift.mjs dev api      # or one: api, web
 ```
 
 Set `PYTHON` to use a particular interpreter (`$env:PYTHON = "C:\path\to\python.exe"`). A virtual environment is recommended.
 
 | Port | Service |
 |---|---|
-| 3100 | NovaStar web app |
+| 3100 | Noonshift web app |
 | 8811 | FastAPI (docs at `/docs`) |
 
 ### Configuration
@@ -409,7 +417,7 @@ GitHub Actions runs two jobs on every push and pull request: **api** (seed and p
 ## Project structure
 
 ```
-apps/web/                  The NovaStar app (Next.js 16)
+apps/web/                  The Noonshift app (Next.js 16)
   app/                     every route; app/(cluster)/ holds the cluster and carbon workspaces
   app/api/                 the app's own route handlers (plant store, ingest, alerts, assistant)
   components/              app shell, landing page, 3D kit and the plant workspaces
@@ -427,7 +435,7 @@ services/api/
   ml/                      benchmark model, anomaly autoencoder, symbiosis matcher, explainer
   data-pipeline/           cited factors, synthetic generator, disclosures
   tests/                   microgrid engine and API tests
-scripts/novastar.mjs       cross-platform setup, seed and dev launcher
+scripts/noonshift.mjs       cross-platform setup, seed and dev launcher
 scripts/capture-screenshots.cjs   regenerates docs/screenshots from the running app
 docs/                      architecture, provenance, roadmap, screenshots
 ```
@@ -468,12 +476,12 @@ The full list is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Where it came from
 
-NovaStar joins two earlier projects into one product and adds the energy layer between them.
+Noonshift joins two earlier projects into one product and adds the energy layer between them.
 
-| Source | What NovaStar takes |
+| Source | What Noonshift takes |
 |---|---|
-| **Karkhana AI** ([vizsh/KarKhana-Build2036](https://github.com/vizsh/KarKhana-Build2036)) | The Next.js app shell and the plant workspaces: 3D floor, digital twins, signal processing, diagnosis, repair economics, OEE, energy, rooftop solar, the assistant and story mode. The demo plant's loads also feed the optimiser |
+| **Karkhana AI** | The Next.js app shell and the plant workspaces: 3D floor, digital twins, signal processing, diagnosis, repair economics, OEE, energy, rooftop solar, the assistant and story mode. The demo plant's loads also feed the optimiser |
 | **Induscope** ([shreyascoder2006/gandhinagar_hackout](https://github.com/shreyascoder2006/gandhinagar_hackout)) | The cluster and carbon workspaces (hotspots with the 3D factory twin, simulator, action plan, regulator, portfolio, CO₂ exchange, consent, intake, BRSR report, public carbon API) and the FastAPI backend with its data, maths and ML |
-| **New in NovaStar** | The microgrid optimiser, cluster microgrid sizing, the city map, the carbon ledger, the 3D landing page, the "Night grid" design system and the unified navigation |
+| **New in Noonshift** | The microgrid optimiser, cluster microgrid sizing, the city map, the carbon ledger, the 3D landing page, the "Night grid" design system and the unified navigation |
 
-How the merge was done is in [apps/web/NOVASTAR.md](apps/web/NOVASTAR.md).
+How the merge was done is in [apps/web/NOONSHIFT.md](apps/web/NOONSHIFT.md).

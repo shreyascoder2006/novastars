@@ -39,7 +39,7 @@ export async function GET(req: Request) {
       lines.push(`${m.name}: ${(t?.state ?? "no data").toUpperCase()}${d ? `, ran ${run} h, ${d.kWh.toFixed(0)} kWh` : ""}`);
     }
     const open = alerts.filter((a) => !a.ackAt).length;
-    digest = [`☀️ NovaStar morning summary · ${plant.name} · ${yday}`, ...lines, `Energy: ${kWh.toFixed(0)} kWh (≈ ₹${Math.round(kWh * plant.tariff).toLocaleString("en-IN")}) · Open alerts: ${open}`].join("\n");
+    digest = [`☀️ Noonshift morning summary · ${plant.name} · ${yday}`, ...lines, `Energy: ${kWh.toFixed(0)} kWh (≈ ₹${Math.round(kWh * plant.tariff).toLocaleString("en-IN")}) · Open alerts: ${open}`].join("\n");
     const now = Date.now();
     const a: Alert = { id: `al-digest-${yday}`, plantId: plant.id, machineId: "plant", kind: "digest", severity: "info", title: `Morning summary for ${yday}`, text: digest, createdAt: now, notified: [] };
     if (waConfig().live) {

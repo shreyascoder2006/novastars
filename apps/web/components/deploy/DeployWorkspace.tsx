@@ -5,7 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { decide, DEFAULT_DECISION } from "@/lib/engine/decision";
 
-/* Rollout, roles and targets for a software-only pilot: NovaStar reads data a plant already has. */
+/* Rollout, roles and targets for a software-only pilot: Noonshift reads data a plant already has. */
 
 const SOURCES = [
   { item: "Electricity bill", spec: "Tariff, contract demand and monthly units. Enough for the first plan.", href: "/intake" },
@@ -54,7 +54,7 @@ const TARGETS = [
   ["OEE visibility", "Every shift, every machine", "Daily rollups"],
 ];
 
-const OPTIONS = ["Run to failure", "Consultant visits", "Threshold IoT kit", "Enterprise CMMS", "NovaStar"];
+const OPTIONS = ["Run to failure", "Consultant visits", "Threshold IoT kit", "Enterprise CMMS", "Noonshift"];
 const COMPARE = [
   ["Upfront, 6 machines", "₹0", "₹0", "₹30k–1 L", "₹10 L+", "₹0 pilot"],
   ["Running cost a month", "Breakdowns", "₹10–25k a visit", "₹1–3k", "₹50k+", "₹0–5.7k"],

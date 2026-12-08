@@ -19,7 +19,7 @@ export type Session = { role: Role; name: string; exp: number; userId?: string; 
 
 const COOKIE = "kk_session";
 const TTL_S = 60 * 60 * 12;
-const DEMO_PINS: Record<Role, string> = { owner: "2036", supervisor: "1111", mistri: "2222" };
+const DEMO_PINS: Record<Role, string> = { owner: "1200", supervisor: "1111", mistri: "2222" };
 
 export function demoMode() {
   return !process.env.OWNER_PIN && !process.env.SUPERVISOR_PIN && !process.env.MISTRI_PIN;

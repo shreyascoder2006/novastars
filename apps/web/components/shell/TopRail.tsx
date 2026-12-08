@@ -14,6 +14,9 @@ import {
   CaretDown,
   ChartBar,
   ChatCircleText,
+  ClockAfternoon,
+  Drone,
+  Receipt,
   Code,
   Command,
   Cpu,
@@ -80,6 +83,9 @@ export const GROUPS: Group[] = [
     label: "Grid",
     blurb: "Microgrid optimisation for plants and clusters",
     items: [
+      { href: "/noon", label: "Noon Dial", desc: "Move jobs to the cheapest, sunniest hours", icon: ClockAfternoon },
+      { href: "/bill", label: "Bill to plan", desc: "One bill photo to a solar and battery plan", icon: Receipt },
+      { href: "/sunscan", label: "SunScan", desc: "Find dust and damage on solar panels", icon: Drone },
       { href: "/grid", label: "Microgrid optimiser", desc: "Solar, battery and grid dispatched by linear programme", icon: Lightning },
       { href: "/energy", label: "Plant energy", desc: "Where every kWh goes, and the demand guard", icon: Plug },
       { href: "/growth", label: "Solar roof planner", desc: "Real roofs, PVGIS yield, payback", icon: Sun },
@@ -176,10 +182,10 @@ export function TopRail() {
   return (
     <header ref={bar} className="relative z-[80] flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.07] bg-[#08100d]/90 pl-4 pr-3 backdrop-blur-xl md:pl-5">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-px bg-gradient-to-r from-transparent via-aurora/40 to-transparent" />
-      <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="NovaStar, home">
+      <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Noonshift, home">
         <NovaMark size={22} />
         <span className="text-[16px] font-semibold tracking-[-0.02em] text-fg">
-          Nova<span className="text-grad-aurora">Star</span>
+          Noon<span className="text-grad-aurora">shift</span>
         </span>
       </Link>
       <span aria-hidden className="hidden h-5 w-px shrink-0 bg-white/10 md:block" />
@@ -308,7 +314,7 @@ export function TopRail() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[90] overflow-y-auto bg-[#07100d]/97 p-5 md:hidden">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 text-[17px] font-semibold text-fg">
-                <NovaMark size={20} /> NovaStar
+                <NovaMark size={20} /> Noonshift
               </span>
               <button type="button" onClick={() => setSheet(false)} className="grid h-9 w-9 place-items-center rounded-full text-fg" aria-label="Close the menu">
                 <X size={19} />

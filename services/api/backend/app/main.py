@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from .routers import business, carbon, catalog, city, clusters, explainer, factories, microgrid, onboarding
 
 app = FastAPI(
-    title="NovaStar API",
+    title="Noonshift API",
     description="Circular Carbon Intelligence backend. Every computed field traces to a "
                 "real function call in app/engine, app/intelligence, or ml/ over "
                 "real-or-calibrated data (data-pipeline/). Symbiosis matching (ml/symbiosis_model.py) "
@@ -19,7 +19,7 @@ app = FastAPI(
     version="0.3.0",
 )
 
-# The NovaStar web app reaches this API through its own server-side proxy (/core/* in
+# The Noonshift web app reaches this API through its own server-side proxy (/core/* in
 # apps/web/next.config.ts), so browsers never call it cross-origin and no CORS is needed.
 # Set CORS_ALLOW_ORIGINS to a comma-separated list to allow a separate frontend origin.
 _DEFAULT_CORS_ORIGINS = ""

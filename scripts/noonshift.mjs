@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Cross-platform task runner for NovaStar (no dependencies, so it works on Windows without make).
+// Cross-platform task runner for Noonshift (no dependencies, so it works on Windows without make).
 //
-//   node scripts/novastar.mjs setup            install Python and Node dependencies
-//   node scripts/novastar.mjs seed             create the database and load the 120 synthetic factories
-//   node scripts/novastar.mjs dev [api|web]    run the API and the web app together (or one of them)
+//   node scripts/noonshift.mjs setup            install Python and Node dependencies
+//   node scripts/noonshift.mjs seed             create the database and load the 120 synthetic factories
+//   node scripts/noonshift.mjs dev [api|web]    run the API and the web app together (or one of them)
 //
-// api: FastAPI on 8811. web: the NovaStar app on 3100, which proxies /core/* to the API.
-// PYTHON overrides the interpreter:  PYTHON=path/to/python node scripts/novastar.mjs dev
+// api: FastAPI on 8811. web: the Noonshift app on 3100, which proxies /core/* to the API.
+// PYTHON overrides the interpreter:  PYTHON=path/to/python node scripts/noonshift.mjs dev
 
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -45,7 +45,7 @@ function setup() {
     console.log(`\nInstalling Node dependencies for ${name}`);
     run("npm", [existsSync(join(cwd, "package-lock.json")) ? "ci" : "install", "--no-audit", "--no-fund"], { cwd });
   }
-  console.log("\nDone. Next: node scripts/novastar.mjs seed, then node scripts/novastar.mjs dev");
+  console.log("\nDone. Next: node scripts/noonshift.mjs seed, then node scripts/noonshift.mjs dev");
 }
 
 function seed() {
@@ -62,12 +62,12 @@ function dev(requested) {
   }
   for (const n of names.filter((n) => NODE_APPS.includes(n))) {
     if (!existsSync(join(APPS[n].cwd, "node_modules"))) {
-      console.error(`apps/${n} has no node_modules. Run: node scripts/novastar.mjs setup`);
+      console.error(`apps/${n} has no node_modules. Run: node scripts/noonshift.mjs setup`);
       process.exit(2);
     }
   }
   if (names.includes("api") && !existsSync(join(API_DIR, "induscope.db"))) {
-    console.warn("No database found at services/api/backend/induscope.db. Run: node scripts/novastar.mjs seed\n");
+    console.warn("No database found at services/api/backend/induscope.db. Run: node scripts/noonshift.mjs seed\n");
   }
 
   const width = Math.max(...names.map((n) => n.length));
@@ -117,6 +117,6 @@ if (cmd === "setup") setup();
 else if (cmd === "seed") seed();
 else if (cmd === "dev") dev(rest);
 else {
-  console.log("Usage: node scripts/novastar.mjs <setup | seed | dev [api web]>");
+  console.log("Usage: node scripts/noonshift.mjs <setup | seed | dev [api web]>");
   process.exit(cmd ? 2 : 0);
 }

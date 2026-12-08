@@ -88,7 +88,7 @@ export function RecordWorkspace() {
           <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">Machine health record · consent-based · tamper-evident</p>
           <h1 className="mt-1 font-headline text-[34px] font-semibold leading-[1.02] tracking-[-0.03em] text-fg md:text-[44px]">Turn uptime into credit.</h1>
           <p className="mt-2 max-w-[74ch] text-[14.5px] leading-relaxed text-fg-dim">
-            Lenders, insurers and buyers trust operating data more than promises. Choose what to share; NovaStar seals it with a fingerprint so anyone can check it has not been edited since it was issued.
+            Lenders, insurers and buyers trust operating data more than promises. Choose what to share; Noonshift seals it with a fingerprint so anyone can check it has not been edited since it was issued.
           </p>
         </div>
         <div className="flex gap-2">
@@ -155,7 +155,7 @@ export function RecordWorkspace() {
               <div className={clsx("mt-3 flex items-start gap-2 rounded-[12px] p-3 text-[13px]", check.ok ? "bg-[#0f1f16] text-[#6fe39f]" : "bg-[#2a110d] text-[#ff8a6b]")} role="status">
                 {check.ok ? <SealCheck size={16} className="mt-0.5" /> : <SealWarning size={16} className="mt-0.5" />}
                 <span>
-                  {check.ok ? `${check.name} is intact: its content matches its fingerprint.` : `${check.name} does not match its fingerprint: it was edited after issue, or it is not a NovaStar record.`}
+                  {check.ok ? `${check.name} is intact: its content matches its fingerprint.` : `${check.name} does not match its fingerprint: it was edited after issue, or it is not a Noonshift record.`}
                 </span>
               </div>
             )}

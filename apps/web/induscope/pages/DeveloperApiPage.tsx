@@ -28,7 +28,7 @@ export default function DeveloperApiPage() {
     }
   };
 
-  // NovaStar proxies the FastAPI service at /core (so /api/public/... is served at /core/public/...).
+  // Noonshift proxies the FastAPI service at /core (so /api/public/... is served at /core/public/...).
   const apiBase = typeof window !== "undefined" ? `${window.location.origin}/core` : "/core";
   const exampleKey = minted?.key ?? "isk_your_key_here";
 

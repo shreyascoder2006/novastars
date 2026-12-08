@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { WarningCircle } from "@phosphor-icons/react";
 import type { Provenance } from "./api";
 
-/* NovaStar UI kit: the premium layer used by the grid, ledger and city workspaces and the landing page. */
+/* Noonshift UI kit: the premium layer used by the grid, ledger and city workspaces and the landing page. */
 
 export type Tone = "aurora" | "solar" | "battery" | "carbon" | "grid" | "plain";
 

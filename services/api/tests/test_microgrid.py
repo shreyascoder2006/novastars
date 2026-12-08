@@ -133,3 +133,12 @@ def test_results_are_deterministic():
 def test_bad_load_shape_is_rejected():
     with pytest.raises(ValueError):
         run(SimInputs(load_kw=np.zeros(10)))
+
+
+def test_custom_source_uses_the_daily_energy_it_is_given():
+    from app.microgrid.sources import SourceError, build_source
+
+    s = build_source(None, "custom", None, daily_kwh=745.6)
+    assert s.load_kw.sum() * DT == pytest.approx(745.6)
+    with pytest.raises(SourceError):
+        build_source(None, "custom", None)

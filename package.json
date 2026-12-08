@@ -1,12 +1,12 @@
 {
-  "name": "novastar-workspace",
+  "name": "noonshift-workspace",
   "private": true,
   "description": "Task runner only. The app is apps/web (Next.js, port 3100); the API is services/api (FastAPI, port 8811).",
   "scripts": {
-    "setup": "node scripts/novastar.mjs setup",
-    "seed": "node scripts/novastar.mjs seed",
-    "dev": "node scripts/novastar.mjs dev",
-    "dev:api": "node scripts/novastar.mjs dev api",
-    "dev:web": "node scripts/novastar.mjs dev web"
+    "setup": "node scripts/noonshift.mjs setup",
+    "seed": "node scripts/noonshift.mjs seed",
+    "dev": "node scripts/noonshift.mjs dev",
+    "dev:api": "node scripts/noonshift.mjs dev api",
+    "dev:web": "node scripts/noonshift.mjs dev web"
   }
 }

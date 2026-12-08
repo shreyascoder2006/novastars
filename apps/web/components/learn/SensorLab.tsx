@@ -236,10 +236,10 @@ const SENSORS = [
   },
   {
     id: "sampling", name: "Sampling", sub: "Why the data rate matters", C: Sampling,
-    how: ["A logger turns a continuous signal into numbers at a fixed rate.", "Vibration is read at 12.8 kHz and current at 2 kHz.", "Each window reaches NovaStar as JSON, and the server runs the same DSP as the app."],
+    how: ["A logger turns a continuous signal into numbers at a fixed rate.", "Vibration is read at 12.8 kHz and current at 2 kHz.", "Each window reaches Noonshift as JSON, and the server runs the same DSP as the app."],
     data: "Windows of samples for every channel, every 10 seconds.",
     use: "The rate must be at least twice the highest frequency of interest (Nyquist), or the fault shows up at the wrong frequency.",
-    mount: "Nothing to mount: NovaStar is software. It reads what an existing logger or gateway sends, or a CSV file.",
+    mount: "Nothing to mount: Noonshift is software. It reads what an existing logger or gateway sends, or a CSV file.",
   },
 ];
 
@@ -274,7 +274,7 @@ export function SensorLab() {
             <p className="mt-2 text-[14px] leading-relaxed text-fg-dim">{s.mount}</p>
           </div>
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-brass">How NovaStar uses it</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-brass">How Noonshift uses it</h4>
             <p className="mt-2 text-[14px] leading-relaxed text-fg-dim">{s.use}</p>
           </div>
         </div>

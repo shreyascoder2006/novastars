@@ -3,7 +3,7 @@
 // traces to a real computation (app/engine + app/intelligence over
 // data-pipeline output), not a mock.
 
-// In NovaStar the FastAPI service is proxied at /core/* (next.config.ts), so "/api/x" becomes "/core/x".
+// In Noonshift the FastAPI service is proxied at /core/* (next.config.ts), so "/api/x" becomes "/core/x".
 const API_PREFIX = "/core";
 const apiUrl = (path: string) => API_PREFIX + path.replace(/^\/api(?=\/)/, "");
 

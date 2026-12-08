@@ -30,7 +30,7 @@ Every number in the app is one of: **observed**, **calculated**, **simulated** o
 
 The anomaly detector, benchmark model, symbiosis matcher and explainer keep their own limitations, documented in `services/api/ml/LIMITATIONS.md` and `services/api/data-pipeline/LIMITATIONS.md`. The explainer's LLM guard (never trust prose over the tool result) is unchanged.
 
-The Induscope pages (in `apps/web/induscope`) add screening-level figures that are not outputs of the NovaStar optimiser. For example, the CO₂ exchange availability is capture-ready process emissions times an illustrative 18% allocation (`induscope/lib/co2exchange.ts`). The role switch and the Free/Pro tier gate are demo toggles: the tier is stored on the demo organisation and upgrading takes no payment.
+The Induscope pages (in `apps/web/induscope`) add screening-level figures that are not outputs of the Noonshift optimiser. For example, the CO₂ exchange availability is capture-ready process emissions times an illustrative 18% allocation (`induscope/lib/co2exchange.ts`). The role switch and the Free/Pro tier gate are demo toggles: the tier is stored on the demo organisation and upgrading takes no payment.
 
 ## Carried over from Karkhana
 

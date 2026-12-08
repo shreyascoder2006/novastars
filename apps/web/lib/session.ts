@@ -56,5 +56,5 @@ export async function ensureDemoOwner() {
   if (!s.loaded) await s.refresh();
   const now = useSession.getState();
   if (now.session?.role === "owner" || !now.demo) return now.session?.role === "owner";
-  return (await now.signIn("owner", "2036", "Owner (demo)")) === null;
+  return (await now.signIn("owner", "1200", "Owner (demo)")) === null;
 }

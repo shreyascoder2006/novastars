@@ -1,6 +1,6 @@
 # Roadmap
 
-NovaStar is one web app (city, grid, carbon and plant workspaces) and one API. Everything below is not built.
+Noonshift is one web app (city, grid, carbon and plant workspaces) and one API. Everything below is not built.
 
 ## Joining the data
 

@@ -29,7 +29,7 @@ const BodyZ = z.object({
 const GUIDE = PAGES.map((p) => `- ${p.path} · ${p.name}: ${p.what} How: ${p.use}`).join("\n");
 const TERMS = GLOSSARY.map((g) => `- ${g.term}: ${g.plain}${g.tex ? ` Formula (LaTeX): ${g.tex}.` : ""}${g.example ? ` Example: ${g.example}` : ""}`).join("\n");
 
-const SYSTEM = `You are NovaStar's plant assistant, built into a prototype for small Indian CNC machine shops. You serve the owner, the supervisor and the maintenance technician (mistri), and you also guide visitors around the prototype.
+const SYSTEM = `You are Noonshift's plant assistant, built into a prototype for small Indian CNC machine shops. You serve the owner, the supervisor and the maintenance technician (mistri), and you also guide visitors around the prototype.
 
 How to answer:
 - Use only the plant facts in the conversation, the platform guide and the glossary below. Never invent a number, price or cause. Cite plant facts with their id in square brackets, like [F2].
@@ -54,7 +54,7 @@ ${TERMS}`;
 const ACTION_KINDS = ["go", "setDecision", "setScenario", "focusMachine", "click", "stagger", "runValidation", "tour", "sendWhatsApp"];
 const TOOL: Anthropic.Beta.BetaTool = {
   name: "operate_prototype",
-  description: "Runs steps on the NovaStar prototype in the user's browser, visibly, and returns what the prototype computed. Use for what-if costs, replays, sliders, validation runs, navigation and tours.",
+  description: "Runs steps on the Noonshift prototype in the user's browser, visibly, and returns what the prototype computed. Use for what-if costs, replays, sliders, validation runs, navigation and tours.",
   input_schema: {
     type: "object",
     properties: {

@@ -270,7 +270,7 @@ export function answer(question: string, ctx: PlantContext, mem: Memory, lang: "
       }
       case "carbon": {
         const g = GLOSSARY.find((x) => x.id === "scope2")!;
-        add({ type: "md", md: L(`**Carbon per part comes from each machine's electricity.** ${g.plain} NovaStar allocates every machine's kWh to the parts it made and multiplies by the grid factor.`, `**हर पार्ट का कार्बन मशीन की बिजली से आता है।** हर मशीन के kWh को उसके बनाए पार्ट्स में बाँटकर ग्रिड फ़ैक्टर से गुणा किया जाता है।`) });
+        add({ type: "md", md: L(`**Carbon per part comes from each machine's electricity.** ${g.plain} Noonshift allocates every machine's kWh to the parts it made and multiplies by the grid factor.`, `**हर पार्ट का कार्बन मशीन की बिजली से आता है।** हर मशीन के kWh को उसके बनाए पार्ट्स में बाँटकर ग्रिड फ़ैक्टर से गुणा किया जाता है।`) });
         add({ type: "formula", tex: g.tex!, caption: g.example });
         add({ type: "links", items: [{ label: "Carbon ledger", href: "/carbon" }, { label: "Learn: Scope 2", href: "/learn#term-scope2" }] });
         add({ type: "actions", title: L("Open the carbon ledger", "कार्बन लेजर खोलिए"), actions: [{ kind: "go", path: "/carbon" }], auto: wantsDo });
@@ -300,8 +300,8 @@ export function answer(question: string, ctx: PlantContext, mem: Memory, lang: "
         break;
       }
       case "sensors": {
-        add({ type: "md", md: L("**NovaStar is software only.** It reads three signals from loggers or meters a plant already has, or from a CSV file.", "**NovaStar केवल सॉफ़्टवेयर है।** यह प्लांट के मौजूदा लॉगर, मीटर या CSV फ़ाइल से तीन सिग्नल पढ़ता है।") });
-        add({ type: "table", title: L("The signals", "सिग्नल"), columns: ["Signal", "Measures", "Rate", "NovaStar uses it for"], rows: [["IEPE accelerometer (100 mV/g)", "Vibration, g", "12.8 kHz", "Bearing impacts at BPFO, imbalance, kurtosis"], ["Current clamp SCT-013 ×3", "Motor current, A", "2 kHz", "OEE state, load, kW/kVA, carbon"], ["K-type thermocouple + MAX31855", "Temperature, °C", "1 Hz", "Severity; STOP gate above 60 °C"]], align: ["l", "l", "r", "l"] });
+        add({ type: "md", md: L("**Noonshift is software only.** It reads three signals from loggers or meters a plant already has, or from a CSV file.", "**Noonshift केवल सॉफ़्टवेयर है।** यह प्लांट के मौजूदा लॉगर, मीटर या CSV फ़ाइल से तीन सिग्नल पढ़ता है।") });
+        add({ type: "table", title: L("The signals", "सिग्नल"), columns: ["Signal", "Measures", "Rate", "Noonshift uses it for"], rows: [["IEPE accelerometer (100 mV/g)", "Vibration, g", "12.8 kHz", "Bearing impacts at BPFO, imbalance, kurtosis"], ["Current clamp SCT-013 ×3", "Motor current, A", "2 kHz", "OEE state, load, kW/kVA, carbon"], ["K-type thermocouple + MAX31855", "Temperature, °C", "1 Hz", "Severity; STOP gate above 60 °C"]], align: ["l", "l", "r", "l"] });
         add({ type: "formula", tex: String.raw`f_{max}=\frac{f_s}{2}=\frac{12{,}800}{2}=6{,}400\ \text{Hz}`, caption: L("Why the accelerometer must sample fast: bearing ringing is at 2–5 kHz.", "तेज़ सैंपलिंग क्यों: बेयरिंग की आवाज़ 2–5 kHz पर है।") });
         add({ type: "links", items: [{ label: "Learn: sensors taken apart", href: "/learn#sensors" }, { label: "Live console", href: "/live" }] });
         add({ type: "actions", title: L("Open the sensor explainer", "सेंसर समझाइए"), actions: [{ kind: "go", path: "/learn#sensors" }], auto: wantsDo });

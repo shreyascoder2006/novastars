@@ -1,4 +1,4 @@
-// Typed access to the NovaStar FastAPI service. The browser calls /core/* on its own origin,
+// Typed access to the Noonshift FastAPI service. The browser calls /core/* on its own origin,
 // which next.config.ts rewrites to the API's /api/*.
 
 export type Metrics = {
@@ -64,7 +64,7 @@ export type SourceInfo = {
 };
 
 export type SimRequest = {
-  source: { type: "demo_plant" | "factory"; factory_id?: string; efficiency_fixes?: boolean };
+  source: { type: "demo_plant" | "factory" | "custom"; daily_kwh?: number; factory_id?: string; efficiency_fixes?: boolean };
   solar_kwp: number;
   battery_kwh: number;
   battery_kw: number;
@@ -72,6 +72,7 @@ export type SimRequest = {
   carbon_shadow_inr_per_kg: number;
   demand_inr_per_kva_month: number;
   grid_charging: boolean;
+  tariff?: { start_h: number; end_h: number; price: number }[];
 };
 
 export type FactoryLite = { id: string; name: string; cluster_id: string; sector: string; total_co2e_tpy: number };

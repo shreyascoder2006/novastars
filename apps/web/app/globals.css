@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  NovaStar design tokens: "Night grid".
+  Noonshift design tokens: "Night grid".
   A dark, faintly green-black field; aurora green for clean energy and the primary action,
   solar amber for generation and labels, sky blue for storage, coral for carbon and faults.
   The original Karkhana token names are kept (graphite, brass, signal, paper) so every
@@ -35,7 +35,7 @@
   --fg-faint: #6f807a;
   --rule: rgb(230 239 235 / 0.12);
 
-  /* NovaStar energy palette */
+  /* Noonshift energy palette */
   --aurora: #3ee6b0;
   --aurora-2: #22c7d8;
   --solar: #f5b942;
@@ -281,7 +281,7 @@ input[type="range"].machined::-moz-range-thumb {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.85);
 }
 
-/* ---------- NovaStar premium layer ---------- */
+/* ---------- Noonshift premium layer ---------- */
 
 /* Aurora wash behind a page: three soft light sources, fixed so content scrolls over it */
 .ns-aurora {
@@ -433,3 +433,12 @@ input[type="range"].machined::-moz-range-thumb {
 .landing-plate .glass { background: rgb(14 18 19 / 0.66); }
 .landing-plate .bento-cell { background: linear-gradient(165deg, #161a1b 0%, #101314 100%); }
 .landing-plate .bento-cell:hover { border-color: rgb(255 255 255 / 0.14); }
+
+/* SunScan: one sweep of light across the photo each time a panel is opened */
+.sunscan-beam {
+  left: -25%;
+  background: linear-gradient(90deg, transparent, rgb(62 230 176 / 0.28) 85%, rgb(190 255 230 / 0.8));
+  animation: sunscan-beam 1.1s cubic-bezier(0.4, 0, 0.2, 1) 1 both;
+}
+@keyframes sunscan-beam { to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .sunscan-beam { display: none; } }

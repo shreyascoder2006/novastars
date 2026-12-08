@@ -59,12 +59,10 @@
 - Known gap: the Energy Sankey still uses the static daily model in `lib/energy.ts` (about 923 kWh/day), while the OEE, carbon and demand tools use the shift simulation (about 941 kWh/day). They should be unified.
 
 ### Session 5: README, ideation and showcase elements
-- Opened [vizsh/KarKhana-Build2036#1](https://github.com/vizsh/KarKhana-Build2036/pull/1) from `feat/state-of-the-art` into `main`.
 - The README was rewritten:
   - the problem and India context, with sources
   - who it is for and what it does
   - how the AI solves it (signal intelligence, explainable diagnosis, prognosis, decision intelligence, agents without LLM hallucination, twins, OCR and vision)
-  - why it matters for India in 2036
   - an illustrated tour, real vs simulated, architecture, APIs, datasets and assets
 - Added [11-ideation.md](11-ideation.md): how the showcase layer evolves (A1 to A9) and features beyond predictive maintenance (B1 to B18), prioritised.
 - Built A1, the 3D spectral waterfall; A2, the flowing energy Sankey; and A3, the spoken shift briefing.

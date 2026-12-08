@@ -1,4 +1,4 @@
-// Captures the README screenshots (docs/screenshots) from a running NovaStar (API on 8811, web on 3100).
+// Captures the README screenshots (docs/screenshots) from a running Noonshift (API on 8811, web on 3100).
 //
 //   node scripts/capture-screenshots.cjs [output dir]
 //

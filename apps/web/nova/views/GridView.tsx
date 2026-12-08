@@ -20,6 +20,7 @@ const SCENARIOS: { key: ScenarioKey; label: string; blurb: string }[] = [
 
 export function GridView() {
   const initialFactory = useSearchParams().get("factory") ?? "";
+  const kwpParam = Number(useSearchParams().get("kwp")) || null;
   const [kind, setKind] = useState<"demo_plant" | "factory">(initialFactory ? "factory" : "demo_plant");
   const [factoryId, setFactoryId] = useState(initialFactory);
   const [fixes, setFixes] = useState(false);
@@ -37,6 +38,7 @@ export function GridView() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const sizedFor = useRef<string>("");
+  const sizedOnce = useRef(false);
 
   useEffect(() => {
     factories().then(setList).catch((e) => setErr(String(e.message ?? e)));
@@ -52,7 +54,8 @@ export function GridView() {
         const key = `${kind}:${factoryId}`;
         if (sizedFor.current !== key) {
           sizedFor.current = key;
-          setSolar(s.suggested.solar_kwp);
+          setSolar(sizedOnce.current || !kwpParam ? s.suggested.solar_kwp : kwpParam);
+          sizedOnce.current = true;
           setBattKwh(s.suggested.battery_kwh);
           setBattKw(s.suggested.battery_kw);
         }
@@ -61,7 +64,7 @@ export function GridView() {
     return () => {
       live = false;
     };
-  }, [kind, factoryId, fixes]);
+  }, [kind, factoryId, fixes, kwpParam]);
 
   useEffect(() => {
     if (!info) return;

@@ -51,7 +51,7 @@ export function LedgerView() {
     const url = URL.createObjectURL(new Blob([toCsv(data)], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `novastar-ledger-${data.factory.id}.csv`;
+    a.download = `noonshift-ledger-${data.factory.id}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

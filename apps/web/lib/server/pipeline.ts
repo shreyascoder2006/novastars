@@ -151,7 +151,7 @@ async function processCurrent(machine: Machine, plant: Plant, r: Reading) {
     dem.lastAlertAt = r.ts;
     const a: Alert = { id: `al-demand-${r.ts}`, plantId: plant.id, machineId: "plant", kind: "demand", severity: avg15 > plant.contractKVA ? "critical" : "warning", title: "Demand nearing contract limit", text: `Rolling 15-minute demand is ${avg15.toFixed(1)} kVA against a contract of ${plant.contractKVA} kVA. Stagger restarts or delay a non-urgent machine.`, createdAt: r.ts };
     docs.push({ kind: "alert", id: a.id, body: a });
-    if (waConfig().live) await sendText(waConfig().owner!, `⚡ NovaStar: ${a.text}`).catch(() => undefined);
+    if (waConfig().live) await sendText(waConfig().owner!, `⚡ Noonshift: ${a.text}`).catch(() => undefined);
   }
   docs.push({ kind: "kv", id: `demand:${plant.id}`, body: { ...dem, avg15: +avg15.toFixed(2), total: +total.toFixed(2) } });
   await store.put(docs);

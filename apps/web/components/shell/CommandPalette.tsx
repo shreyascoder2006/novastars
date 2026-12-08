@@ -31,7 +31,7 @@ export function CommandPalette() {
     };
     return [
       { id: "film", group: "Story", label: "Watch the plant story", hint: "autopilot", keywords: "demo film tour movie autoplay", run: () => startDemo() },
-      { id: "home", group: "Go to", label: "NovaStar home", hint: "/", run: go("/") },
+      { id: "home", group: "Go to", label: "Noonshift home", hint: "/", run: go("/") },
       // City
       { id: "city", group: "City", label: "City emissions map", hint: "/city", keywords: "smart city cluster district map sizing", run: go("/city") },
       { id: "regulator", group: "City", label: "Regulator dashboard", hint: "/regulator", keywords: "gpcb policy compliance district", run: go("/regulator") },
@@ -39,6 +39,9 @@ export function CommandPalette() {
       { id: "portfolio", group: "City", label: "Lender portfolio", hint: "/portfolio", keywords: "bank finance green loan", run: go("/portfolio") },
       { id: "consent", group: "City", label: "Data consent", hint: "/consent", keywords: "privacy share k-anonymity", run: go("/consent") },
       // Grid
+      { id: "noon", group: "Grid", label: "Noon Dial", hint: "/noon", keywords: "shift load jobs tariff schedule solar hours rebate forecast", run: go("/noon") },
+      { id: "bill", group: "Grid", label: "Bill to plan", hint: "/bill", keywords: "electricity bill photo ocr payback solar battery", run: go("/bill") },
+      { id: "sunscan", group: "Grid", label: "SunScan solar inspection", hint: "/sunscan", keywords: "panel dust crack annotate label dataset coco yolo vision", run: go("/sunscan") },
       { id: "grid", group: "Grid", label: "Microgrid optimiser", hint: "/grid", keywords: "battery solar pv dispatch lp tariff peak demand charge", run: go("/grid") },
       { id: "energy", group: "Grid", label: "Plant energy", hint: "/energy", keywords: "sankey kwh idle demand guard", run: go("/energy") },
       { id: "growth", group: "Grid", label: "Growth Lab: rooftop solar", hint: "/growth", keywords: "solar roof pvgis map", run: go("/growth") },

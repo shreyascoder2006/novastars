@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// NovaStar runs on port 3100.
+// Noonshift runs on port 3100.
 const PORT = 3100;
 
 export default defineConfig({

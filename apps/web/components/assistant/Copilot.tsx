@@ -172,7 +172,7 @@ export function Copilot() {
         blocks.push({ type: "md", md: m ? `**The fresh run scored ${m[1]} of ${m[2]} correct** at ${m[3]} ms per window, on random seeds generated just now.` : "The fresh test run is on screen." });
       }
       if (kinds.has("sendWhatsApp")) {
-        const txt = Array.from(document.querySelectorAll<HTMLElement>(".whitespace-pre-line")).map((e) => e.innerText).find((x) => x.includes("NovaStar"));
+        const txt = Array.from(document.querySelectorAll<HTMLElement>(".whitespace-pre-line")).map((e) => e.innerText).find((x) => x.includes("Noonshift"));
         blocks.push({ type: "md", md: txt ? `**Message prepared for the owner:**\n\n> ${txt.split("\n").join("\n> ")}` : "Sign in as the supervisor or the owner to send WhatsApp alerts." });
       }
       return { blocks, done };
@@ -197,7 +197,7 @@ export function Copilot() {
         {running && (
           <motion.div initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }} className="absolute left-1/2 top-[70px] w-[min(560px,92vw)] -translate-x-1/2 rounded-[16px] border border-brass/40 bg-[#0c1211]/95 px-4 py-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
             <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-brass">
-              <Sparkle size={13} weight="fill" /> NovaStar is doing it on screen · step {step + 1} of {steps.length}
+              <Sparkle size={13} weight="fill" /> Noonshift is doing it on screen · step {step + 1} of {steps.length}
             </div>
             <ol className="mt-2 space-y-1">
               {steps.map((s, i) => (

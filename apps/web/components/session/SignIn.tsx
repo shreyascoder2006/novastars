@@ -54,7 +54,7 @@ export function SignIn() {
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass">Personas and access</p>
       <h1 className="mt-2 font-headline text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-fg">Pick who you want to be. One click.</h1>
       <p className="mt-3 max-w-[70ch] text-[15px] leading-relaxed text-fg-dim">
-        NovaStar has three personas. Each sees every screen, but only some may act: the server checks the role on every action, not just the screen. <b className="text-fg">To see the whole product, use the Owner.</b> The PINs are shown below; the buttons fill them in for you.
+        Noonshift has three personas. Each sees every screen, but only some may act: the server checks the role on every action, not just the screen. <b className="text-fg">To see the whole product, use the Owner.</b> The PINs are shown below; the buttons fill them in for you.
       </p>
 
       {session && (

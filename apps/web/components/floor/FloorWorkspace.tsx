@@ -238,7 +238,7 @@ export function FloorWorkspace() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="font-headline text-[17px] font-semibold text-fg">{chal.result.ok ? `Found it in ${chal.result.s.toFixed(1)} s` : "Time's up. It was CNC-04."}</div>
-                  <p className="mt-0.5 text-[13px] leading-snug text-fg-dim">CNC-04&apos;s front bearing is spalling. Without sensors nobody would know until it seized. NovaStar spotted it days earlier.</p>
+                  <p className="mt-0.5 text-[13px] leading-snug text-fg-dim">CNC-04&apos;s front bearing is spalling. Without sensors nobody would know until it seized. Noonshift spotted it days earlier.</p>
                   <div className="mt-3 flex gap-2">
                     <Link href="/twins/cnc-04?scenario=bearing-spall" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-paper px-4 text-[13px] font-semibold text-ink">
                       See inside <ArrowRight size={13} weight="bold" />

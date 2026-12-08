@@ -25,7 +25,7 @@ jobs:
         working-directory: services/api
         run: python -m pytest tests -q
 
-  # The NovaStar app (apps/web): one Next.js app holding the city, grid, carbon and plant workspaces.
+  # The Noonshift app (apps/web): one Next.js app holding the city, grid, carbon and plant workspaces.
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 25

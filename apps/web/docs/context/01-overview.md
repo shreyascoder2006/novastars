@@ -4,7 +4,7 @@
 
 Karkhana AI is an agentic operating layer for Indian MSME factories. It watches the machines a small shop already owns, explains what is going wrong with evidence, prices the repair against the breakdown, and waits for the owner's approval. Then it helps the shop grow, starting with rooftop solar.
 
-It is a prototype built for **BUILD 2036** (Hack2skill, TiE Global Summit 2026). The frontiers it covers are Manufacturing Renaissance, Applied and Agentic AI, and Rise of New India (MSME digitisation).
+It is the plant side of Noonshift, a clean-power prototype for small factories.
 
 ## The problem
 

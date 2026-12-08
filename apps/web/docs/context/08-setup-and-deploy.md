@@ -14,7 +14,7 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
-The repository root is the Next.js app. In the original workspace it lives at `C:\Build_2036\karkhana`, beside the planning documents.
+The repository root is the Next.js app.
 
 ## Quality gates (run before every commit)
 

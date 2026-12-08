@@ -41,7 +41,8 @@ def suggest_sizing(daily_kwh: float, solar_share: float = 0.30, battery_share: f
     return {"solar_kwp": round(kwp, 1), "battery_kwh": round(kwh, 1), "battery_kw": round(kwh / 3, 1)}
 
 
-def build_source(session: Session, kind: str, factory_id: str | None, efficiency_fixes: bool = False) -> Source:
+def build_source(session: Session, kind: str, factory_id: str | None, efficiency_fixes: bool = False,
+                 daily_kwh: float | None = None) -> Source:
     if kind == "demo_plant":
         b = plant.demo_plant_breakdown(efficiency_fixes)
         return Source(
@@ -52,6 +53,14 @@ def build_source(session: Session, kind: str, factory_id: str | None, efficiency
                 "Roof fit is about 13 kWp on the demo building; larger arrays assume carport or ground mounting.",
             ],
             breakdown=b,
+        )
+    if kind == "custom":
+        if not daily_kwh:
+            raise SourceError(422, "daily_kwh is required when source.type is 'custom'")
+        return Source(
+            kind=kind, name="Your plant", load_kw=plant.template_load(daily_kwh), lat=DEFAULT_LAT, lon=DEFAULT_LON,
+            daily_kwh=daily_kwh,
+            notes=["Daily energy comes from your bill; the within-day shape is a two-shift template."],
         )
     if kind == "factory":
         if not factory_id:

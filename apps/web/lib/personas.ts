@@ -5,7 +5,7 @@
 */
 import type { Role } from "@/lib/session";
 
-export const DEMO_PIN: Record<Role, string> = { owner: "2036", supervisor: "1111", mistri: "2222" };
+export const DEMO_PIN: Record<Role, string> = { owner: "1200", supervisor: "1111", mistri: "2222" };
 
 export const PERSONAS: { role: Role; title: string; hi: string; who: string; uses: string; main?: boolean }[] = [
   { role: "owner", title: "Owner", hi: "मालिक", who: "The shop owner. Decides where money goes and gets the WhatsApp approval request.", uses: "Full access: every screen and every action. Use this one to see the whole product.", main: true },

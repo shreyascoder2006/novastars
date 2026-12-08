@@ -34,7 +34,7 @@ const mukta = Mukta({
 });
 
 export const metadata: Metadata = {
-  title: { default: "NovaStar · Clean power for industrial clusters", template: "%s · NovaStar" },
+  title: { default: "Noonshift · Clean power for industrial clusters", template: "%s · Noonshift" },
   description:
     "Smart-city carbon tracking, microgrid optimisation and plant intelligence for India's MSME clusters: city emissions maps, an LP battery dispatcher, Scope 1/2 ledgers, cluster CO₂ exchange and machine-level energy diagnosis.",
 };

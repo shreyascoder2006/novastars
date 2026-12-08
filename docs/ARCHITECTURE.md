@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-Browser ──► NovaStar (apps/web, :3100, Next.js 16)
+Browser ──► Noonshift (apps/web, :3100, Next.js 16)
               │  /api/*    the app's own route handlers (plant store, ingest, alerts, work orders, records, assistant)
               │  /core/*   rewritten to the FastAPI /api/* (next.config.ts), so no CORS
               ▼
@@ -50,7 +50,7 @@ The rule-based controller can end the day with a less charged battery than it st
 
 ## The web app (`apps/web`)
 
-One Next.js 16 app router project (Tailwind 4, React 19, React Three Fiber, Zustand, motion). It started as the Karkhana AI app; the Induscope pages and the new NovaStar views were moved into it.
+One Next.js 16 app router project (Tailwind 4, React 19, React Three Fiber, Zustand, motion). It started as the Karkhana AI app; the Induscope pages and the new Noonshift views were moved into it.
 
 | Folder | What it holds |
 |---|---|
@@ -74,7 +74,7 @@ Pages whose output depends on the browser (WebGL, Leaflet, localStorage, simulat
 | Port | Service | Env override |
 |---|---|---|
 | 8811 | API | `API_ORIGIN` in the web app |
-| 3100 | NovaStar | — |
+| 3100 | Noonshift | — |
 
 ## Tests
 

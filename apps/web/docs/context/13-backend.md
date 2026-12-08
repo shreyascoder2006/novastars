@@ -75,6 +75,6 @@ Migrations are versioned in `lib/server/migrations.ts`, applied on first use or 
 
 ## Try it without hardware
 
-1. Sign in as the owner (`/signin`, demo PIN 2036), open **Machines & devices**, and create a device key on CNC-04.
+1. Sign in as the owner (`/signin`, demo PIN 1200), open **Machines & devices**, and create a device key on CNC-04.
 2. Run `npm run sim -- --url http://localhost:3000 --key <key> --scenario degrade`.
 3. Watch CNC-04 learn its baseline, stay OK on the healthy windows, then move to INSPECT and ATTENTION on the floor, the andon and **Alerts**, with a draft job on **Jobs**.

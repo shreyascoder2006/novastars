@@ -33,7 +33,7 @@ export function ByopPanel({ peakBad, peakGood }: { peakBad: number; peakGood: nu
       const blob = await drawCard(shop, r);
       const file = new File([blob], "karkhana-result.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: "NovaStar", text: `${inr(r.year)} a year back for a ${shop.machines}-machine shop` });
+        await navigator.share({ files: [file], title: "Noonshift", text: `${inr(r.year)} a year back for a ${shop.machines}-machine shop` });
       } else {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -136,10 +136,10 @@ async function drawCard(shop: Shop, r: Result): Promise<Blob> {
   const mono = "ui-monospace, 'Cascadia Mono', Consolas, monospace";
   g.fillStyle = "#ebb95a";
   g.font = `600 30px ${mono}`;
-  g.fillText("KARKHANA AI", 90, 140);
+  g.fillText("NOONSHIFT", 90, 140);
   g.fillStyle = "#9aa3a0";
   g.font = `400 36px ${sans}`;
-  g.fillText(`A ${shop.machines}-machine CNC shop, with NovaStar`, 90, 290);
+  g.fillText(`A ${shop.machines}-machine CNC shop, with Noonshift`, 90, 290);
   g.fillStyle = "#6fd39a";
   g.font = `700 150px ${sans}`;
   g.fillText(inr(r.year), 84, 450);

@@ -16,8 +16,9 @@ router = APIRouter(prefix="/api/microgrid", tags=["microgrid"])
 
 
 class SourceIn(BaseModel):
-    type: Literal["demo_plant", "factory"] = "demo_plant"
+    type: Literal["demo_plant", "factory", "custom"] = "demo_plant"
     factory_id: Optional[str] = None
+    daily_kwh: Optional[float] = Field(None, gt=0, le=1_000_000)  # custom only, e.g. read from a bill
     efficiency_fixes: bool = False  # demo plant only: fix compressor leaks and idle running first
 
 
@@ -72,7 +73,7 @@ def source_info(type: Literal["demo_plant", "factory"] = "demo_plant", factory_i
 @router.post("/simulate")
 def simulate(body: MicrogridIn, session: Session = Depends(get_db)):
     try:
-        s = build_source(session, body.source.type, body.source.factory_id, body.source.efficiency_fixes)
+        s = build_source(session, body.source.type, body.source.factory_id, body.source.efficiency_fixes, body.source.daily_kwh)
     except SourceError as e:
         raise HTTPException(e.status, e.message)
     tariff = tuple(TariffBlock(b.start_h, b.end_h, b.price) for b in body.tariff) if body.tariff else DEFAULT_TARIFF

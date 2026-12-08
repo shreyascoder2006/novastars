@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   if (isResp(b)) return b;
   const issuedAt = Date.now();
   const id = `rec-${randomBytes(5).toString("hex")}`;
-  const signed = { ...b.body, recordId: id, issuedAt, issuer: "NovaStar", plantId: s.plantId };
+  const signed = { ...b.body, recordId: id, issuedAt, issuer: "Noonshift", plantId: s.plantId };
   const { keyId, signature } = await signBody(signed);
   const rec: SignedRecord = { id, plantId: s.plantId, body: signed, issuedAt, issuedBy: s.name, keyId, signature, alg: "Ed25519" };
   await plantStore().put([{ kind: "record", id, body: rec }]);

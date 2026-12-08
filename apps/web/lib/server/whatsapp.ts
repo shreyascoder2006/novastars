@@ -30,7 +30,7 @@ const machine = (id: string) => id.toUpperCase();
 
 export function alertText(wo: AlertWO) {
   return [
-    `🔶 NovaStar · ${machine(wo.machineId)} needs attention`,
+    `🔶 Noonshift · ${machine(wo.machineId)} needs attention`,
     `${wo.fault.replace(/^Possible /, "")}.`,
     `Repair in the planned window (${wo.window}): ${inr(wo.costPlanned)}.`,
     `If it breaks down instead: about ${inr(wo.breakdown)}.`,

@@ -21,10 +21,13 @@ export const PAGES: Page[] = [
   { path: "/record", name: "Health record", what: "A consent-based machine record sealed with SHA-256 for lenders and buyers.", use: "Choose sections, issue the record, upload it to verify.", keys: ["record", "lender", "bank", "credit", "fingerprint", "verify"] },
   { path: "/carbon", name: "Carbon ledger", what: "CO₂e per part by operation, with an editable grid factor.", use: "Adjust the grid factor or solar share; export JSON or CSV.", keys: ["carbon", "co2", "emissions", "cbam", "scope 2"] },
   { path: "/growth", name: "Growth Lab", what: "Rooftop solar on real buildings with sun, shadow and yield.", use: "Pick a roof; see panels, yield and 25-year return.", keys: ["solar", "growth", "roof", "pv"] },
-  { path: "/story", name: "Before and after", what: "One month with and without NovaStar, and a calculator for your own plant.", use: "Play the month; enter your shop's numbers; share the result card.", keys: ["story", "before after", "roi", "my plant", "my shop", "value"] },
+  { path: "/noon", name: "Noon Dial", what: "Moves flexible jobs to the cheapest, sunniest hours using a live sunlight forecast.", use: "Drag a job around the clock, or press Shift it for me.", keys: ["noon", "shift", "load shifting", "solar hours", "rebate", "dial"] },
+  { path: "/bill", name: "Bill to plan", what: "Reads one electricity bill and compares five solar and battery systems.", use: "Add a bill photo, check the three numbers, pick a system.", keys: ["bill", "payback", "solar plan"] },
+  { path: "/sunscan", name: "SunScan", what: "Finds dust, droppings, cracks and burn marks in solar panel photos and exports a labelled dataset.", use: "Correct the boxes, approve, export.", keys: ["sunscan", "panel", "dust", "annotation", "dataset"] },
+  { path: "/story", name: "Before and after", what: "One month with and without Noonshift, and a calculator for your own plant.", use: "Play the month; enter your shop's numbers; share the result card.", keys: ["story", "before after", "roi", "my plant", "my shop", "value"] },
   { path: "/onboard", name: "Add a machine", what: "A six-step wizard that reads the nameplate by OCR.", use: "Photograph the nameplate and confirm each field.", keys: ["onboard", "add machine", "nameplate", "new machine"] },
   { path: "/data", name: "Import data", what: "Bring your own CSV or JSON vibration data, validated in the browser.", use: "Map the columns, check quality, send to Signals.", keys: ["import", "csv", "upload", "data"] },
-  { path: "/signin", name: "Sign in", what: "Choose a role: owner, supervisor or mistri.", use: "Demo PINs: owner 2036, supervisor 1111, mistri 2222.", keys: ["sign in", "login", "role", "pin", "owner", "supervisor", "mistri"] },
+  { path: "/signin", name: "Sign in", what: "Choose a role: owner, supervisor or mistri.", use: "Demo PINs: owner 1200, supervisor 1111, mistri 2222.", keys: ["sign in", "login", "role", "pin", "owner", "supervisor", "mistri"] },
 ];
 
 export function findPages(text: string) {

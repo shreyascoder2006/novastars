@@ -16,6 +16,7 @@ import { decide, DEFAULT_DECISION, inr } from "@/lib/engine/decision";
 import { InspectionTag } from "@/components/world/Tag";
 import { ProvenanceMark } from "@/components/world/Marks";
 import { hero, heroStage } from "./HeroScene";
+import { NoonSection } from "./NoonSection";
 import { Bento } from "./Bento";
 import { startDemo } from "@/lib/demo/script";
 import { AttractPrompt } from "./AttractPrompt";
@@ -27,7 +28,7 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 /* Figures are quoted from the sources named beside them (research plan sources S8, S12, S18). */
 const STATEMENT =
-  "Three in four Indian factories have fewer than five paid workers. Together, small firms ship 48.6% of the country's exports. Only about one in seven uses any AI. NovaStar is built for the rest: the power they pay for, the machines they own, the rupees and carbon they can save.";
+  "Three in four Indian factories have fewer than five paid workers. Together, small firms ship 48.6% of the country's exports. Only about one in seven uses any AI. Noonshift is built for the rest: the power they pay for, the machines they own, the rupees and carbon they can save.";
 const SOURCES = ["Swarajya, India's productivity problem lies in its smallest factories", "PIB MSME factsheet, 2026", "Analytics India Magazine, MSME AI adoption"];
 
 const MARQUEE_A = ["Microgrid optimiser", "Scope 1 and 2 ledger", "City emissions map", "Rooftop PV on real OSM roofs", "CO₂ exchange", "Envelope analysis", "Owner approval in Hindi", "Costed action plans", "What-if simulator", "Four provenance marks"];
@@ -149,7 +150,7 @@ export function Landing() {
 
       {/* ================= HERO (pinned) ================= */}
       <div>{/* GSAP re-parents a pinned section, so it gets a parent React never reorders */}
-      <section id="hero" className="relative h-[100dvh] w-full overflow-hidden" aria-label="NovaStar">
+      <section id="hero" className="relative h-[100dvh] w-full overflow-hidden" aria-label="Noonshift">
         <div className="absolute inset-0">
           <HeroScene mode={stage.mode} severity={stage.severity} axis={axis} reduce={reduce} />
         </div>
@@ -163,7 +164,7 @@ export function Landing() {
             <span className="text-fg-dim">Before the bill does.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-fg-dim md:text-[19px]">
-            NovaStar plans clean power for India&apos;s small factories, tracks every tonne of carbon, and hears the machines that waste energy before they fail.
+            Noonshift plans clean power for India&apos;s small factories, tracks every tonne of carbon, and hears the machines that waste energy before they fail.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link href="/floor" className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper pl-6 pr-2 text-[15px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
@@ -300,6 +301,8 @@ export function Landing() {
       </section>
       </div>
 
+      <NoonSection />
+
       <TourPicker />
 
       {/* ================= BENTO ================= */}
@@ -417,10 +420,10 @@ export function Landing() {
 
           <footer className="mt-24 grid grid-cols-2 gap-10 border-t border-white/[0.07] pt-10 text-[14px] md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div className="col-span-2 md:col-span-1">
-              <div className="font-display text-[22px] font-bold uppercase tracking-[0.16em] text-fg">NovaStar</div>
+              <div className="font-display text-[22px] font-bold uppercase tracking-[0.16em] text-fg">Noonshift</div>
               <p className="mt-3 max-w-[36ch] leading-relaxed text-fg-faint">Clean power for India&apos;s industrial clusters. The factories, demo plant and prices are synthetic and labelled as such. Plant tools built on our own Karkhana AI.</p>
             </div>
-            <FooterCol title="Plan" links={[["/city", "City view"], ["/grid", "Microgrid optimiser"], ["/growth", "Solar roof planner"], ["/energy", "Plant energy"]]} />
+            <FooterCol title="Plan" links={[["/noon", "Noon Dial"], ["/bill", "Bill to plan"], ["/sunscan", "SunScan"], ["/grid", "Microgrid optimiser"], ["/growth", "Solar roof planner"], ["/energy", "Plant energy"]]} />
             <FooterCol title="Reduce" links={[["/ledger", "Carbon ledger"], ["/hotspots", "Emission hotspots"], ["/simulate", "What-if simulator"], ["/plan", "Action plan"]]} />
             <FooterCol title="Maintain" links={[["/twins/cnc-04", "Digital twins"], ["/diagnosis", "Diagnosis"], ["/maintenance", "Repair decision"], ["/owner", "Owner phone"]]} />
           </footer>
@@ -476,8 +479,8 @@ function Nav() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav aria-label="Main" className={clsx("glass pointer-events-auto flex items-center gap-1 rounded-full py-1.5 pl-5 pr-1.5 transition-shadow duration-500", solid && "shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]")}>
-        <Link href="/" className="mr-3 font-display text-[17px] font-bold uppercase tracking-[0.18em] text-fg" aria-label="NovaStar, home">
-          NovaStar
+        <Link href="/" className="mr-3 font-display text-[17px] font-bold uppercase tracking-[0.18em] text-fg" aria-label="Noonshift, home">
+          Noonshift
         </Link>
         {[
           ["/city", "City"],

@@ -94,7 +94,7 @@ export function LearnWorkspace() {
         <div>
           <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">Learn · from the sensor to the rupee</p>
           <h1 className="mt-1 font-headline text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1] tracking-[-0.03em] text-fg">
-            How NovaStar <span className="text-brass">hears</span>, decides and explains.
+            How Noonshift <span className="text-brass">hears</span>, decides and explains.
           </h1>
           <p className="mt-3 max-w-[64ch] text-[15px] leading-relaxed text-fg-dim">Every number in the app comes from a sensor, a formula and a rule. This page shows all three: what each sensor measures and why, what each technical word means, and the maths the engine actually runs, with sliders so you can check it yourself.</p>
         </div>

@@ -16,7 +16,7 @@ test("every workspace loads without runtime errors", async ({ page }) => {
   const errs = await errorsOn(page);
   for (const path of ["/floor", "/live", "/twins/cnc-04", "/inspect", "/signals", "/diagnosis", "/maintenance", "/flow", "/growth", "/energy", "/onboard", "/data", "/vision", "/deploy"]) {
     await page.goto(path);
-    await expect(page.getByRole("link", { name: /NovaStar, home/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Noonshift, home/i })).toBeVisible();
   }
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Know what your factory wastes");
@@ -295,4 +295,38 @@ test("andon board and new controls render", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Stethoscope" })).toBeVisible();
   await page.goto("/floor");
   await expect(page.getByRole("button", { name: "Follow alerts" })).toBeVisible();
+});
+
+test("noon dial lowers the day's cost when it places the jobs", async ({ page }) => {
+  await page.goto("/noon");
+  await page.getByRole("button", { name: "Shift it for me" }).click();
+  await expect(page.getByText("You save")).toBeVisible();
+  await page.getByRole("button", { name: "Old habit" }).click();
+  await expect(page.getByText("running the usual routine")).toBeVisible();
+});
+
+test("sunscan labels can be drawn, approved and exported", async ({ page }) => {
+  await page.goto("/sunscan");
+  const photo = page.getByRole("application");
+  await expect(photo).toBeVisible({ timeout: 20000 });
+  await photo.scrollIntoViewIfNeeded();
+  const before = Number((await photo.getAttribute("aria-label"))!.match(/with (\d+)/)![1]);
+  const b = (await photo.boundingBox())!;
+  await page.mouse.move(b.x + b.width * 0.95, b.y + b.height * 0.06);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width * 0.85, b.y + b.height * 0.16, { steps: 4 });
+  await page.mouse.up();
+  await expect(photo).toHaveAttribute("aria-label", new RegExp(`with ${before + 1} `));
+  await page.keyboard.press("Delete");
+  await page.getByRole("button", { name: "Approve labels" }).click();
+  await expect(page.getByText(/^1 of 24 photos approved/)).toBeVisible();
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export" }).click()]);
+  expect(file.suggestedFilename()).toBe("sunscan-dataset.zip");
+});
+
+test("bill to plan compares systems and reports a saving", async ({ page }) => {
+  await page.goto("/bill");
+  await expect(page.getByTestId("bill-saving")).toContainText("₹", { timeout: 30000 });
+  await page.getByRole("button", { name: /Small solar/ }).click();
+  await expect(page.getByText(/You picked/)).toBeVisible();
 });

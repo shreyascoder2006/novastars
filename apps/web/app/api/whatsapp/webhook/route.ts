@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const all = await store.since(0, ["workorder"]);
   const doc = all.docs.find((d) => d.id === reply.woId);
   if (!doc) {
-    await sendText(reply.from, `Work order ${reply.woId} was not found. Open NovaStar to check.`).catch(() => undefined);
+    await sendText(reply.from, `Work order ${reply.woId} was not found. Open Noonshift to check.`).catch(() => undefined);
     return NextResponse.json({ ok: true });
   }
   const wo = doc.body as Record<string, unknown>;
@@ -56,6 +56,6 @@ export async function POST(req: Request) {
     { kind: "event", id: `ev-wa-reply-${reply.woId}-${now}`, body: { id: `ev-wa-reply-${reply.woId}-${now}`, at: now, machineId: String(wo.machineId), kind: status === "approved" ? "approval" : "decision", text, simulated: false } },
   ]);
   await audit({ actor: `owner (+${reply.from.slice(0, 2)}…${reply.from.slice(-4)})`, role: "owner", action: `workorder.${status}`, entity: "workorder", entityId: reply.woId, data: { via: "whatsapp" } });
-  await sendText(reply.from, status === "approved" ? `✅ Approved. ${reply.woId} is scheduled for ${String(wo.window)}. The supervisor has been notified.` : status === "deferred" ? `⏸ Deferred by one week. NovaStar keeps watching ${String(wo.machineId).toUpperCase()}.` : `✖ Rejected. Monitoring continues.`).catch(() => undefined);
+  await sendText(reply.from, status === "approved" ? `✅ Approved. ${reply.woId} is scheduled for ${String(wo.window)}. The supervisor has been notified.` : status === "deferred" ? `⏸ Deferred by one week. Noonshift keeps watching ${String(wo.machineId).toUpperCase()}.` : `✖ Rejected. Monitoring continues.`).catch(() => undefined);
   return NextResponse.json({ ok: true });
 }

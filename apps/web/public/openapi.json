@@ -1,9 +1,9 @@
 {
  "openapi": "3.1.0",
  "info": {
-  "title": "NovaStar plant API",
+  "title": "Noonshift plant API",
   "version": "1.0.0",
-  "description": "Devices, machines, detection, alerts, work, trust and realtime for NovaStar."
+  "description": "Devices, machines, detection, alerts, work, trust and realtime for Noonshift."
  },
  "servers": [
   {

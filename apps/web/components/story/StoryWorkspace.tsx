@@ -18,7 +18,7 @@ const DEMAND_RATE = 350; // ₹ per kVA per month, demo value (see /energy)
 
 type Ev = { day: number; text: string; tone: "bad" | "good" | "neutral" };
 
-/** One month at Demo Plant 01, with and without NovaStar. Every figure comes from the engines. */
+/** One month at Demo Plant 01, with and without Noonshift. Every figure comes from the engines. */
 export function StoryWorkspace() {
   const reduce = useReducedMotion();
   const n = useMemo(() => {
@@ -128,8 +128,8 @@ export function StoryWorkspace() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Lane title="Without NovaStar" tone="bad" events={without} day={day} total={lossSoFar} totalLabel="Lost so far" />
-        <Lane title="With NovaStar" tone="good" events={withK} day={day} total={spentWith} totalLabel="Spent on the planned repair" />
+        <Lane title="Without Noonshift" tone="bad" events={without} day={day} total={lossSoFar} totalLabel="Lost so far" />
+        <Lane title="With Noonshift" tone="good" events={withK} day={day} total={spentWith} totalLabel="Spent on the planned repair" />
       </div>
 
       {/* before / after tiles */}

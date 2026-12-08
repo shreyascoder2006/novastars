@@ -1,16 +1,16 @@
 # How this app was built
 
-This directory is the whole NovaStar web app. It began as the Karkhana AI app from <https://github.com/vizsh/KarKhana-Build2036> (commit `7e431d4`, tracked files only). The Induscope pages from <https://github.com/shreyascoder2006/gandhinagar_hackout> and the new NovaStar views were then moved into it, and everything was given one navigation and one design system. `README.md` and `docs/context/` are Karkhana's own documents and describe the plant workspaces.
+This directory is the whole Noonshift web app. It began as the Karkhana AI app, our team's earlier project (commit `7e431d4`, tracked files only). The Induscope pages from <https://github.com/shreyascoder2006/gandhinagar_hackout> and the new Noonshift views were then moved into it, and everything was given one navigation and one design system. `README.md` and `docs/context/` are Karkhana's own documents and describe the plant workspaces.
 
 ## Left out of the Karkhana copy
 
-Large media the app does not need: `docs/deck`, `docs/film-pitch`, `docs/media`, `docs/dossier` and `docs/context/screenshots` (about 64 MB). The upstream repository has them. Its `.github/workflows` moved to the repository root as the `web` job in `.github/workflows/ci.yml`. Its firmware and hardware guide were removed: NovaStar is software only.
+Large media the app does not need: `docs/deck`, `docs/film-pitch`, `docs/media`, `docs/dossier` and `docs/context/screenshots` (about 64 MB). The upstream repository has them. Its `.github/workflows` moved to the repository root as the `web` job in `.github/workflows/ci.yml`. Its firmware and hardware guide were removed: Noonshift is software only.
 
 ## Changed in the Karkhana code
 
 | Area | Change |
 |---|---|
-| Brand | "Karkhana AI" became NovaStar in titles, copy, the assistant prompt, signed-record issuer and the OpenAPI title. The store hook keeps its name (`useKarkhana`) |
+| Brand | "Karkhana AI" became Noonshift in titles, copy, the assistant prompt, signed-record issuer and the OpenAPI title. The store hook keeps its name (`useKarkhana`) |
 | Design | `app/globals.css` rewritten as the "Night grid" palette; the old token names were remapped and hard-coded colours in components were mapped to the new palette |
 | Shell | `TopRail` regrouped into City, Grid, Carbon, Plant and Platform; `CommandPalette` lists every page; path-aware chrome in `app/layout.tsx` sits inside `Suspense` |
 | Demo film | Chapter one opens on `/inspect` instead of the old scrolling landing page |
@@ -35,4 +35,4 @@ npm ci
 npm run dev        # http://localhost:3100
 ```
 
-The plant pages work on their own. The city, grid, carbon and cluster pages need the API: from the repository root, `make dev` or `node scripts/novastar.mjs dev` starts both. `DATABASE_URL` enables the durable Postgres store for the plant state (see `.env.example`); without it the plant state lives in server memory and resets on restart.
+The plant pages work on their own. The city, grid, carbon and cluster pages need the API: from the repository root, `make dev` or `node scripts/noonshift.mjs dev` starts both. `DATABASE_URL` enables the durable Postgres store for the plant state (see `.env.example`); without it the plant state lives in server memory and resets on restart.

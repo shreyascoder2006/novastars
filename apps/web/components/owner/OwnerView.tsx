@@ -59,7 +59,7 @@ export function OwnerView() {
     <main className={clsx("mx-auto flex w-full max-w-[440px] flex-col gap-6 px-4 pb-10 pt-4", lang === "hi" && "font-deva")} lang={lang === "hi" ? "hi" : "en"}>
       <Plate className="flex items-center justify-between px-5 py-3" inset={6}>
         <div>
-          <div className="engraved font-display text-[20px] font-bold uppercase tracking-[0.14em]">NovaStar</div>
+          <div className="engraved font-display text-[20px] font-bold uppercase tracking-[0.14em]">Noonshift</div>
           <div className="engraved text-[12px] text-ink-soft">{t("owner")} · Demo Plant 01</div>
         </div>
         <div role="group" aria-label="Language" className="flex rounded-[2px] bg-ink/10 p-0.5">

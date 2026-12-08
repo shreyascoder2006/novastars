@@ -109,7 +109,7 @@ export function InduscopeShell({ children }: { children: ReactNode }) {
       <div className="ns-aurora grid min-h-[70vh] place-items-center p-6">
         <div className="ns-card max-w-md p-7 text-center">
           <div className="ns-kicker">Carbon service offline</div>
-          <h1 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-fg">The NovaStar API is not answering</h1>
+          <h1 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-fg">The Noonshift API is not answering</h1>
           <p className="mt-2 text-[13.5px] text-fg-dim">{loadError}</p>
           <p className="mt-3 font-mono text-[12px] text-fg-faint">Start it from the repository root: npm run dev:api</p>
           <button
