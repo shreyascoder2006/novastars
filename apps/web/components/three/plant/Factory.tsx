@@ -102,12 +102,21 @@ function Floor() {
 }
 
 /* ---------------- structure ---------------- */
-function Structure() {
+/** Optional lighting state: lamps 0..1 and daylight 0..1, read every frame. */
+export type Mood = React.RefObject<{ lamps: number; day: number }>;
+
+function Structure({ mood }: { mood?: Mood }) {
   const clad = useCladding([8, 1.2]);
   const cladMat = useMemo(() => new THREE.MeshStandardMaterial({ normalMap: clad.normalMap, roughnessMap: clad.roughnessMap, color: "#a9b0b2", metalness: 0.6, roughness: 0.5, side: THREE.DoubleSide }), [clad]);
   const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#46535c", metalness: 0.6, roughness: 0.45 }), []);
   const brick = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7a5a4a", roughness: 0.9 }), []);
   const glass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#cfe3ea", emissive: "#bfe0ff", emissiveIntensity: 0.55, roughness: 0.2, transparent: true, opacity: 0.55 }), []);
+  const skylight = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e8f3f8", emissive: "#dfefff", emissiveIntensity: 0.9, transparent: true, opacity: 0.5, side: THREE.DoubleSide }), []);
+  useFrame(() => {
+    if (!mood?.current) return;
+    glass.emissiveIntensity = 0.55 * mood.current.day;
+    skylight.emissiveIntensity = 0.9 * mood.current.day;
+  });
   const W = SHED.x1 - SHED.x0;
   const D = SHED.z1 - SHED.z0;
   const cx = (SHED.x0 + SHED.x1) / 2;
@@ -218,7 +227,7 @@ function Structure() {
       {[3, 10, 17].map((x) => (
         <mesh key={x} position={[x + 1.5, SHED.eave + rise * 0.55 + 0.33, SHED.z0 + halfSpan * 0.55]} rotation={[-slope - Math.PI / 2, 0, 0]}>
           <planeGeometry args={[2.4, 3.2]} />
-          <meshStandardMaterial color="#e8f3f8" emissive="#dfefff" emissiveIntensity={0.9} transparent opacity={0.5} side={THREE.DoubleSide} />
+          <primitive object={skylight} attach="material" />
         </mesh>
       ))}
     </group>
@@ -226,9 +235,12 @@ function Structure() {
 }
 
 /* ---------------- services: lights, trays, air header ---------------- */
-function Services() {
+function Services({ mood }: { mood?: Mood }) {
   const lampHousing = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2b2f31", metalness: 0.6, roughness: 0.4 }), []);
   const lampFace = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#fff4e2", emissiveIntensity: 4, toneMapped: false }), []);
+  useFrame((_, dt) => {
+    if (mood?.current) lampFace.emissiveIntensity = THREE.MathUtils.damp(lampFace.emissiveIntensity, 4 * mood.current.lamps, 12, dt);
+  });
   const tray = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8f979a", metalness: 0.8, roughness: 0.4 }), []);
   const airBlue = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#5aa0d6", metalness: 0.2, roughness: 0.35, clearcoat: 0.6 }), []);
   const lamps: { p: [number, number, number]; s: [number, number, number] }[] = [];
@@ -595,14 +607,14 @@ export function HeatMap({ spots, visible }: { spots: { x: number; z: number; t: 
   );
 }
 
-export function Factory({ animate = true }: { animate?: boolean }) {
+export function Factory({ animate = true, mood }: { animate?: boolean; mood?: Mood }) {
   return (
     <group>
       <Suspense fallback={null}>
         <Floor />
-        <Structure />
+        <Structure mood={mood} />
       </Suspense>
-      <Services />
+      <Services mood={mood} />
       <FitOut />
       <Walkers animate={animate} />
       <Trolley animate={animate} />
