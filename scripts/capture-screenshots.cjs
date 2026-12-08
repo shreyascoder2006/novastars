@@ -57,7 +57,7 @@ const hideDevChrome = () => {
     await shot(name);
   }
   await go("/", 8000);
-  await page.getByRole("button", { name: "Enter the plant" }).first().click();
+  await page.getByRole("button", { name: "Open the digital twin" }).first().click();
   await sleep(2500);
   await shot("personas");
 

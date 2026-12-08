@@ -21,6 +21,7 @@ function Cards() {
   const router = useRouter();
   const signIn = useSession((s) => s.signIn);
   const [busy, setBusy] = useState<Role | null>(null);
+  useEffect(() => router.prefetch(START), [router]);
   const enter = async (role: Role) => {
     setBusy(role);
     if (!useSession.getState().loaded) await useSession.getState().refresh();
@@ -39,7 +40,7 @@ function Cards() {
             <span>
               <span className="block text-[15px] text-white">{p.hi}</span>
               <span className="block font-headline text-[34px] font-semibold leading-tight tracking-[-0.03em] text-white md:text-[42px]">{p.title}</span>
-              <span className="mt-1 block text-[16px] text-white">{busy === p.role ? "Opening your plant" : LOOK[p.role].line}</span>
+              <span className="mt-1 block text-[16px] text-white">{busy === p.role ? "Opening your digital twin" : LOOK[p.role].line}</span>
             </span>
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:translate-x-1"><ArrowRight size={20} weight="bold" /></span>
           </span>

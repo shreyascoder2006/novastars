@@ -9,7 +9,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Command, LightningSlash, Play } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, Command, Play } from "@phosphor-icons/react";
 import { hero, heroStage } from "./HeroScene";
 import { EnterButton, PersonaSection } from "./Personas";
 import { NoonSection } from "./NoonSection";
@@ -162,7 +162,7 @@ export function Landing() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <EnterButton className="group inline-flex h-14 items-center gap-3 rounded-full bg-white pl-7 pr-2.5 text-[16.5px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
-              Enter the plant
+              Open the digital twin
               <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:translate-x-0.5"><ArrowRight size={16} weight="bold" /></span>
             </EnterButton>
             <button type="button" onClick={() => startDemo()} className="inline-flex h-14 items-center gap-2.5 rounded-full bg-black/35 px-6 text-[16px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/55">
@@ -177,7 +177,7 @@ export function Landing() {
               <div key={c.title} id={`cap-${i}`} className="invisible absolute bottom-0 left-0 max-w-[640px] opacity-0">
                 <h2 className="font-headline text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1] tracking-[-0.035em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,.6)]">{c.title}</h2>
                 <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-white [text-shadow:0_1px_12px_rgba(0,0,0,.8)]">{c.body}</p>
-                {i === CAPTIONS.length - 1 ? <Link href="/blackout" className="pointer-events-auto mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15.5px] font-semibold text-ink"><LightningSlash size={18} weight="fill" /> Try a power cut</Link> : null}
+                {i === CAPTIONS.length - 1 ? <EnterButton className="pointer-events-auto mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15.5px] font-semibold text-ink">Open the digital twin <ArrowRight size={18} weight="bold" /></EnterButton> : null}
               </div>
             ))}
             <span id="hero-clock" aria-hidden className="ml-auto hidden font-headline text-[64px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-white opacity-0 [text-shadow:0_2px_24px_rgba(0,0,0,.6)] md:block"><span ref={clock}>07:00</span></span>
@@ -266,14 +266,11 @@ export function Landing() {
           </h2>
           <div className="reveal mt-10 flex flex-wrap gap-3">
             <EnterButton className="group inline-flex h-14 items-center gap-2 rounded-full bg-paper pl-7 pr-2 text-[16px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
-              Enter the plant
+              Open the digital twin
               <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper">
                 <ArrowRight size={17} weight="bold" />
               </span>
             </EnterButton>
-            <Link href="/grid" className="inline-flex h-14 items-center rounded-full border border-white/15 px-7 text-[16px] font-medium text-fg hover:bg-white/[0.06]">
-              Plan clean power
-            </Link>
           </div>
 
           <footer className="mt-[34vh] grid grid-cols-2 gap-10 border-t border-white/[0.07] pt-10 text-[14px] md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -325,18 +322,8 @@ function Nav() {
         <Link href="/" className="mr-3 font-display text-[17px] font-bold uppercase tracking-[0.18em] text-fg" aria-label="Noonshift, home">
           Noonshift
         </Link>
-        {[
-          ["/today", "Today"],
-          ["/blackout", "Blackout"],
-          ["/city", "City map"],
-          ["/ledger", "Carbon"],
-        ].map(([h, l]) => (
-          <Link key={h} href={h} className="hidden rounded-full px-3.5 py-2 text-[13.5px] text-fg-dim transition-colors hover:bg-white/[0.06] hover:text-fg sm:inline-block">
-            {l}
-          </Link>
-        ))}
-        <EnterButton className="ml-2 inline-flex h-10 items-center rounded-full bg-paper px-5 text-[14px] font-semibold text-ink">
-          Enter the plant
+        <EnterButton className="ml-2 inline-flex h-11 whitespace-nowrap items-center rounded-full bg-paper px-5 text-[14px] font-semibold text-ink">
+          Open the digital twin
         </EnterButton>
       </nav>
     </header>

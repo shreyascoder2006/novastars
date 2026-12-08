@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { EnterButton } from "./Personas";
 import { ArrowRight } from "@phosphor-icons/react";
 
 const pt = (h: number, r: number): [number, number] => {
@@ -44,7 +44,7 @@ export function NoonSection() {
         <div>
           <h2 id="noon-h" className="reveal font-headline text-[clamp(2.4rem,5vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-fg">The cheapest hour moved. Has your factory?</h2>
           <p className="reveal mt-6 max-w-[48ch] text-[17px] leading-relaxed text-[#dbe9f5]">For years, running at night earned a discount. In April 2026 Gujarat replaced it with one at noon, when the sun is out.</p>
-          <Link href="/noon" className="group mt-9 inline-flex h-14 items-center gap-3 rounded-full bg-[#f5b942] px-7 text-[16.5px] font-semibold text-ink">Move your work to noon <ArrowRight size={19} weight="bold" className="transition-transform group-hover:translate-x-1" /></Link>
+          <EnterButton className="group mt-9 inline-flex h-14 items-center gap-3 rounded-full bg-[#f5b942] px-7 text-[16.5px] font-semibold text-ink">See it on the digital twin <ArrowRight size={19} weight="bold" className="transition-transform group-hover:translate-x-1" /></EnterButton>
         </div>
       </div>
     </section>

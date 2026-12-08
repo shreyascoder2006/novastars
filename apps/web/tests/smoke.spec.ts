@@ -88,7 +88,7 @@ test("landing runs the engine live and links into the plant", async ({ page }) =
   await expect(page.getByText("Inside its own baseline")).toBeVisible({ timeout: 15000 });
   await wear.fill("0.95");
   await expect(page.getByText("Bearing hypothesis raised")).toBeVisible({ timeout: 15000 });
-  await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Enter the plant" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Open the digital twin" }).click();
   await page.getByRole("dialog", { name: "Choose who you are" }).getByRole("button", { name: "Enter as Supervisor" }).click();
   await expect(page).toHaveURL(/\/twins\/cnc-04$/, { timeout: 30000 });
   await expect(page.getByRole("link", { name: "Signed in as Supervisor" })).toBeVisible();
