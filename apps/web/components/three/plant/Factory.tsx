@@ -76,7 +76,7 @@ function Floor() {
       {/* apron outside the shed */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[cx, -0.01, cz]} receiveShadow>
         <planeGeometry args={[W + 40, D + 40]} />
-        <meshStandardMaterial color="#2a2c2b" roughness={0.95} />
+        <meshStandardMaterial normalMap={t.normalMap} normalScale={new THREE.Vector2(0.7, 0.7)} color="#48463f" roughness={0.9} />
       </mesh>
       <Instances geo={new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)} mat={yellow} items={lines} cast={false} />
       {/* green pedestrian walkway along the back */}

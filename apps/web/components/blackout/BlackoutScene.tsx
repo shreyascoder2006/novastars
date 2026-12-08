@@ -13,6 +13,7 @@ import { Factory, SHED } from "@/components/three/plant/Factory";
 import { VMC } from "@/components/three/VMC";
 import { Lathe } from "@/components/three/models/Lathe";
 import { Compressor } from "@/components/three/models/Compressor";
+import { Surroundings } from "./Surroundings";
 import type { LoadId } from "@/lib/blackout/model";
 
 /** Written by the page, read every frame. `soc` and `sun` are 0..1; flows are on or off. */
@@ -30,7 +31,7 @@ const SHOTS: Record<Shot, [number, number, number, number, number, number]> = {
 
 export function BlackoutScene({ stage, lit, shot, calm, onToggle, paused }: { stage: StageRef; lit: LoadId[]; shot: Shot; calm: boolean; onToggle: (id: LoadId) => void; paused?: boolean }) {
   return (
-    <KitCanvas frameloop={paused ? "never" : "always"} hdri="sky" background="#0a0f18" bloom={0.8} envIntensity={0.4} aoRadius={1.2} maxTier="medium" camera={{ position: [44, 20, 40], fov: 34, near: 0.2, far: 260 }} ariaLabel="3D factory during a power cut">
+    <KitCanvas className="film-grade" frameloop={paused ? "never" : "always"} hdri="sky" background="#0a0f18" bloom={0.8} envIntensity={0.4} aoRadius={1.2} maxTier="medium" camera={{ position: [44, 20, 40], fov: 34, near: 0.2, far: 260 }} ariaLabel="3D factory during a power cut">
       <Plant stage={stage} lit={lit} calm={calm} onToggle={onToggle} />
       <Camera shot={shot} calm={calm} />
     </KitCanvas>
@@ -61,15 +62,28 @@ function Sky({ stage }: { stage: StageRef }) {
         side: THREE.BackSide,
         depthWrite: false,
         fog: false,
-        uniforms: { top: { value: new THREE.Color() }, low: { value: new THREE.Color() } },
+        uniforms: { top: { value: new THREE.Color() }, low: { value: new THREE.Color() }, cloud: { value: new THREE.Color() }, t: { value: 0 } },
         vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
-        fragmentShader: "varying vec3 p; uniform vec3 top; uniform vec3 low; void main(){ float h = pow(clamp(p.y*1.5+.08,0.,1.),.55); gl_FragColor = vec4(mix(low, top, h),1.); }",
+        fragmentShader: `varying vec3 p; uniform vec3 top; uniform vec3 low; uniform vec3 cloud; uniform float t;
+          float h(vec2 v){ return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453); }
+          float n(vec2 v){ vec2 i=floor(v),f=fract(v); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
+          float fbm(vec2 v){ float s=0.,a=.5; for(int i=0;i<6;i++){ s+=a*n(v); v=mat2(1.6,1.2,-1.2,1.6)*v; a*=.5; } return s; }
+          void main(){
+            vec3 d = normalize(p);
+            vec3 col = mix(low, top, pow(clamp(d.y*1.5+.08,0.,1.),.55));
+            vec2 q = d.xz/(max(d.y,0.)+.16)*1.3 + vec2(t*.006,0.);
+            float c = smoothstep(.5,.78, fbm(q)) * smoothstep(.015,.16,d.y);
+            float lit = clamp(fbm(q+.12)*1.5,.45,1.15);
+            gl_FragColor = vec4(mix(col, cloud*lit, c*.8),1.);
+          }`,
       }),
     [],
   );
-  const c = useMemo(() => ({ night: new THREE.Color("#03060d"), day: new THREE.Color("#0a56c8").multiplyScalar(1.7), nightLow: new THREE.Color("#0f1b2d"), dayLow: new THREE.Color("#a9d4ff").multiplyScalar(1.9), dusk: new THREE.Color("#ff6a1e").multiplyScalar(1.5), duskTop: new THREE.Color("#24264f") }), []);
-  useFrame(({ scene }) => {
+  const c = useMemo(() => ({ night: new THREE.Color("#071631"), day: new THREE.Color("#0a56c8").multiplyScalar(1.7), nightLow: new THREE.Color("#27456f"), dayLow: new THREE.Color("#a9d4ff").multiplyScalar(1.9), dusk: new THREE.Color("#ff6a1e").multiplyScalar(1.5), duskTop: new THREE.Color("#24264f"), cloudNight: new THREE.Color("#101a2b"), cloudDay: new THREE.Color("#ffffff").multiplyScalar(2.4), cloudDusk: new THREE.Color("#ff8a5c").multiplyScalar(1.3) }), []);
+  useFrame(({ scene, clock }) => {
     const { up, low } = light(stage.current?.hour ?? 12);
+    mat.uniforms.t.value = clock.elapsedTime;
+    mat.uniforms.cloud.value.copy(c.cloudNight).lerp(c.cloudDay, up).lerp(c.cloudDusk, low * 0.8);
     mat.uniforms.top.value.copy(c.night).lerp(c.day, up).lerp(c.duskTop, low * 0.6);
     mat.uniforms.low.value.copy(c.nightLow).lerp(c.dayLow, up).lerp(c.dusk, low * 0.75);
     scene.fog?.color.copy(mat.uniforms.low.value).multiplyScalar(0.8);
@@ -107,7 +121,7 @@ const WARM = new THREE.Color("#ff9a52");
 const WHITE = new THREE.Color("#fff3df");
 const MOON = new THREE.Color("#7f9fd8");
 
-function Plant({ stage, lit, calm, onToggle }: { stage: StageRef; lit: LoadId[]; calm: boolean; onToggle: (id: LoadId) => void }) {
+export function Plant({ stage, lit, calm, onToggle, machine }: { stage: StageRef; lit: LoadId[]; calm: boolean; onToggle: (id: LoadId) => void; /** replaces the nearest CNC machine */ machine?: ReactNode }) {
   const mood = useRef({ lamps: 1, day: 1 });
   const key = useRef<THREE.DirectionalLight>(null);
   const hemi = useRef<THREE.HemisphereLight>(null);
@@ -121,20 +135,20 @@ function Plant({ stage, lit, calm, onToggle }: { stage: StageRef; lit: LoadId[];
     const lampsOn = s.lit.includes("lights") ? 1 : 0;
     mood.current.lamps = lampsOn;
     mood.current.day = up;
-    scene.environmentIntensity = 0.06 + up * 0.75;
+    scene.environmentIntensity = 0.08 + up * 0.46;
     if (key.current) {
       const day = up > 0.02;
       key.current.position.set(11 + (day ? -Math.cos(a) * 34 : 18), day ? 8 + Math.sin(a) * 28 : 26, 22);
-      key.current.intensity = day ? 0.6 + up * 3.6 : 0.35;
+      key.current.intensity = day ? 0.9 + up * 3.4 : 0.8;
       key.current.color.copy(day ? WHITE : MOON);
       if (day) key.current.color.lerp(WARM, low);
     }
-    if (hemi.current) hemi.current.intensity = 0.14 + up * 0.9;
+    if (hemi.current) hemi.current.intensity = 0.24 + up * 0.42;
     if (stars.current) stars.current.visible = up < 0.35;
     lamps.current?.children.forEach((l, i) => {
       const p = l as THREE.PointLight;
       // each lamp strikes a beat after the last one
-      p.intensity = THREE.MathUtils.damp(p.intensity, lampsOn * (90 - up * 60), lampsOn ? 5 - i * 0.5 : 16, dt);
+      p.intensity = THREE.MathUtils.damp(p.intensity, lampsOn * (90 - up * 84), lampsOn ? 5 - i * 0.5 : 16, dt);
     });
   });
   return (
@@ -149,7 +163,8 @@ function Plant({ stage, lit, calm, onToggle }: { stage: StageRef; lit: LoadId[];
       <Factory animate={!calm} mood={mood} />
       <RoofSolar />
       <Town stage={stage} />
-      <Load at={[4, 4]} on={on("cnc")} pick={() => onToggle("cnc")}><VMC detail="low" running={on("cnc")} status={on("cnc") ? "ok" : "idle"} /></Load>
+      <Surroundings stage={stage} calm={calm} />
+      <Load at={[4, 4]} on={on("cnc")} pick={() => onToggle("cnc")}>{machine ?? <VMC detail="low" running={on("cnc")} status={on("cnc") ? "ok" : "idle"} />}</Load>
       <Load at={[10, 4]} on={on("cnc")} pick={() => onToggle("cnc")}><VMC detail="low" running={on("cnc")} status={on("cnc") ? "ok" : "idle"} /></Load>
       <Load at={[10, 10]} turn on={on("cnc")} pick={() => onToggle("cnc")}><Lathe detail="low" running={on("cnc")} status={on("cnc") ? "ok" : "idle"} speed={2000} /></Load>
       <Load at={[20, 11]} on={on("air")} pick={() => onToggle("air")}><Compressor detail="low" running={on("air")} status={on("air") ? "ok" : "idle"} /></Load>
@@ -167,7 +182,7 @@ function Plant({ stage, lit, calm, onToggle }: { stage: StageRef; lit: LoadId[];
 function Load({ at, on, glow = "#bfe6ff", turn, pick, children }: { at: [number, number]; on: boolean; glow?: string; turn?: boolean; pick: () => void; children: ReactNode }) {
   const l = useRef<THREE.PointLight>(null);
   useFrame((_, dt) => {
-    if (l.current) l.current.intensity = THREE.MathUtils.damp(l.current.intensity, on ? 14 : 0, on ? 4 : 18, dt);
+    if (l.current) l.current.intensity = THREE.MathUtils.damp(l.current.intensity, on ? 8 : 0, on ? 4 : 18, dt);
   });
   return (
     <group position={[at[0], 0, at[1]]} rotation={[0, turn ? Math.PI : 0, 0]} onClick={(e) => { if (e.delta < 5) { e.stopPropagation(); pick(); } }} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
@@ -219,6 +234,7 @@ function Town({ stage }: { stage: StageRef }) {
   const walls = useRef<THREE.InstancedMesh>(null);
   const roofs = useRef<THREE.InstancedMesh>(null);
   const panes = useRef<THREE.InstancedMesh>(null);
+  const tanks = useRef<THREE.InstancedMesh>(null);
   const sheds = useMemo(() => {
     const out: { x: number; z: number; w: number; h: number; d: number }[] = [];
     let k = 0;
@@ -253,6 +269,10 @@ function Town({ stage }: { stage: StageRef }) {
       o.scale.set(s.w, 1.3, s.d * 1.04);
       o.updateMatrix();
       roofs.current?.setMatrixAt(i, o.matrix);
+      o.position.set(s.x + s.w * 0.3, s.h + 0.9, s.z + s.d * 0.3);
+      o.scale.setScalar(i % 2 ? 1 : 0.001);
+      o.updateMatrix();
+      tanks.current?.setMatrixAt(i, o.matrix);
       for (let k = 0; k < 4; k++) {
         o.position.set(s.x + (k - 1.5) * s.w * 0.22, s.h * 0.58, s.z + s.d / 2 + 0.02);
         o.scale.set(s.w * 0.14, (i * 3 + k) % 5 === 0 ? 0.001 : 0.75, 1);
@@ -260,7 +280,7 @@ function Town({ stage }: { stage: StageRef }) {
         panes.current?.setMatrixAt(i * 4 + k, o.matrix);
       }
     });
-    for (const m of [walls.current, roofs.current, panes.current]) {
+    for (const m of [walls.current, roofs.current, panes.current, tanks.current]) {
       if (!m) continue;
       m.instanceMatrix.needsUpdate = true;
       if (m.instanceColor) m.instanceColor.needsUpdate = true;
@@ -277,6 +297,7 @@ function Town({ stage }: { stage: StageRef }) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[11, -0.03, -17]}><planeGeometry args={[230, 6]} /><meshStandardMaterial color="#202224" roughness={0.9} /></mesh>
       <instancedMesh ref={walls} args={[undefined, undefined, sheds.length]}><boxGeometry /><meshStandardMaterial roughness={0.9} /></instancedMesh>
       <instancedMesh ref={roofs} args={[roofGeo, undefined, sheds.length]}><meshStandardMaterial color="#59636a" metalness={0.4} roughness={0.55} /></instancedMesh>
+      <instancedMesh ref={tanks} args={[undefined, undefined, sheds.length]}><cylinderGeometry args={[0.8, 0.8, 1.5, 16]} /><meshStandardMaterial color="#17191b" roughness={0.6} /></instancedMesh>
       <instancedMesh ref={panes} args={[undefined, glow, sheds.length * 4]}><planeGeometry /></instancedMesh>
     </>
   );
