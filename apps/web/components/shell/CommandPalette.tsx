@@ -30,7 +30,7 @@ export function CommandPalette() {
       router.push("/inspect");
     };
     return [
-      { id: "film", group: "Story", label: "Watch the 3-minute plant story", hint: "autopilot", keywords: "demo film tour movie autoplay", run: () => startDemo() },
+      { id: "film", group: "Story", label: "Watch the plant story", hint: "autopilot", keywords: "demo film tour movie autoplay", run: () => startDemo() },
       { id: "home", group: "Go to", label: "NovaStar home", hint: "/", run: go("/") },
       // City
       { id: "city", group: "City", label: "City emissions map", hint: "/city", keywords: "smart city cluster district map sizing", run: go("/city") },
@@ -68,7 +68,7 @@ export function CommandPalette() {
       { id: "story", group: "Platform", label: "Before and after", hint: "/story", keywords: "impact roi month savings", run: go("/story") },
       { id: "learn", group: "Platform", label: "Learn: sensors, terms and maths", hint: "/learn", keywords: "glossary meaning explain formula sensor accelerometer clamp thermocouple bpfo oee", run: go("/learn") },
       { id: "validation", group: "Platform", label: "Validation and accuracy", hint: "/validation", keywords: "accuracy test cwru proof trust", run: go("/validation") },
-      { id: "deploy", group: "Platform", label: "Deployment planner", hint: "/deploy", keywords: "bom kit cost sensors rollout pilot payback hardware runbook", run: go("/deploy") },
+      { id: "deploy", group: "Platform", label: "Deployment planner", hint: "/deploy", keywords: "rollout pilot payback data runbook", run: go("/deploy") },
       { id: "onboard", group: "Platform", label: "Add a machine", hint: "/onboard", keywords: "ocr nameplate", run: go("/onboard") },
       { id: "data", group: "Platform", label: "Import data", hint: "/data", keywords: "csv json", run: go("/data") },
       { id: "sc-n", group: "Scenario", label: "Set CNC-04 to normal", keywords: "healthy", run: () => st().setScenario("normal") },

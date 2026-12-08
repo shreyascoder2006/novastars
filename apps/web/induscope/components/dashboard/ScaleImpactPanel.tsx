@@ -52,6 +52,7 @@ export default function ScaleImpactPanel() {
       <input
         type="range"
         min={100}
+        aria-label="Number of factories"
         max={10000}
         step={100}
         value={factoryCount}

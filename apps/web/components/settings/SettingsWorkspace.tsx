@@ -183,10 +183,10 @@ function Team({ users, onChanged }: { users: User[]; onChanged: () => void }) {
         {!users.length && <div className="text-[12.5px] text-fg-faint">Only role PINs so far. Add people so each one signs in with their own phone and PIN.</div>}
       </div>
       <form onSubmit={add} className="mt-3 grid grid-cols-2 gap-2">
-        <input required placeholder="Name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className={inputCls} />
-        <input required placeholder="Phone (10 digits)" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className={inputCls} />
-        <select value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })} className={inputCls}><option value="mistri">Mistri</option><option value="supervisor">Supervisor</option><option value="owner">Owner</option></select>
-        <input required placeholder="PIN (4-8 digits)" value={f.pin} onChange={(e) => setF({ ...f, pin: e.target.value.replace(/\D/g, "") })} className={inputCls} />
+        <input required aria-label="Name" placeholder="Name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className={inputCls} />
+        <input required aria-label="Phone (10 digits)" placeholder="Phone (10 digits)" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className={inputCls} />
+        <select aria-label="Role" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })} className={inputCls}><option value="mistri">Mistri</option><option value="supervisor">Supervisor</option><option value="owner">Owner</option></select>
+        <input required aria-label="PIN (4-8 digits)" placeholder="PIN (4-8 digits)" value={f.pin} onChange={(e) => setF({ ...f, pin: e.target.value.replace(/\D/g, "") })} className={inputCls} />
         {err && <p className="col-span-2 text-[12.5px] text-[#ff8a6b]">{err}</p>}
         <div className="col-span-2 flex justify-end"><Btn tone="primary" type="submit">Add person</Btn></div>
       </form>

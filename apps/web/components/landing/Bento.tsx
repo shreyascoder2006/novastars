@@ -62,20 +62,20 @@ function EngineCell() {
         <svg viewBox={`0 0 ${W} ${H}`} className="h-full max-h-[260px] w-full" role="img" aria-label="Envelope spectrum of the spindle vibration">
           <defs>
             <linearGradient id="envfill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#3ee6b0" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#3ee6b0" stopOpacity="0" />
+              <stop offset="0%" stopColor="#7fd6c4" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#7fd6c4" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[1, 2, 3, 4].map((n) => (
             <g key={n}>
-              <line x1={(n * r.bpfo * W) / fmax} x2={(n * r.bpfo * W) / fmax} y1={8} y2={H - 14} stroke="#f5b942" strokeOpacity={0.45} strokeDasharray="3 4" />
-              <text x={(n * r.bpfo * W) / fmax + 4} y={18} fill="#f5b942" fontSize="11" fontFamily="var(--font-geist-mono)">
+              <line x1={(n * r.bpfo * W) / fmax} x2={(n * r.bpfo * W) / fmax} y1={8} y2={H - 14} stroke="#c9a46a" strokeOpacity={0.45} strokeDasharray="3 4" />
+              <text x={(n * r.bpfo * W) / fmax + 4} y={18} fill="#c9a46a" fontSize="11" fontFamily="var(--font-geist-mono)">
                 {n === 1 ? "BPFO" : `${n}x`}
               </text>
             </g>
           ))}
           <polygon points={`0,${H - 14} ${pts.join(" ")} ${W},${H - 14}`} fill="url(#envfill)" />
-          <polyline points={pts.join(" ")} fill="none" stroke="#3ee6b0" strokeWidth={1.6} />
+          <polyline points={pts.join(" ")} fill="none" stroke="#7fd6c4" strokeWidth={1.6} />
           <line x1={0} x2={W} y1={H - 14} y2={H - 14} stroke="rgba(255,255,255,0.12)" />
           <text x={0} y={H - 1} fill="#7c7c75" fontSize="10.5" fontFamily="var(--font-geist-mono)">
             0 Hz
@@ -96,7 +96,7 @@ function EngineCell() {
           <input id="bento-wear" type="range" min={0} max={1} step={0.01} value={wear} onChange={(e) => setWear(Number(e.target.value))} className="machined mt-1" style={{ ["--p" as string]: `${wear * 100}%` }} />
         </div>
         <div className="text-right">
-          <div className={clsx("font-headline text-[34px] font-semibold leading-none tabular-nums tracking-[-0.02em]", flagged ? "text-[#ff7a5c]" : "text-fg")}>
+          <div className={clsx("font-headline text-[34px] font-semibold leading-none tabular-nums tracking-[-0.02em]", flagged ? "text-[#ff8a6b]" : "text-fg")}>
             {!Number.isFinite(z) ? "n/a" : z > 99 ? "over 99σ" : `${z > 0 ? "+" : ""}${z.toFixed(1)}σ`}
           </div>
           <div className="mt-1 font-mono text-[10.5px] uppercase text-fg-faint">{flagged ? "Bearing hypothesis raised" : "Inside its own baseline"}</div>
@@ -141,7 +141,7 @@ function ScopeCell() {
       g.lineTo(w, h / 2);
       g.stroke();
       const span = 1280;
-      g.strokeStyle = "#3ee6b0";
+      g.strokeStyle = "#7fd6c4";
       g.lineWidth = 1.3;
       g.beginPath();
       for (let k = 0; k < span; k += 2) {
@@ -238,7 +238,7 @@ function FlowCell() {
     return () => window.clearInterval(id);
   }, [r.snaps.length]);
   const s = r.snaps[k];
-  const col = { busy: "#43c47a", starved: "#4b5254", blocked: "#f5b942", down: "#ff6b55" } as const;
+  const col = { busy: "#43c47a", starved: "#4b5254", blocked: "#c9a46a", down: "#ff6b55" } as const;
   return (
     <Cell className="md:col-span-2" href="/flow" label="Line flow simulator">
       <Kicker>Discrete-event model · one shift</Kicker>
@@ -253,7 +253,7 @@ function FlowCell() {
                 ))}
               </div>
             )}
-            <div className={clsx("flex-1 rounded-[8px] border px-2 py-2 transition-colors duration-300", st.id === "mill" ? "border-[#ff7a5c]/50" : "border-white/10")} style={{ background: `${col[s.state[i]]}22` }}>
+            <div className={clsx("flex-1 rounded-[8px] border px-2 py-2 transition-colors duration-300", st.id === "mill" ? "border-[#ff8a6b]/50" : "border-white/10")} style={{ background: `${col[s.state[i]]}22` }}>
               <div className="truncate text-[11.5px] font-medium text-fg">{st.name}</div>
               <div className="font-mono text-[9.5px] uppercase" style={{ color: col[s.state[i]] }}>
                 {s.state[i]}
@@ -295,10 +295,10 @@ function SolarCell() {
   return (
     <Cell className="md:col-span-2" href="/twins/pv-roof" label="Rooftop PV twin">
       <Kicker>Sun path · Sanwer Road, Indore · 21 March</Kicker>
-      <Title>13.2 kWp on the roof, following the sun hour by hour.</Title>
+      <Title>13.2 kWp on the roof, tracked against the real sun.</Title>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 h-[120px] w-full" role="img" aria-label="Expected array output through the day">
-        <path d={`${path} L${W} ${H - 6} L0 ${H - 6} Z`} fill="rgba(245,185,66,0.14)" />
-        <path d={path} fill="none" stroke="#f5b942" strokeWidth={1.6} />
+        <path d={`${path} L${W} ${H - 6} L0 ${H - 6} Z`} fill="rgba(201,164,106,0.14)" />
+        <path d={path} fill="none" stroke="#c9a46a" strokeWidth={1.6} />
         <circle cx={sx} cy={sy} r={7} fill="#ffcf7a" />
         <line x1={sx} x2={sx} y1={sy} y2={H - 6} stroke="#ffcf7a" strokeOpacity={0.4} strokeDasharray="2 3" />
       </svg>

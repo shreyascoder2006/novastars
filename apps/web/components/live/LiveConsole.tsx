@@ -252,7 +252,7 @@ function Ingest({ sample, fs, rpm }: { sample: Float64Array; fs: number; rpm: nu
           <span id="ingest-h">Device ingest</span>
         </PanelHead>
         <p className="mt-1 text-[12.5px] leading-snug text-fg-dim">
-          Any logger, ESP32 or PLC gateway can post a packet of up to 65,536 samples. The server validates it, runs the FFT, envelope and quality checks, and keeps the latest packet per channel.
+          Any logger or PLC gateway can post a packet of up to 65,536 samples. The server validates it, runs the FFT, envelope and quality checks, and keeps the latest packet per channel.
         </p>
         <div className="relative mt-3">
           <pre className="overflow-x-auto rounded-[1px] bg-[#151819] p-3 font-mono text-[10.5px] leading-relaxed text-signal">{curl}</pre>

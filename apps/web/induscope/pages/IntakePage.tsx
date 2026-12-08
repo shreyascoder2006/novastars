@@ -132,10 +132,10 @@ export default function IntakePage() {
   const issues = [...csvIssues, ...(preview?.issues ?? [])];
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold">{editing ? `Edit ${editing.name}` : "Factory intake"}</h2>
+          <h1 className="ns-title">{editing ? `Edit ${editing.name}` : "Factory intake"}</h1>
           <p className="text-[12px] text-[color:var(--color-muted)]">{editing ? "Change components, energy lines or production details. Every edit recalculates the factory twin, diagnosis and regulator rollup." : "Enter energy by process or upload a bill/ERP export — the deterministic engine computes CO₂e, intensity and benchmark gaps on submit."}</p>
         </div>
         <button onClick={() => { setProfile(EXAMPLE); setRows(EXAMPLE_ROWS); setTab("form"); }} className="rounded-lg border border-[color:var(--color-border)] px-3 py-1.5 text-xs hover:bg-[color:var(--color-panel-2)]">
@@ -148,13 +148,13 @@ export default function IntakePage() {
           {/* Step 1 — profile */}
           <h3 className="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-muted)]">1 · Profile</h3>
           <div className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-3">
-            <div className="col-span-2 md:col-span-1"><label className={labelCls}>Factory name</label><input className={inputCls} value={profile.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Kalash Vitrified" /></div>
-            <div><label className={labelCls}>Cluster</label><select className={inputCls} value={profile.clusterId} onChange={(e) => set("clusterId", e.target.value)}>{clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-            <div><label className={labelCls}>Sector</label><select className={inputCls} value={profile.sector} onChange={(e) => { set("sector", e.target.value as IntakeProfile["sector"]); setRows([{ process: "", fuel: "grid_electricity", quantity: "", unit: "kWh" }]); setLayout({}); }}>{Object.keys(sectorTemplates).map((s) => <option key={s}>{s}</option>)}</select></div>
-            <div><label className={labelCls}>Sub-sector / product</label><input className={inputCls} value={profile.subSector} onChange={(e) => set("subSector", e.target.value)} placeholder="Vitrified tiles" /></div>
-            <div><label className={labelCls}>Output (t / month)</label><input type="number" className={inputCls} value={profile.outputTonnesPerMonth || ""} onChange={(e) => set("outputTonnesPerMonth", Number(e.target.value))} /></div>
-            <div><label className={labelCls}>Waste generated (t / yr)</label><input type="number" className={inputCls} value={profile.wasteTpy || ""} onChange={(e) => set("wasteTpy", Number(e.target.value))} /></div>
-            <div><label className={labelCls}>Of which recovered / reused (t / yr)</label><input type="number" className={inputCls} value={profile.recoveredTpy || ""} onChange={(e) => set("recoveredTpy", Number(e.target.value))} /></div>
+            <div className="col-span-2 md:col-span-1"><label className={labelCls}>Factory name</label><input aria-label="Factory name" className={inputCls} value={profile.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Kalash Vitrified" /></div>
+            <div><label className={labelCls}>Cluster</label><select aria-label="Cluster" className={inputCls} value={profile.clusterId} onChange={(e) => set("clusterId", e.target.value)}>{clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
+            <div><label className={labelCls}>Sector</label><select aria-label="Sector" className={inputCls} value={profile.sector} onChange={(e) => { set("sector", e.target.value as IntakeProfile["sector"]); setRows([{ process: "", fuel: "grid_electricity", quantity: "", unit: "kWh" }]); setLayout({}); }}>{Object.keys(sectorTemplates).map((s) => <option key={s}>{s}</option>)}</select></div>
+            <div><label className={labelCls}>Sub-sector / product</label><input aria-label="Sub-sector / product" className={inputCls} value={profile.subSector} onChange={(e) => set("subSector", e.target.value)} placeholder="Vitrified tiles" /></div>
+            <div><label className={labelCls}>Output (t / month)</label><input aria-label="Output (t / month)" type="number" className={inputCls} value={profile.outputTonnesPerMonth || ""} onChange={(e) => set("outputTonnesPerMonth", Number(e.target.value))} /></div>
+            <div><label className={labelCls}>Waste generated (t / yr)</label><input aria-label="Waste generated (t / yr)" type="number" className={inputCls} value={profile.wasteTpy || ""} onChange={(e) => set("wasteTpy", Number(e.target.value))} /></div>
+            <div><label className={labelCls}>Of which recovered / reused (t / yr)</label><input aria-label="Of which recovered / reused (t / yr)" type="number" className={inputCls} value={profile.recoveredTpy || ""} onChange={(e) => set("recoveredTpy", Number(e.target.value))} /></div>
             <label className="col-span-2 flex items-center gap-2 text-[12px] md:col-span-1"><input type="checkbox" checked={profile.consentToShare} onChange={(e) => set("consentToShare", e.target.checked)} className="accent-[#3ee6b0]" /> Consent to be named in symbiosis matches</label>
           </div>
           {profileErrors.length > 0 && <ul className="mt-2 text-[11px] text-[color:var(--color-crit)]">{profileErrors.map((e) => <li key={e}>• {e}</li>)}</ul>}
@@ -173,15 +173,15 @@ export default function IntakePage() {
             <div className="mt-2">
               {rows.map((r, i) => (
                 <div key={i} className="mb-2 grid grid-cols-[1.4fr_1.4fr_1fr_0.8fr_auto] gap-2">
-                  <select className={inputCls} value={r.process} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, process: e.target.value } : x)))}>
+                  <select aria-label="Process" className={inputCls} value={r.process} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, process: e.target.value } : x)))}>
                     <option value="">Process…</option>
                     {tpl.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
                   </select>
-                  <select className={inputCls} value={r.fuel} onChange={(e) => { const ef = emissionFactors.find((f) => f.key === e.target.value)!; setRows((rs) => rs.map((x, j) => (j === i ? { ...x, fuel: ef.key, unit: ef.canonicalUnit } : x))); }}>
+                  <select aria-label="Fuel" className={inputCls} value={r.fuel} onChange={(e) => { const ef = emissionFactors.find((f) => f.key === e.target.value)!; setRows((rs) => rs.map((x, j) => (j === i ? { ...x, fuel: ef.key, unit: ef.canonicalUnit } : x))); }}>
                     {emissionFactors.map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}
                   </select>
-                  <input type="number" className={inputCls} placeholder="Quantity" value={r.quantity} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, quantity: e.target.value } : x)))} />
-                  <select className={inputCls} value={r.unit} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, unit: e.target.value } : x)))}>
+                  <input type="number" className={inputCls} aria-label="Quantity" placeholder="Quantity" value={r.quantity} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, quantity: e.target.value } : x)))} />
+                  <select aria-label="Unit" className={inputCls} value={r.unit} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, unit: e.target.value } : x)))}>
                     {Object.keys(emissionFactors.find((f) => f.key === r.fuel)!.units).map((u) => <option key={u}>{u}</option>)}
                   </select>
                   <button onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))} className="rounded-md border border-[color:var(--color-border)] px-2 text-[color:var(--color-muted)] hover:text-[color:var(--color-crit)]">×</button>

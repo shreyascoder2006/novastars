@@ -5,15 +5,17 @@ import { useAnalysis, useDecision } from "./useAnalysis";
 import { PARTS, QUOTES, inr } from "./engine/decision";
 import { useSession } from "./session";
 
-/** The demo's "today": day 30 of the simulated history (28 Nov 2026). */
-export const DEMO_TODAY = Date.UTC(2026, 10, 28);
 const DAY = 86_400_000;
 
-/** Next Sunday shutdown after the part arrives. */
-export function plannedWindow(leadDays: number) {
-  const day = leadDays <= 5 ? 6 : leadDays <= 12 ? 13 : 20;
-  const at = Date.UTC(2026, 11, day);
-  return { label: `Sunday shutdown, ${day} Dec (part lead ${leadDays} days)`, short: `${day} Dec`, daysAway: Math.round((at - DEMO_TODAY) / DAY) };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Next Sunday shutdown after the part arrives, counted from the viewer's today. */
+export function plannedWindow(leadDays: number, now = new Date()) {
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const ready = new Date(today + Math.max(1, leadDays) * DAY);
+  const at = new Date(ready.getTime() + ((7 - ready.getUTCDay()) % 7) * DAY);
+  const short = `${at.getUTCDate()} ${MONTHS[at.getUTCMonth()]}`;
+  return { label: `Sunday shutdown, ${short} (part lead ${leadDays} days)`, short, daysAway: Math.round((at.getTime() - today) / DAY) };
 }
 
 /** wall clock, read only inside event handlers */

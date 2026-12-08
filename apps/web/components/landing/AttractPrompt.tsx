@@ -25,10 +25,10 @@ export function AttractPrompt() {
   return (
     <AnimatePresence>
       {show && !running && (
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="fixed border border-white/10 bg-[#101a17] shadow-2xl bottom-5 left-1/2 z-[75] flex w-[min(520px,calc(100%-2rem))] -translate-x-1/2 items-center gap-4 rounded-[18px] p-3 pl-4" role="dialog" aria-label="Watch the story">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="glass fixed bottom-5 left-1/2 z-[70] flex w-[min(520px,calc(100%-2rem))] -translate-x-1/2 items-center gap-4 rounded-[18px] p-3 pl-4" role="dialog" aria-label="Watch the story">
           <div className="min-w-0 flex-1">
             <div className="text-[14.5px] font-medium text-fg">Short on time?</div>
-            <div className="text-[12.5px] text-fg-dim">Watch the prototype run itself: a 3-minute story from a failing bearing to rupees saved.</div>
+            <div className="text-[12.5px] text-fg-dim">Watch the prototype run itself: a short story from a failing bearing to rupees saved.</div>
           </div>
           <button
             type="button"

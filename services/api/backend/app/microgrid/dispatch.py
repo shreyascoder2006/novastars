@@ -21,7 +21,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import linprog
 
-from .profiles import DT_H, STEPS
+from .profiles import DT_H
 
 
 @dataclass(frozen=True)

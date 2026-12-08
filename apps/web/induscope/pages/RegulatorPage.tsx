@@ -41,10 +41,10 @@ export default function RegulatorPage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold">Regulator rollup — Gujarat industrial clusters</h2>
+          <h1 className="ns-title">Regulator rollup — Gujarat industrial clusters</h1>
           <p className="text-[12px] text-[color:var(--color-muted)]">
             Where avoidable emissions concentrate, by cluster and sector — for evidence-based scheme targeting. Bubble size = avoidable CO₂e; colour = average deviation from sub-sector benchmark.
           </p>
@@ -58,7 +58,7 @@ export default function RegulatorPage() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         <Kpi label="Units in cohort" value={String(state.factories)} sub={`${state.clusters.length} clusters`} />
-        <Kpi label="Cohort CO₂e / yr" value={`${state.co2eTpy.toLocaleString("en-IN")} t`} />
+        <Kpi label="Cohort CO₂e / yr" value={`${state.co2eTpy.toLocaleString("en-IN", { maximumFractionDigits: 0 })} t`} />
         <Kpi label="Avoidable CO₂e / yr" value={`${state.avoidableCo2eTpy.toLocaleString("en-IN")} t`} sub={`${Math.round((state.avoidableCo2eTpy / state.co2eTpy) * 100)}% of cohort`} />
         <Kpi label="Avoidable cost / yr" value={formatInr(state.avoidableSavingInr)} sub="best measure per process" />
         <Kpi label="Avg deviation" value={`${state.avgDeviationPct > 0 ? "+" : ""}${state.avgDeviationPct}%`} sub="vs sub-sector benchmark" />
@@ -118,7 +118,7 @@ export default function RegulatorPage() {
 
               <div className="grid grid-cols-2 gap-2 p-3">
                 {[
-                  ["Cluster CO₂e", `${sel.co2eTpy.toLocaleString("en-IN")} t/yr`],
+                  ["Cluster CO₂e", `${sel.co2eTpy.toLocaleString("en-IN", { maximumFractionDigits: 0 })} t/yr`],
                   ["Avoidable", `${sel.avoidableCo2eTpy.toLocaleString("en-IN")} t/yr`],
                   ["Avoidable cost", `${formatInr(sel.avoidableSavingInr)}/yr`],
                   ["Uptake so far", `${sel.uptakePct}%`],
@@ -182,7 +182,7 @@ export default function RegulatorPage() {
               <Section title="Intervention types to target (avoidable tCO₂e)">
                 {sel.topCategories.map((c) => (
                   <div key={c.category} className="flex justify-between border-b border-[color:var(--color-border)] py-1 text-[11px] last:border-0">
-                    <span>{catLabel[c.category]}</span><span className="font-semibold">{c.co2eTpy.toLocaleString("en-IN")} t</span>
+                    <span>{catLabel[c.category]}</span><span className="font-semibold">{c.co2eTpy.toLocaleString("en-IN", { maximumFractionDigits: 0 })} t</span>
                   </div>
                 ))}
               </Section>
@@ -224,7 +224,7 @@ function FactoryContribution({ factory }: { factory: typeof allFactories[number]
       </div>
       <div className="mt-2 space-y-1">
         {factory.nodes.filter((n) => n.co2eTpy > 0).sort((a, b) => b.co2eTpy - a.co2eTpy).slice(0, 3).map((n) => <div key={n.id}>
-          <div className="flex justify-between text-[10px]"><span>{n.label}</span><span>{n.co2eTpy.toLocaleString("en-IN")} t</span></div>
+          <div className="flex justify-between text-[10px]"><span>{n.label}</span><span>{n.co2eTpy.toLocaleString("en-IN", { maximumFractionDigits: 0 })} t</span></div>
           <div className="h-1 rounded bg-[color:var(--color-border)]"><div className="h-full rounded bg-[color:var(--color-accent)]" style={{ width: `${(n.co2eTpy / total) * 100}%` }} /></div>
         </div>)}
       </div>

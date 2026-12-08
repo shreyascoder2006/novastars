@@ -4,7 +4,7 @@ This directory is the whole NovaStar web app. It began as the Karkhana AI app fr
 
 ## Left out of the Karkhana copy
 
-Large media the app does not need: `docs/deck`, `docs/film-pitch`, `docs/media`, `docs/dossier` and `docs/context/screenshots` (about 64 MB). The upstream repository has them. Its `.github/workflows` moved to the repository root as the `web` job in `.github/workflows/ci.yml`. The old Karkhana landing page (`Landing`, `Bento`, `HeroScene`, `AttractPrompt`, `TourPicker`) was replaced by `components/landing/NovaLanding.tsx`.
+Large media the app does not need: `docs/deck`, `docs/film-pitch`, `docs/media`, `docs/dossier` and `docs/context/screenshots` (about 64 MB). The upstream repository has them. Its `.github/workflows` moved to the repository root as the `web` job in `.github/workflows/ci.yml`. Its firmware and hardware guide were removed: NovaStar is software only.
 
 ## Changed in the Karkhana code
 
@@ -25,7 +25,7 @@ Large media the app does not need: `docs/deck`, `docs/film-pitch`, `docs/media`,
 | `induscope/` | Induscope's pages, components, stores and libraries, moved from Vite. `router.tsx` maps its `react-router` calls onto Next routes; `lib/api.ts` calls `/core/*`; its colours point at the shared palette |
 | `app/(cluster)/` | The Induscope routes: `/hotspots`, `/simulate`, `/plan`, `/regulator`, `/portfolio`, `/intake`, `/co2-exchange`, `/report/[factoryId]`, `/consent`, `/carbon-api` |
 | `nova/` | `/grid`, `/ledger` and `/city`, with their charts and panels |
-| `components/landing/` | `NovaLanding` and the `CityScene` 3D hero |
+| `components/landing/` | The landing page, adapted from Karkhana: scroll-driven 3D hero, twins, tours and live instruments |
 | `next.config.ts` | Rewrites `/core/*` to the FastAPI service (`API_ORIGIN`, default `http://127.0.0.1:8811`) |
 
 ## Running it

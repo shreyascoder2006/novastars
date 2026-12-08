@@ -61,7 +61,7 @@ function Rig({ reduce }: { reduce: boolean }) {
   return null;
 }
 
-export function HeroScene({ mode, severity, axis, reduce, active }: { mode: InspectMode; severity: number; axis: AxisTrace; reduce: boolean; active: boolean }) {
+export function HeroScene({ mode, severity, axis, reduce }: { mode: InspectMode; severity: number; axis: AxisTrace; reduce: boolean }) {
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       hero.px = e.clientX / window.innerWidth - 0.5;
@@ -74,8 +74,8 @@ export function HeroScene({ mode, severity, axis, reduce, active }: { mode: Insp
   const thermal = useMemo(() => ({ "cnc-04-brg-front": 38 + severity * 30, "cnc-04-spindle": 34 + severity * 10, "cnc-04-spindle-motor": 44, "cnc-04-cabinet": 35, "cnc-04-column": 28 }), [severity]);
   const status = severity > 0.75 ? "attention" : severity > 0.2 ? "inspect" : "ok";
   return (
-    <KitCanvas maxTier="medium" frameloop={active ? "always" : "never"} background="#0b1110" bloom={0.75} camera={{ position: KEYS[0].pos, fov: 32, near: 0.05, far: 80 }} ariaLabel="CNC-04, a vertical machining centre, rendered in 3D">
-      <fog attach="fog" args={["#0b1110", 9, 24]} />
+    <KitCanvas background="#0b0d0e" bloom={0.75} camera={{ position: KEYS[0].pos, fov: 32, near: 0.05, far: 80 }} ariaLabel="CNC-04, a vertical machining centre, rendered in 3D">
+      <fog attach="fog" args={["#0b0d0e", 9, 24]} />
       <Stage size={14} keyPos={[3.5, 7.5, 4]} />
       {/* overhead work lamp pool */}
       <spotLight position={[0.4, 6.5, 1.2]} angle={0.42} penumbra={0.85} intensity={60} distance={14} color="#ffe6c4" castShadow={false} />

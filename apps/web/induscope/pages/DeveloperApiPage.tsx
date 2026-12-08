@@ -33,9 +33,9 @@ export default function DeveloperApiPage() {
   const exampleKey = minted?.key ?? "isk_your_key_here";
 
   return (
-    <main className="flex flex-1 flex-col gap-4 overflow-y-auto p-6">
+    <main className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-6 md:px-8">
       <div>
-        <h2 className="text-base font-semibold">Developer API</h2>
+        <h1 className="ns-title">Developer API</h1>
         <p className="text-[12px] text-[color:var(--color-muted)]">
           A narrow, rate-limited, read-only slice of the Induscope API for ERP/accounting-software
           integrations — the same real per-factory numbers the frontend shows, gated by an API key
@@ -49,6 +49,7 @@ export default function DeveloperApiPage() {
           <input
             value={label}
             onChange={(e) => setLabel(e.target.value)}
+            aria-label="Key label"
             placeholder="Key label (e.g. 'Tally ERP integration')"
             className="flex-1 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel-2)] px-3 py-2 text-xs outline-none focus:border-[color:var(--color-accent)]"
           />

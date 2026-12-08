@@ -105,7 +105,7 @@
    - a spray booth (filter loading)
 4. Push updates (Server-Sent Events) instead of polling, once the hosting supports long-lived responses.
 5. Authentication and roles (owner, supervisor, technician) before any real pilot.
-6. A real device pilot: an ESP32 with an accelerometer and current clamp posting to `/api/telemetry`, with a per-machine baseline learned from the first week.
+6. A real device pilot: an existing logger posting to `/api/telemetry`, with a per-machine baseline learned from the first week.
 7. Field validation with 2 to 3 MSME owners in Indore or Pithampur, and real quotes on the landing page.
 
 ## Self-selling, round two

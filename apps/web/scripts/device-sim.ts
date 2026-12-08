@@ -1,6 +1,6 @@
 /*
   Virtual edge node. Posts real CWRU bearing recordings (and a synthetic current and temperature)
-  in exactly the format the ESP32 firmware uses, so the whole server path can be shown and tested
+  in the ingest API format, so the whole server path can be shown and tested
   without hardware.
 
   With a device key (create one in Machines & devices), it drives the real pipeline:

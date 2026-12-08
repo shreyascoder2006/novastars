@@ -417,3 +417,19 @@ input[type="range"].machined::-moz-range-thumb {
   .glass { background: #fff; border-color: #ccc; backdrop-filter: none; }
   main { overflow: visible !important; }
 }
+
+/* Page title for the carbon and cluster workspaces, matching the rest of the app. */
+.ns-title { font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--fg); }
+
+/* The landing keeps the plate-and-tag palette: graphite, warm paper and brass. */
+.landing-plate {
+  --graphite: #181b1c; --graphite-2: #202425; --graphite-3: #2a2f30; --steel: #3a4041;
+  --aluminium: #c8c5b9; --aluminium-hi: #dedbd0; --aluminium-lo: #a9a69a;
+  --ink: #1c1f20; --ink-soft: #4a4e4c; --brass: #b99b70; --brass-lo: #8c7350; --paper: #e5e1d4; --paper-lo: #d3cebe;
+  --ok: #9aae90; --inspect: #db8d69; --stop: #c46b5a; --signal: #b9d0cb;
+  --fg: #e5e1d4; --fg-dim: #a8a69d; --fg-faint: #7c7c75; --rule: rgb(229 225 212 / 0.14);
+  color: var(--fg);
+}
+.landing-plate .glass { background: rgb(14 18 19 / 0.66); }
+.landing-plate .bento-cell { background: linear-gradient(165deg, #161a1b 0%, #101314 100%); }
+.landing-plate .bento-cell:hover { border-color: rgb(255 255 255 / 0.14); }

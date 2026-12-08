@@ -87,7 +87,7 @@ export default function ReportPage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-4 overflow-y-auto p-6 print:overflow-visible print:p-0" id="report-root">
+    <main className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-6 md:px-8 print:overflow-visible print:p-0" id="report-root">
       <div className="flex flex-wrap items-start justify-between gap-3 print:hidden">
         <Link to="/" className="text-xs text-[color:var(--color-muted)] hover:underline">← Back to dashboard</Link>
         <div className="flex gap-2">

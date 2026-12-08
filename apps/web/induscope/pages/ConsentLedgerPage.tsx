@@ -35,9 +35,9 @@ export default function ConsentLedgerPage() {
   const optedIn = rows.filter((r) => r.consent_to_share).length;
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
       <div>
-        <h2 className="text-base font-semibold">Data sharing & consent ledger</h2>
+        <h1 className="ns-title">Data sharing & consent ledger</h1>
         <p className="text-[12px] text-[color:var(--color-muted)]">
           Who opted in, when, and what that opt-in makes visible to the Regulator rollup. Backed by
           the real <code>consent_to_share</code> / <code>consent_updated_at</code> fields on every

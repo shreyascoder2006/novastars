@@ -9,8 +9,9 @@ export default function FactoryPage() {
   const factory = useFactoryStore((s) => s.baseline);
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
-      <div className="flex items-start justify-between gap-3">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
+      <h1 className="ns-title">Emission hotspots</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3 [&>:first-child]:min-w-0 [&>:first-child]:grow">
         <KpiBar factory={factory} />
         <div className="flex shrink-0 gap-2">
           <Link to={`/report/${factory.id}`} className="rounded-lg border border-[color:var(--color-border)] px-3 py-2 text-xs font-semibold hover:bg-[color:var(--color-panel-2)]">

@@ -11,9 +11,9 @@ const ORDER: TourId[] = ["owner", "supervisor", "evaluator", "full"];
 export function TourPicker() {
   const [lang, setLang] = useState<Lang>("en");
   return (
-    <section id="tours" className="relative px-5 py-20 md:px-8 md:py-28" aria-labelledby="tours-h">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+    <section className="relative px-4 py-20 md:px-8 md:py-28" aria-labelledby="tours-h">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="tours-h" className="font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">
               Pick your tour.

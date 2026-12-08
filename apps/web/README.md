@@ -19,7 +19,7 @@ An agentic operating layer for India's small factories. It listens to the machin
 | | Link | What you will find |
 |---|---|---|
 | **Live prototype** | **[karkhanabuild2036.vercel.app](https://karkhanabuild2036.vercel.app/)** | The working app. **No sign-in needed:** you are signed in as the Owner automatically, with full access. [Autoplay tour](https://karkhanabuild2036.vercel.app/?autoplay=1) |
-| **Proof of the data path** | **[Watch the 80-second clip (MP4)](public/film/real-data-path-proof.mp4)** | A simulated ESP32 streams real CWRU bearing recordings through the authenticated device API. CNC-04 learns its baseline, goes from OK to ATTENTION to STOP, raises alerts and drafts a priced job. Labelled as simulated on screen |
+| **Proof of the data path** | **[Watch the 80-second clip (MP4)](public/film/real-data-path-proof.mp4)** | A simulated device streams real CWRU bearing recordings through the authenticated device API. CNC-04 learns its baseline, goes from OK to ATTENTION to STOP, raises alerts and drafts a priced job. Labelled as simulated on screen |
 | **Technical document** | **[Technicality doc (Google Drive)](https://drive.google.com/drive/folders/1sn44LWk4jF24BXoQLihi2QXK70YZO80c?usp=sharing)** | Architecture, data flow, every equation behind the decisions, hardware and costs, setup guide, measured accuracy. The same document is also [in this repository (PDF)](docs/dossier/Karkhana-AI-Technical-Dossier.pdf) |
 | **Research and video** | **[Research document and video (Google Drive)](https://drive.google.com/drive/folders/1f6zmuzG1dse4rR0Bjj_zBFY_mDveb3U5?usp=sharing)** | The overall research behind the idea, and the pitch video |
 | **Try it with sample files** | [public/samples](public/samples) | Real bearing vibration data and machined-part images to test [Import data](https://karkhanabuild2036.vercel.app/data) and [Visual inspection](https://karkhanabuild2036.vercel.app/vision); both screens load them with one click |
@@ -287,7 +287,7 @@ flowchart LR
     DB[(Plant store<br/>Postgres or memory)]
     Proxy["/api/pvgis · geocode · buildings"]
   end
-  Device[ESP32 · logger · phone] --> API
+  Device[logger · phone] --> API
   UI --> Engine
   R3F --> Engine
   UI --> Store <--> Sync <--> API --> DB
@@ -332,7 +332,7 @@ Maps, geocoding, buildings and PVGIS use public services that need no key.
 - **Roles (`/signin`)**: owner, supervisor and mistri. Only the owner can approve, defer or reject, and the server enforces it. Demo PINs on the hosted prototype: owner 2036, supervisor 1111, mistri 2222.
 - **WhatsApp alerts**: from the repair screen, the supervisor sends the decision to the owner with Approve / Defer / Reject buttons; the owner's tap updates every screen. Configure the WhatsApp Business Cloud API in `.env` (see `.env.example`).
 - **Ask your plant**: a side panel (top bar, "Ask") that answers in English or Hindi, by text or voice, only from the engine's facts, citing each one. Uses Claude Opus 5.5 with server-side refusal fallback when `ANTHROPIC_API_KEY` is set.
-- **Real hardware**: ESP32 firmware in `firmware/esp32-karkhana/`, wiring, calibration and a proof-clip shot list in [docs/hardware](docs/hardware/README.md), and `scripts/device-sim.ts` to stream real CWRU bearing windows into `/live` without hardware.
+- **Device simulator**: `scripts/device-sim.ts` streams real CWRU bearing windows into `/live`.
 
 ## Real data path and operations
 
@@ -344,7 +344,6 @@ Real devices now drive the product end to end ([details](docs/context/13-backend
 - **Machines & devices** page with live tags, baseline progress, 72-hour history charts and device health; **Alerts**, **Jobs**, **Settings** (plant, people, audit chain, metrics) and **Developers** (OpenAPI).
 - **Trust**: named accounts (phone + scrypt-hashed PIN), server-side role checks, a hash-chained audit log with verification, Ed25519-signed health records, rate limits.
 - **Realtime and ops**: Server-Sent Events, daily cron (offline sensors, retention, WhatsApp morning summary), metrics, versioned Postgres migrations, CI with an accuracy guard and end-to-end backend tests.
-- **Firmware v2** with the device key, NTP timestamps, an offline queue on flash and over-the-air updates; `npm run sim` streams real CWRU bearing data through the whole path without hardware.
 
 ## Backend and APIs
 
@@ -433,7 +432,7 @@ tests/ shots/           Playwright smoke tests and screenshot sweeps
 - Sync polls every 2.5 seconds rather than pushing.
 
 **Next** (detail in [docs/context/10-changelog-and-roadmap.md](docs/context/10-changelog-and-roadmap.md) and the ideation in [docs/context/11-ideation.md](docs/context/11-ideation.md)):
-- A real ESP32 pilot posting to the ingest API.
+- A real logger pilot posting to the ingest API.
 - Field validation with owners in Indore and Pithampur.
 - WhatsApp approvals.
 - Unify the Energy Sankey with the shift simulation.

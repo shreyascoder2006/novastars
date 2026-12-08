@@ -5,7 +5,7 @@ This document describes the server that turns device data into tags, alerts and 
 ## The data path
 
 ```
-ESP32 / logger / device-sim
+logger / device-sim
    │ POST /api/v1/ingest  (Authorization: Bearer kk_live_…, batched windows, health)
    ▼
 auth (device key → machine binding) → rate limit (30/min/device) → Zod validation

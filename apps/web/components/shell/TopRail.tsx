@@ -121,7 +121,7 @@ export const GROUPS: Group[] = [
     blurb: "Onboarding, data, integrations and proof",
     items: [
       { href: "/intake", label: "Factory intake", desc: "Add a factory and its equipment", icon: UploadSimple },
-      { href: "/deploy", label: "Deployment planner", desc: "Kit cost, 30-day rollout, pilot targets", icon: Package },
+      { href: "/deploy", label: "Deployment planner", desc: "What data to bring, 30-day rollout", icon: Package },
       { href: "/onboard", label: "Add a machine", desc: "Nameplate OCR", icon: Plus },
       { href: "/data", label: "Import data", desc: "CSV and JSON workbench", icon: Table },
       { href: "/developers", label: "Plant API", desc: "Device ingest and machine endpoints", icon: Code },
@@ -248,9 +248,9 @@ export function TopRail() {
         })}
       </nav>
 
-      <div className="ml-auto flex shrink-0 items-center gap-1.5">
-        <SyncBadge tone="dark" className="hidden 2xl:inline-flex" />
-        <button type="button" onClick={() => openAsk()} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] text-fg-dim hover:bg-white/[0.06] hover:text-fg" aria-label="Ask your plant">
+      <div className="ml-auto flex shrink-0 items-center gap-0 md:gap-1.5">
+        <span className="hidden min-[1400px]:inline-flex"><SyncBadge tone="dark" /></span>
+        <button type="button" onClick={() => openAsk()} className="inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-[13px] text-fg-dim hover:bg-white/[0.06] hover:text-fg md:px-3" aria-label="Ask your plant">
           <ChatCircleText size={16} /> <span className="hidden lg:inline">Ask</span>
         </button>
         <AlertBell />
@@ -292,7 +292,7 @@ export function TopRail() {
           onClick={() => {
             if (confirm("Reset the plant demo? Work orders and approvals will be cleared on every connected device.")) reset();
           }}
-          className="grid h-9 w-9 place-items-center rounded-full text-fg-dim hover:bg-white/[0.06] hover:text-fg"
+          className="hidden h-9 w-9 place-items-center rounded-full text-fg-dim hover:bg-white/[0.06] hover:text-fg md:grid"
           title="Reset plant demo"
           aria-label="Reset plant demo"
         >

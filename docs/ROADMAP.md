@@ -39,5 +39,5 @@ The pages share one interface, but the plant workspaces and the cluster workspac
 * Real authentication and roles (see above)
 * Restrict CORS and rate-limit server-side
 * Run the Playwright smoke tests (`apps/web/tests`) in CI and extend them to the city, grid and cluster pages
-* A pilot with real meters (the ESP32 firmware in `apps/web/firmware` and a Modbus gateway) to turn simulated inputs into observed ones
+* A pilot with real meters (through existing meters and a Modbus gateway) to turn simulated inputs into observed ones
 * Deployment recipe for the web app and the API together (`apps/web/vercel.json` covers the web app only; the API's VPS scripts upstream were not carried over)

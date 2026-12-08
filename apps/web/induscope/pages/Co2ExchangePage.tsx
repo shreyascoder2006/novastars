@@ -38,10 +38,10 @@ export default function Co2ExchangePage() {
   const decision = selected ? decisions[selected.id] : undefined;
   const value = (n: number) => `${n.toLocaleString("en-IN")} t/yr`;
 
-  return <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
+  return <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h2 className="text-base font-semibold">CO₂ Exchange</h2>
+        <h1 className="ns-title">CO₂ Exchange</h1>
         <p className="text-[12px] text-[color:var(--color-muted)]">A visual marketplace for captured-process CO₂. Choose a supplier; nearby potential users appear as a live offtake network. Connection estimates require capture, purity, transport and regulatory validation.</p>
       </div>
       <div className="rounded-full border border-[color:var(--color-warn)]/60 px-3 py-1 text-[11px] text-[color:var(--color-warn)]">Screening marketplace · no deal is binding</div>

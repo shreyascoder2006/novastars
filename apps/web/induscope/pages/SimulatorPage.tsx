@@ -1,7 +1,6 @@
 import FactoryTwin from "../components/twin/FactoryTwin";
 import InterventionPicker from "../components/simulator/InterventionPicker";
 import ImpactPanel from "../components/simulator/ImpactPanel";
-import ProGate from "../components/business/ProGate";
 import { useFactoryStore } from "../store/useFactoryStore";
 
 export default function SimulatorPage() {
@@ -10,10 +9,10 @@ export default function SimulatorPage() {
   const count = useFactoryStore((s) => s.selectedInterventionIds.size);
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold">What-if simulator</h2>
+          <h1 className="ns-title">What-if simulator</h1>
           <p className="text-[12px] text-[color:var(--color-muted)]">
             Combine circular interventions and watch the plant respond — smoke thins, hotspots cool, KPIs recompute.
           </p>
@@ -23,8 +22,7 @@ export default function SimulatorPage() {
         </span>
       </div>
 
-      <ProGate feature="The what-if simulator" className="flex-1">
-        <div className="grid h-full grid-cols-1 gap-3 overflow-hidden lg:grid-cols-[330px_1fr_380px]">
+        <div className="grid flex-1 grid-cols-1 gap-3 overflow-hidden lg:grid-cols-[330px_1fr_380px]">
           <div className="overflow-hidden">
             <InterventionPicker baseline={baseline} />
           </div>
@@ -35,7 +33,6 @@ export default function SimulatorPage() {
             <ImpactPanel baseline={baseline} />
           </div>
         </div>
-      </ProGate>
     </main>
   );
 }

@@ -65,7 +65,7 @@ export function RoleChip() {
   return (
     <Link
       href={`/signin?next=${encodeURIComponent(path)}`}
-      className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] text-fg-dim hover:bg-white/[0.06] hover:text-fg"
+      className="inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-[13px] md:px-3 text-fg-dim hover:bg-white/[0.06] hover:text-fg"
       aria-label={session ? `Signed in as ${ROLE_LABEL[session.role].en}` : "Sign in"}
     >
       <UserCircle size={17} weight={session ? "fill" : "regular"} className={session ? "text-brass" : ""} />

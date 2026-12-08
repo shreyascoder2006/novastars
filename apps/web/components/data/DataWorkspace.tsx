@@ -165,7 +165,6 @@ export function DataWorkspace() {
             <div>
               <div className="mb-2 flex items-baseline justify-between gap-3">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">Or try a sample file from the repository</span>
-                <a href="https://github.com/vizsh/KarKhana-Build2036/tree/main/public/samples" target="_blank" rel="noreferrer" className="text-[12px] text-signal hover:underline">browse public/samples</a>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {SAMPLE_FILES.map((s) => (

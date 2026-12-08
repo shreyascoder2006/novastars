@@ -279,9 +279,8 @@ function KeyDialog({ k, onClose }: { k: { key: string; device: LiveDevice }; onC
         <H k="Device created" title={k.device.name} right={<Cpu size={22} className="text-brass" />} />
         <Notice tone="warn">Copy this key now. It is shown only once; the server keeps only its SHA-256 hash.</Notice>
         <div className="mt-3 flex items-center gap-2 rounded-[10px] bg-black/40 p-3 font-mono text-[12.5px] text-fg break-all">{k.key}<button type="button" onClick={() => copy(k.key)} className="ml-auto shrink-0 text-fg-dim hover:text-fg" aria-label="Copy key"><Copy size={16} /></button></div>
-        <div className="mt-4 text-[12.5px] text-fg-dim">In the firmware (<code className="font-mono">firmware/esp32-karkhana</code>) set:</div>
-        <pre className="mt-1 overflow-x-auto rounded-[10px] bg-black/40 p-3 font-mono text-[12px] text-fg">{`const char* SERVER     = "${origin}";\nconst char* DEVICE_KEY = "${k.key}";`}</pre>
-        <div className="mt-3 text-[12.5px] text-fg-dim">No hardware yet? Stream a healthy week, then a failing bearing, from this computer:</div>
+        <div className="mt-4 text-[12.5px] text-fg-dim">Send readings to <code className="font-mono">{origin}/api/v1/ingest</code> with this key as a bearer token.</div>
+        <div className="mt-3 text-[12.5px] text-fg-dim">To try it, stream a healthy week, then a failing bearing, from this computer:</div>
         <pre className="mt-1 overflow-x-auto rounded-[10px] bg-black/40 p-3 font-mono text-[12px] text-fg">{sim}</pre>
         <div className="mt-4 flex justify-end gap-2"><Btn onClick={() => copy(sim)}><Copy size={13} /> Copy command</Btn><Btn tone="primary" onClick={onClose}>Done</Btn></div>
       </div>

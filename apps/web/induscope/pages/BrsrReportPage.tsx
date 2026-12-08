@@ -26,7 +26,7 @@ export default function BrsrReportPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-4 overflow-y-auto p-6 print:overflow-visible print:p-0">
+    <main className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-6 md:px-8 print:overflow-visible print:p-0">
       <div className="flex items-start justify-between gap-3 print:hidden">
         <Link to={`/report/${report.factory_id}`} className="text-xs text-[color:var(--color-muted)] hover:underline">← Back to decarbonization report</Link>
         <button onClick={() => window.print()} className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-accent)]/15 px-3 py-1.5 text-xs text-[color:var(--color-accent)] hover:bg-[color:var(--color-accent)]/25">

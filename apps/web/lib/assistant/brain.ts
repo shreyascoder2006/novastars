@@ -100,7 +100,7 @@ const RULES: { intent: Intent; cues: [RegExp, number][] }[] = [
   { intent: "carbon", cues: [[/\b(carbon|co2|co₂|emission|cbam|scope ?2|green|climate)/, 4]] },
   { intent: "define", cues: [[/\bwhat (is|are|does)\b|\bwhat's\b/, 2], [/\b(mean|meaning|define|explain|simple words|in simple|layman|eli5|understand)\b/, 3]] },
   { intent: "guide", cues: [[/\b(where|which page|how do i|how to|how can i|take me|open|go to|navigate|find|feature|use the|platform|app)\b/, 3], [/\bshow\b/, 1]] },
-  { intent: "sensors", cues: [[/\b(sensor|accelerometer|clamp|thermocouple|esp32|hardware|install|wiring|device|iepe|ct\b)/, 4]] },
+  { intent: "sensors", cues: [[/\b(sensor|accelerometer|clamp|thermocouple|hardware|install|wiring|device|iepe|ct\b)/, 4]] },
   { intent: "accuracy", cues: [[/\b(accura|trust|reliab|valid|proof|prove|false alarm|test|correct|real data|cwru|how good|confiden)/, 4]] },
   { intent: "approve", cues: [[/\b(approve|approval|owner|whatsapp|role|sign in|login|permission|who can|pin|mistri|supervisor)\b/, 3]] },
   { intent: "real", cues: [[/\b(real|fake|simulat|demo|actual|live data|is this)\b/, 2], [/\b(simulated|simulation)\b/, 2]] },
@@ -300,8 +300,8 @@ export function answer(question: string, ctx: PlantContext, mem: Memory, lang: "
         break;
       }
       case "sensors": {
-        add({ type: "md", md: L("**Three clip-on sensors and one small computer per machine. Nothing is wired into the controller.**", "**हर मशीन पर तीन क्लिप-ऑन सेंसर और एक छोटा कंप्यूटर। कंट्रोलर में कोई वायरिंग नहीं।**") });
-        add({ type: "table", title: L("The kit", "किट"), columns: ["Sensor", "Measures", "Rate", "NovaStar uses it for", "≈ ₹"], rows: [["IEPE accelerometer (100 mV/g)", "Vibration, g", "12.8 kHz", "Bearing impacts at BPFO, imbalance, kurtosis", "16,500"], ["Current clamp SCT-013 ×3", "Motor current, A", "2 kHz", "OEE state, load, kW/kVA, carbon", "1,467"], ["K-type thermocouple + MAX31855", "Temperature, °C", "1 Hz", "Severity; STOP gate above 60 °C", "600"], ["ESP32 edge node", "—", "—", "Samples and posts to /api/telemetry", "499"]], align: ["l", "l", "r", "l", "r"] });
+        add({ type: "md", md: L("**NovaStar is software only.** It reads three signals from loggers or meters a plant already has, or from a CSV file.", "**NovaStar केवल सॉफ़्टवेयर है।** यह प्लांट के मौजूदा लॉगर, मीटर या CSV फ़ाइल से तीन सिग्नल पढ़ता है।") });
+        add({ type: "table", title: L("The signals", "सिग्नल"), columns: ["Signal", "Measures", "Rate", "NovaStar uses it for"], rows: [["IEPE accelerometer (100 mV/g)", "Vibration, g", "12.8 kHz", "Bearing impacts at BPFO, imbalance, kurtosis"], ["Current clamp SCT-013 ×3", "Motor current, A", "2 kHz", "OEE state, load, kW/kVA, carbon"], ["K-type thermocouple + MAX31855", "Temperature, °C", "1 Hz", "Severity; STOP gate above 60 °C"]], align: ["l", "l", "r", "l"] });
         add({ type: "formula", tex: String.raw`f_{max}=\frac{f_s}{2}=\frac{12{,}800}{2}=6{,}400\ \text{Hz}`, caption: L("Why the accelerometer must sample fast: bearing ringing is at 2–5 kHz.", "तेज़ सैंपलिंग क्यों: बेयरिंग की आवाज़ 2–5 kHz पर है।") });
         add({ type: "links", items: [{ label: "Learn: sensors taken apart", href: "/learn#sensors" }, { label: "Live console", href: "/live" }] });
         add({ type: "actions", title: L("Open the sensor explainer", "सेंसर समझाइए"), actions: [{ kind: "go", path: "/learn#sensors" }], auto: wantsDo });
@@ -323,7 +323,7 @@ export function answer(question: string, ctx: PlantContext, mem: Memory, lang: "
       }
       case "real": {
         add({ type: "md", md: L("**Honest answer: Demo Plant 01 is simulated, the methods are real.**", "**सच: डेमो प्लांट 01 सिम्युलेटेड है, तरीके असली हैं।**") });
-        add({ type: "table", columns: ["Area", "Real", "Simulated"], rows: [["Signal processing", "FFT, envelope, statistics; checked on CWRU data", "CNC-04's vibration comes from a physics model"], ["Device data", "/api/telemetry accepts real ESP32 or logger packets", "—"], ["Decisions", "Formulas and sensitivity", "Rupee inputs until the owner enters theirs"], ["WhatsApp, roles", "Real API, signed sessions", "Demo PINs on the hosted prototype"]] });
+        add({ type: "table", columns: ["Area", "Real", "Simulated"], rows: [["Signal processing", "FFT, envelope, statistics; checked on CWRU data", "CNC-04's vibration comes from a physics model"], ["Device data", "/api/telemetry accepts real logger packets", "—"], ["Decisions", "Formulas and sensitivity", "Rupee inputs until the owner enters theirs"], ["WhatsApp, roles", "Real API, signed sessions", "Demo PINs on the hosted prototype"]] });
         add({ type: "links", items: [{ label: "Validation", href: "/validation" }, { label: "Live console", href: "/live" }] });
         break;
       }

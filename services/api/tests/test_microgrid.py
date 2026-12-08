@@ -9,7 +9,6 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
-from app.microgrid import dispatch as dp  # noqa: E402
 from app.microgrid import plant, profiles  # noqa: E402
 from app.microgrid.service import SimInputs, run  # noqa: E402
 

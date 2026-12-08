@@ -42,7 +42,7 @@ export default function FactoryTwin({ factory }: { factory: Factory }) {
         />
 
         <Suspense fallback={null}>
-          <Environment preset="warehouse" environmentIntensity={0.35} />
+          <Environment files="/assets/hdri/empty_warehouse_01_1k.hdr" environmentIntensity={0.35} />
           <FactoryShell />
 
           {/* inter-unit process piping: slip → dryer → kiln → glaze; effluent to ETP */}

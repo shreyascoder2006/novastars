@@ -13,7 +13,7 @@ import { ProvenanceMark } from "@/components/world/Marks";
 import { ByopPanel } from "./ByopPanel";
 
 const DAYS = 30;
-const EF = 0.72; // kg CO2 per kWh, demo value (see /carbon)
+const EF = 0.727; // kg CO2 per kWh, CEA 2023-24 (see /carbon)
 const DEMAND_RATE = 350; // ₹ per kVA per month, demo value (see /energy)
 
 type Ev = { day: number; text: string; tone: "bad" | "good" | "neutral" };

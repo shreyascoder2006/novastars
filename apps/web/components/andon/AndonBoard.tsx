@@ -76,7 +76,7 @@ export function AndonBoard() {
     <div className="fixed inset-0 z-[60] flex flex-col bg-[#07090a] p-6 text-fg md:p-10">
       <header className="flex items-start justify-between gap-6">
         <div>
-          <div className="font-display text-[clamp(1.6rem,2.6vw,2.6rem)] font-bold uppercase tracking-[0.18em]">Demo Plant 01</div>
+          <h1 className="font-display text-[clamp(1.6rem,2.6vw,2.6rem)] font-bold uppercase tracking-[0.18em]">Demo Plant 01</h1>
           <div className="mt-1 font-mono text-[clamp(0.8rem,1.1vw,1.1rem)] uppercase tracking-[0.1em] text-fg-faint">Shift B · Plant OEE today {Math.round(plantOee * 100)}%</div>
         </div>
         <div className="flex items-start gap-6">

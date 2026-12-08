@@ -177,19 +177,6 @@ export const FILM: Chapter[] = [
     ],
   },
   {
-    id: "live",
-    title: "Real devices, real API",
-    hi: { title: "असली डिवाइस, असली API", caption: { title: "असली सेंसर जोड़िए", body: "कोई भी लॉगर या ESP32 प्लांट API पर डेटा भेज सकता है। सर्वर वही सिग्नल प्रोसेसिंग चलाकर नतीजा सहेजता है।" }, narration: "यह सिर्फ़ सिमुलेशन नहीं है। कोई भी डेटा लॉगर, या सस्ता ई एस पी बत्तीस बोर्ड, असली सेंसर डेटा प्लांट के ए पी आई पर भेज सकता है। सर्वर वही सिग्नल प्रोसेसिंग चलाता है, और नतीजा एक सेकंड में यहाँ दिखता है।" },
-    caption: { title: "Plug in a real sensor", body: "Any logger or ESP32 can post a packet to the plant API. The server runs the same signal processing and stores the result." },
-    narration: "This isn't just a simulation. Any data logger, or a low-cost ESP32 board, can send real sensor data to the plant's API. The server runs the same signal processing you've just seen, and the result appears here within a second.",
-    steps: [
-      { t: "go", path: "/live" },
-      { t: "wait", ms: 3000 },
-      { t: "click", name: "Send a test packet" },
-      { t: "wait", ms: 4500 },
-    ],
-  },
-  {
     id: "record",
     title: "Trust you can check",
     hi: { title: "भरोसा जिसे जाँचा जा सके", caption: { title: "ऐसा रिकॉर्ड जिसे बैंक जाँच सकें", body: "मालिक तय करता है कि क्या साझा करना है। रिकॉर्ड पर एक फ़िंगरप्रिंट लगता है, और कोई भी बदलाव पकड़ा जाता है।" }, narration: "और आख़िर में, भरोसा। मालिक तय करता है कि बैंक या ख़रीदार के साथ क्या साझा करना है, और रिकॉर्ड पर एक डिजिटल फ़िंगरप्रिंट लगता है। अगर कोई एक भी आँकड़ा बदले, तो जाँच फ़ेल हो जाती है।" },
@@ -220,7 +207,7 @@ export const TOURS: Record<TourId, { label: string; who: string; minutes: string
   full: { label: "The full story", who: "Everything, from a failing bearing to rupees saved", minutes: "4 min", chapters: ["plant", "floor", "twin", "hear", "diagnosis", "money", "owner", "oee", "demand", "story"] },
   owner: { label: "For the owner", who: "Money, approval on a phone, and savings", minutes: "90 s", chapters: ["floor", "money", "owner", "demand", "story"] },
   supervisor: { label: "For the supervisor", who: "Evidence, the twin and productivity", minutes: "2 min", chapters: ["floor", "twin", "hear", "diagnosis", "oee"] },
-  evaluator: { label: "For evaluators", who: "How it works, and why to trust it", minutes: "2 min", chapters: ["plant", "twin", "hear", "live", "record", "story"] },
+  evaluator: { label: "For evaluators", who: "How it works, and why to trust it", minutes: "2 min", chapters: ["plant", "twin", "hear", "record", "story"] },
 };
 export const chaptersOf = (tour: TourId) => TOURS[tour].chapters.map((id) => FILM.find((c) => c.id === id)).filter((c): c is Chapter => !!c);
 

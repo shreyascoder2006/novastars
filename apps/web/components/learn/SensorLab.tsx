@@ -172,7 +172,7 @@ function Thermo() {
   );
 }
 
-/* ---------- ESP32 sampling (Nyquist) ---------- */
+/* ---------- Sampling (Nyquist) ---------- */
 function Sampling() {
   const [f, setF] = useState(795);
   const [fs, setFs] = useState(12800);
@@ -198,7 +198,7 @@ function Sampling() {
           {[
             [400, "Phone (400 Hz)"],
             [3200, "ADXL345 (3.2 kHz)"],
-            [12800, "NovaStar node (12.8 kHz)"],
+            [12800, "Condition logger (12.8 kHz)"],
           ].map(([v, l]) => (
             <button key={v} type="button" onClick={() => setFs(Number(v))} className={clsx("rounded-full border px-3 py-1.5 text-[12.5px]", fs === v ? "border-brass bg-brass/15 text-fg" : "border-white/10 text-fg-dim")}>
               {l}
@@ -235,11 +235,11 @@ const SENSORS = [
     mount: "Ring or washer probe under a bolt near the front bearing.",
   },
   {
-    id: "esp32", name: "ESP32 edge node", sub: "ADC, Wi-Fi, firmware", C: Sampling,
-    how: ["The ESP32's 12-bit ADC converts 0–3.3 V into numbers from 0 to 4,095.", "The firmware samples the accelerometer at 12.8 kHz and the clamp at 2 kHz, paced by a microsecond timer.", "Each window is posted as JSON to /api/telemetry over the shop's Wi-Fi; the server runs the same DSP as the app."],
+    id: "sampling", name: "Sampling", sub: "Why the data rate matters", C: Sampling,
+    how: ["A logger turns a continuous signal into numbers at a fixed rate.", "Vibration is read at 12.8 kHz and current at 2 kHz.", "Each window reaches NovaStar as JSON, and the server runs the same DSP as the app."],
     data: "Windows of samples for every channel, every 10 seconds.",
-    use: "Makes any machine connected without touching its controller. Must sample at least twice the highest frequency of interest (Nyquist).",
-    mount: "Inside an IP54 box in the machine cabinet. Use ADC1 pins only: ADC2 does not work while Wi-Fi is on.",
+    use: "The rate must be at least twice the highest frequency of interest (Nyquist), or the fault shows up at the wrong frequency.",
+    mount: "Nothing to mount: NovaStar is software. It reads what an existing logger or gateway sends, or a CSV file.",
   },
 ];
 

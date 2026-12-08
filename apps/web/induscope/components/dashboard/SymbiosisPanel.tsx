@@ -4,7 +4,6 @@ import "leaflet/dist/leaflet.css";
 import { matchesFor } from "../../lib/symbiosis";
 import { useFactoryStore } from "../../store/useFactoryStore";
 import { formatInr } from "../../lib/severity";
-import ProGate from "../business/ProGate";
 import type { Factory } from "../../types";
 
 export default function SymbiosisPanel({ factory }: { factory: Factory }) {
@@ -27,7 +26,7 @@ export default function SymbiosisPanel({ factory }: { factory: Factory }) {
           No waste-to-input matches for this unit in the current cohort.
         </div>
       ) : (
-        <ProGate feature="Industrial symbiosis matching" className="flex-1">
+        <>
         <div className="flex flex-1 flex-col overflow-hidden">
           <div className="grid grid-cols-3 gap-2 p-3">
             {[
@@ -80,7 +79,7 @@ export default function SymbiosisPanel({ factory }: { factory: Factory }) {
             })}
           </div>
         </div>
-        </ProGate>
+        </>
       )}
     </div>
   );

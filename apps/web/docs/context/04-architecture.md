@@ -20,7 +20,7 @@ flowchart TB
     DB[("plantStore (lib/server/db.ts)<br/>Postgres via Neon, or memory")]
   end
   Ext["PVGIS, Nominatim, Overpass,<br/>OpenFreeMap tiles"]
-  Device["Devices: ESP32, logger,<br/>gateway, phone"]
+  Device["Devices: logger,<br/>gateway, phone"]
 
   UI --> Store
   UI --> Engine

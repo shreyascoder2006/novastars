@@ -73,18 +73,18 @@ export default function PortfolioPage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold">Consultant portfolio</h2>
+          <h1 className="ns-title">Consultant portfolio</h1>
           <p className="text-[12px] text-[color:var(--color-muted)]">Every client factory through the same diagnostic engine. Click a row to open its twin.</p>
         </div>
         <div className="flex gap-2 text-[12px]">
-          <select value={cluster} onChange={(e) => setCluster(e.target.value)} className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2 py-1">
+          <select aria-label="Cluster" value={cluster} onChange={(e) => setCluster(e.target.value)} className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2 py-1">
             <option value="all">All clusters</option>
             {clusters.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
-          <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2 py-1">
+          <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2 py-1">
             <option value="avoidable">Sort: avoidable CO₂e</option>
             <option value="deviation">Sort: deviation</option>
             <option value="hotspots">Sort: hotspots</option>
@@ -122,6 +122,7 @@ export default function PortfolioPage() {
           value={newOrgName}
           onChange={(e) => setNewOrgName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && createOrg()}
+          aria-label="New organization name"
           placeholder="New organization name"
           className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel-2)] px-2 py-1 text-[11px] outline-none"
         />

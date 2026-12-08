@@ -28,7 +28,7 @@ export function CarbonWorkspace() {
   const wear = useKarkhana((s) => s.sim.bearingWear);
   const scenario = wear > 0.3 ? "degraded" : "normal";
   const plant = useMemo(() => simulateShift(scenario, 0), [scenario]);
-  const [ef, setEf] = useState(0.72);
+  const [ef, setEf] = useState(0.727);
   const [solar, setSolar] = useState(55);
   const [busy, setBusy] = useState(false);
 

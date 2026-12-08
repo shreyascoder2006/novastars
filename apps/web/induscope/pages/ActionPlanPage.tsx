@@ -115,10 +115,10 @@ export default function ActionPlanPage() {
   const maxCum = plan.cumulative[plan.cumulative.length - 1]?.co2ReductionTpy || 1;
 
   return (
-    <main className="flex flex-1 flex-col gap-3 overflow-hidden p-4 print:overflow-visible">
+    <main className="flex flex-1 flex-col gap-3 overflow-hidden px-4 py-6 md:px-8 print:overflow-visible">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold">Costed action plan</h2>
+          <h1 className="ns-title">Costed action plan</h1>
           <p className="text-[12px] text-[color:var(--color-muted)]">
             {plan.usingAllRecommended ? (
               <>

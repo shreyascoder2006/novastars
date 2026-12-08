@@ -1,7 +1,5 @@
 "use client";
 
-/* The plant story, carried over from Karkhana AI: a pinned scroll through CNC-04, the twins, the tours, live instruments and the path to an approval. */
-
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,8 +8,8 @@ import clsx from "clsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Play } from "@phosphor-icons/react";
+import { useReducedMotion } from "motion/react";
+import { ArrowRight, ArrowUpRight, Command, Play } from "@phosphor-icons/react";
 import { analyze } from "@/lib/engine/analyze";
 import { DEGRADED, simulateAxis, simulateSpindle } from "@/lib/engine/sim";
 import { decide, DEFAULT_DECISION, inr } from "@/lib/engine/decision";
@@ -19,8 +17,9 @@ import { InspectionTag } from "@/components/world/Tag";
 import { ProvenanceMark } from "@/components/world/Marks";
 import { hero, heroStage } from "./HeroScene";
 import { Bento } from "./Bento";
-import { TourPicker } from "./TourPicker";
 import { startDemo } from "@/lib/demo/script";
+import { AttractPrompt } from "./AttractPrompt";
+import { TourPicker } from "./TourPicker";
 
 const HeroScene = dynamic(() => import("./HeroScene").then((m) => m.HeroScene), { ssr: false, loading: () => null });
 
@@ -28,8 +27,11 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 /* Figures are quoted from the sources named beside them (research plan sources S8, S12, S18). */
 const STATEMENT =
-  "Three in four Indian factories have fewer than five paid workers. Together, small firms ship 48.6% of the country's exports. Only about one in seven uses any AI. NovaStar is built for the rest: the power they already pay for, the machines they already own, the rupees and the tonnes they can see.";
+  "Three in four Indian factories have fewer than five paid workers. Together, small firms ship 48.6% of the country's exports. Only about one in seven uses any AI. NovaStar is built for the rest: the power they pay for, the machines they own, the rupees and carbon they can save.";
 const SOURCES = ["Swarajya, India's productivity problem lies in its smallest factories", "PIB MSME factsheet, 2026", "Analytics India Magazine, MSME AI adoption"];
+
+const MARQUEE_A = ["Microgrid optimiser", "Scope 1 and 2 ledger", "City emissions map", "Rooftop PV on real OSM roofs", "CO₂ exchange", "Envelope analysis", "Owner approval in Hindi", "Costed action plans", "What-if simulator", "Four provenance marks"];
+const MARQUEE_B = ["BPFO 795.1 Hz", "kurtosis 5.13", "96 steps a day", "0.727 kg CO₂/kWh", "planned ₹24,000", "breakdown ₹1,53,900", "17.1 parts/h", "PVGIS 1,532 kWh/kWp", "string 3: 0 A"];
 
 const TWIN_CARDS = [
   { id: "cnc-04", img: "/renders/cnc-04-xray.jpg", name: "CNC-04", kind: "Vertical machining centre", lines: ["Front bearing spall", "Ball-screw nut wear", "Spindle chiller failure", "Coolant pump wear"] },
@@ -39,16 +41,14 @@ const TWIN_CARDS = [
 ];
 
 const CAPTIONS = [
-  { at: [0.2, 0.42], title: "Three clip-on sensors. No PLC, no rewiring.", body: "An accelerometer on the spindle housing, a current clamp in the panel, a thermocouple at the front bearing." },
+  { at: [0.2, 0.42], title: "Three signals tell you how it runs.", body: "Vibration, current and temperature show what a machine uses, and when it starts to fail." },
   { at: [0.44, 0.74], title: "The outer race of the front bearing is spalling.", body: "Each ball crossing the spall rings the housing at 795 Hz. Envelope analysis finds it far above this machine's own baseline." },
   { at: [0.78, 1.01], title: "Every part is addressable. So is the work order.", body: "Evidence, sensors, parts and the repair all point at the same bearing pair you would actually order." },
 ];
 
-export function PlantStory() {
+export function Landing() {
   const reduce = !!useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const near = useInView(heroRef, { margin: "60% 0px 60% 0px" });
   const [stage, setStage] = useState(() => heroStage(0));
   const axis = useMemo(() => simulateAxis(DEGRADED), []);
   const analysis = useMemo(() => analyze(DEGRADED, simulateSpindle(DEGRADED), axis), [axis]);
@@ -74,7 +74,7 @@ export function PlantStory() {
         let last = -1;
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: "#plant-story",
+            trigger: "#hero",
             start: "top top",
             end: motion ? "+=320%" : "+=1",
             pin: motion,
@@ -91,8 +91,8 @@ export function PlantStory() {
           },
         });
         if (motion) {
-          tl.to("#story-copy", { opacity: 0, y: -60, filter: "blur(6px)", duration: 0.16, ease: "none" }, 0.04);
-          tl.fromTo("#story-wash", { opacity: 1 }, { opacity: 0.35, duration: 0.2, ease: "none" }, 0.04);
+          tl.to("#hero-copy", { opacity: 0, y: -60, filter: "blur(6px)", duration: 0.16, ease: "none" }, 0.04);
+          tl.fromTo("#hero-wash", { opacity: 1 }, { opacity: 0.2, duration: 0.2, ease: "none" }, 0.04);
           CAPTIONS.forEach((cap, i) => {
             tl.fromTo(`#cap-${i}`, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.05, ease: "none" }, cap.at[0]);
             if (i < CAPTIONS.length - 1) tl.to(`#cap-${i}`, { opacity: 0, y: -30, duration: 0.04, ease: "none" }, cap.at[1] - 0.04);
@@ -101,7 +101,7 @@ export function PlantStory() {
           tl.to(".hud-chip", { opacity: 0, duration: 0.04, ease: "none" }, 0.5);
           tl.fromTo("#hud-bpfo", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.04, ease: "none" }, 0.52);
           tl.to("#hud-bpfo", { opacity: 0, duration: 0.03, ease: "none" }, 0.74);
-          tl.fromTo("#story-progress", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0);
+          tl.fromTo("#hero-progress", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0);
         }
 
         /* ---- statement: words scrub from dim to lit ---- */
@@ -127,6 +127,11 @@ export function PlantStory() {
             gsap.to(card, { scale: 0.92, opacity: 0.45, filter: "brightness(0.6)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top 70%", end: "top 14%", scrub: true } });
           });
         }
+
+        /* ---- reveals ---- */
+        gsap.utils.toArray<HTMLElement>(".reveal").forEach((r) => {
+          gsap.fromTo(r, { opacity: motion ? 0 : 1, y: motion ? 28 : 0 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: r, start: "top 88%" } });
+        });
       });
     }, el);
     return () => {
@@ -139,25 +144,26 @@ export function PlantStory() {
   const words = STATEMENT.split(" ");
 
   return (
-    <div ref={root} className="relative w-full max-w-full overflow-x-clip bg-[#0b1110]">
+    <div ref={root} className="landing landing-plate relative w-full max-w-full overflow-x-clip bg-[#0b0d0e]">
+      <Nav />
 
       {/* ================= HERO (pinned) ================= */}
-      <section ref={heroRef} id="plant-story" className="relative h-[100dvh] w-full overflow-hidden" aria-label="Inside one machine">
+      <div>{/* GSAP re-parents a pinned section, so it gets a parent React never reorders */}
+      <section id="hero" className="relative h-[100dvh] w-full overflow-hidden" aria-label="NovaStar">
         <div className="absolute inset-0">
-          <HeroScene mode={stage.mode} severity={stage.severity} axis={axis} reduce={reduce} active={near} />
+          <HeroScene mode={stage.mode} severity={stage.severity} axis={axis} reduce={reduce} />
         </div>
-        <div id="story-wash" aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_62%_at_50%_10%,rgba(11,13,14,0.96)_0%,rgba(11,13,14,0.78)_42%,transparent_78%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,#0b1110_12%,rgba(11,17,16,0.72)_45%,transparent)]" />
+        <div id="hero-wash" aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_62%_at_50%_10%,rgba(11,13,14,0.96)_0%,rgba(11,13,14,0.78)_42%,transparent_78%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,#0b0d0e_8%,rgba(11,13,14,0.6)_50%,transparent)]" />
 
-        <div id="story-copy" className="relative mx-auto flex w-full max-w-7xl flex-col items-center px-5 pt-[16vh] text-center md:pt-[17vh]">
-          <div className="ns-kicker">From the district to one machine</div>
-          <h2 className="mt-4 font-headline text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1] tracking-[-0.035em] text-fg">
-            Know which machine will stop.
+        <div id="hero-copy" className="relative mx-auto flex w-full max-w-7xl flex-col items-center px-5 pt-[16vh] text-center md:pt-[17vh]">
+          <h1 className="font-headline text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1] tracking-[-0.035em] text-fg">
+            Know what your factory wastes.
             <br />
-            <span className="text-fg-dim">Before it does.</span>
-          </h2>
+            <span className="text-fg-dim">Before the bill does.</span>
+          </h1>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-fg-dim md:text-[19px]">
-            The sensors that meter a machine&apos;s power also hear it failing. NovaStar proves what is wrong with evidence, prices the repair against the breakdown, and waits for the owner&apos;s yes.
+            NovaStar plans clean power for India&apos;s small factories, tracks every tonne of carbon, and hears the machines that waste energy before they fail.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link href="/floor" className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper pl-6 pr-2 text-[15px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
@@ -170,7 +176,7 @@ export function PlantStory() {
               <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition-transform group-hover:scale-110">
                 <Play size={13} weight="fill" />
               </span>
-              Watch it work · 3 min
+              Watch it work
             </button>
           </div>
         </div>
@@ -178,12 +184,12 @@ export function PlantStory() {
         {/* HUD chips */}
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
           {[
-            { l: "Accelerometer", s: "spindle housing · 12.8 kHz", x: "58%", y: "40%" },
-            { l: "Thermocouple", s: "front bearing · 1 Hz", x: "34%", y: "52%" },
-            { l: "Current clamp", s: "drive phase · 2 kHz", x: "68%", y: "60%" },
+            { l: "Vibration", s: "spindle housing · 12.8 kHz", x: "58%", y: "40%" },
+            { l: "Temperature", s: "front bearing · 1 Hz", x: "34%", y: "52%" },
+            { l: "Current", s: "drive phase · 2 kHz", x: "68%", y: "60%" },
           ].map((c) => (
             <div key={c.l} className="hud-chip glass absolute rounded-full px-3.5 py-1.5 opacity-0" style={{ left: c.x, top: c.y }}>
-              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#3ee6b0] align-middle" />
+              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#7fd6c4] align-middle" />
               <span className="text-[12.5px] font-medium text-fg">{c.l}</span>
               <span className="ml-2 font-mono text-[10.5px] text-fg-faint">{c.s}</span>
             </div>
@@ -191,7 +197,7 @@ export function PlantStory() {
           <div id="hud-bpfo" className="glass absolute left-[56%] top-[24%] rounded-[12px] px-4 py-3 opacity-0">
             <div className="font-mono text-[10.5px] uppercase text-fg-faint">Envelope at BPFO · 795.1 Hz</div>
             <div className="mt-1 flex items-baseline gap-3">
-              <span className="font-headline text-[34px] font-semibold tabular-nums tracking-[-0.02em] text-[#ff7a5c]">{analysis.sf.bpfoEnv.toFixed(3)} g</span>
+              <span className="font-headline text-[34px] font-semibold tabular-nums tracking-[-0.02em] text-[#ff8a6b]">{analysis.sf.bpfoEnv.toFixed(3)} g</span>
               <span className="font-mono text-[12px] text-fg-dim">{analysis.z.bpfoEnv > 99 ? "over 99" : analysis.z.bpfoEnv.toFixed(0)} sigma above baseline</span>
             </div>
           </div>
@@ -201,21 +207,46 @@ export function PlantStory() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-10 md:px-12 md:pb-14">
           <div className="relative mx-auto h-[150px] max-w-6xl">
             {CAPTIONS.map((c, i) => (
-              <div key={c.title} id={`cap-${i}`} className={clsx("absolute bottom-0 left-0 max-w-[560px]", (!reduce || i !== 0) && "opacity-0")}>
+              <div key={c.title} id={`cap-${i}`} className="absolute bottom-0 left-0 max-w-[560px] opacity-0">
                 <h2 className="font-headline text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-fg">{c.title}</h2>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-fg-dim">{c.body}</p>
               </div>
             ))}
           </div>
           <div className="mx-auto mt-6 h-px max-w-6xl bg-white/10">
-            <div id="story-progress" className="h-px origin-left bg-paper" />
+            <div id="hero-progress" className="h-px origin-left bg-paper" />
+          </div>
+        </div>
+      </section>
+      </div>
+
+      {/* ================= MARQUEE ================= */}
+      <section aria-label="Capabilities" className="relative border-y border-white/[0.07] bg-[#0d1011] py-7">
+        <div className="marquee-row font-headline text-[clamp(1.6rem,3.4vw,3rem)] font-semibold tracking-[-0.025em] text-fg">
+          <div className="marquee-track flex w-max flex-nowrap">
+            {[...MARQUEE_A, ...MARQUEE_A].map((w, i) => (
+              <span key={i} className="mx-6 inline-flex items-center gap-6 whitespace-nowrap">
+                {w}
+                <span aria-hidden className="inline-block h-2 w-2 rotate-45 bg-brass" />
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="marquee-row mt-3 font-mono text-[13px] uppercase tracking-[0.08em] text-fg-faint">
+          <div className="marquee-track marquee-reverse flex w-max flex-nowrap">
+            {[...MARQUEE_B, ...MARQUEE_B, ...MARQUEE_B].map((w, i) => (
+              <span key={i} className="mx-8 whitespace-nowrap">
+                {w}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ================= STATEMENT (pinned scrub) ================= */}
+      <div>{/* GSAP re-parents a pinned section, so it gets a parent React never reorders */}
       <section id="statement" className="relative flex min-h-[100dvh] items-center px-5 md:px-12" aria-label="Why this matters">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_60%,rgba(245,185,66,0.08),transparent_70%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_60%,rgba(201,164,106,0.08),transparent_70%)]" />
         <div className="relative mx-auto w-full max-w-6xl">
           <p className="font-headline text-[clamp(1.9rem,4.2vw,4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-fg">
             {words.map((w, i) => (
@@ -233,10 +264,12 @@ export function PlantStory() {
           </ol>
         </div>
       </section>
+      </div>
 
       {/* ================= TWINS (pinned horizontal) ================= */}
+      <div>
       <section id="twins" className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden py-16 md:py-0" aria-label="Digital twins">
-        <div className="mx-auto mb-8 flex w-full max-w-[1320px] items-end justify-between gap-6 px-5 md:mb-10 md:px-12">
+        <div className="mx-auto mb-8 flex w-full max-w-[1400px] items-end justify-between gap-6 px-5 md:mb-10 md:px-12">
           <h2 className="max-w-[18ch] font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">Four machines. Thirteen ways to fail.</h2>
           <p className="hidden max-w-[40ch] text-[15.5px] leading-relaxed text-fg-dim md:block">Each twin replays a failure from first symptom to repair, with the channels that prove it. Rendered straight from the twin viewer.</p>
         </div>
@@ -265,13 +298,14 @@ export function PlantStory() {
           ))}
         </div>
       </section>
+      </div>
 
       <TourPicker />
 
       {/* ================= BENTO ================= */}
       <section className="relative px-4 py-20 md:px-8 md:py-28" aria-labelledby="bento-h">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-10 grid grid-cols-1 items-end gap-6 md:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="reveal mb-10 grid grid-cols-1 items-end gap-6 md:grid-cols-[1.2fr_1fr]">
             <h2 id="bento-h" className="font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">
               Not screenshots. Instruments.
             </h2>
@@ -283,8 +317,8 @@ export function PlantStory() {
 
       {/* ================= DECISION (stacked cards) ================= */}
       <section className="relative px-4 pb-24 md:px-8" aria-labelledby="decide-h">
-        <div className="mx-auto max-w-[1320px]">
-          <h2 id="decide-h" className="mb-10 max-w-[22ch] font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">
+        <div className="mx-auto max-w-[1400px]">
+          <h2 id="decide-h" className="reveal mb-10 max-w-[22ch] font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">
             From a tag to a signature in four steps.
           </h2>
           <div className="flex flex-col gap-6">
@@ -302,7 +336,7 @@ export function PlantStory() {
                       <span className="font-mono tabular-nums text-fg">{Number.isFinite(e.z) ? `${e.z > 99 ? "over 99" : e.z.toFixed(1)} σ` : "n/a"}</span>
                     </div>
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className={clsx("h-full rounded-full", e.supports ? "bg-[#ff7a5c]" : "bg-white/25")} style={{ width: `${Math.min(100, Math.max(3, (Math.min(e.z, 40) / 40) * 100))}%` }} />
+                      <div className={clsx("h-full rounded-full", e.supports ? "bg-[#ff8a6b]" : "bg-white/25")} style={{ width: `${Math.min(100, Math.max(3, (Math.min(e.z, 40) / 40) * 100))}%` }} />
                     </div>
                   </div>
                 ))}
@@ -360,6 +394,42 @@ export function PlantStory() {
         </div>
       </section>
 
+      {/* ================= ACTION ================= */}
+      <section className="relative overflow-hidden border-t border-white/[0.07] px-5 pb-10 pt-24 md:px-12 md:pt-32" aria-labelledby="cta-h">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_100%,rgba(127,214,196,0.08),transparent_70%)]" />
+        <div className="relative mx-auto max-w-[1400px]">
+          <h2 id="cta-h" className="reveal font-headline text-[clamp(2.6rem,7.5vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-fg">
+            Cut what&apos;s wasted.
+            <br />
+            <span className="text-fg-dim">Then invest in what&apos;s next.</span>
+          </h2>
+          <div className="reveal mt-10 flex flex-wrap gap-3">
+            <Link href="/floor" className="group inline-flex h-14 items-center gap-2 rounded-full bg-paper pl-7 pr-2 text-[16px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
+              Enter the plant
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper">
+                <ArrowRight size={17} weight="bold" />
+              </span>
+            </Link>
+            <Link href="/grid" className="inline-flex h-14 items-center rounded-full border border-white/15 px-7 text-[16px] font-medium text-fg hover:bg-white/[0.06]">
+              Plan clean power
+            </Link>
+          </div>
+
+          <footer className="mt-24 grid grid-cols-2 gap-10 border-t border-white/[0.07] pt-10 text-[14px] md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="col-span-2 md:col-span-1">
+              <div className="font-display text-[22px] font-bold uppercase tracking-[0.16em] text-fg">NovaStar</div>
+              <p className="mt-3 max-w-[36ch] leading-relaxed text-fg-faint">Clean power for India&apos;s industrial clusters. The factories, demo plant and prices are synthetic and labelled as such. Plant tools built on our own Karkhana AI.</p>
+            </div>
+            <FooterCol title="Plan" links={[["/city", "City view"], ["/grid", "Microgrid optimiser"], ["/growth", "Solar roof planner"], ["/energy", "Plant energy"]]} />
+            <FooterCol title="Reduce" links={[["/ledger", "Carbon ledger"], ["/hotspots", "Emission hotspots"], ["/simulate", "What-if simulator"], ["/plan", "Action plan"]]} />
+            <FooterCol title="Maintain" links={[["/twins/cnc-04", "Digital twins"], ["/diagnosis", "Diagnosis"], ["/maintenance", "Repair decision"], ["/owner", "Owner phone"]]} />
+          </footer>
+          <p className="mt-10 flex items-center gap-2 font-mono text-[10.5px] uppercase text-fg-faint">
+            <Command size={12} /> K opens the command palette inside the plant
+          </p>
+        </div>
+      </section>
+      <AttractPrompt />
     </div>
   );
 }
@@ -376,5 +446,53 @@ function StackCard({ n, title, body, children }: { n: string; title: string; bod
       </div>
       <div className="min-h-[280px] rounded-[18px] border border-white/[0.06] bg-black/20 p-6">{children}</div>
     </article>
+  );
+}
+
+function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+  return (
+    <div>
+      <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-faint">{title}</div>
+      <ul className="mt-4 flex flex-col gap-2.5">
+        {links.map(([h, l]) => (
+          <li key={h}>
+            <Link href={h} className="text-fg-dim transition-colors hover:text-fg">
+              {l}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Nav() {
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > 30);
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return (
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+      <nav aria-label="Main" className={clsx("glass pointer-events-auto flex items-center gap-1 rounded-full py-1.5 pl-5 pr-1.5 transition-shadow duration-500", solid && "shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]")}>
+        <Link href="/" className="mr-3 font-display text-[17px] font-bold uppercase tracking-[0.18em] text-fg" aria-label="NovaStar, home">
+          NovaStar
+        </Link>
+        {[
+          ["/city", "City"],
+          ["/grid", "Grid"],
+          ["/ledger", "Carbon"],
+          ["/twins/cnc-04", "Twins"],
+        ].map(([h, l]) => (
+          <Link key={h} href={h} className="hidden rounded-full px-3.5 py-2 text-[13.5px] text-fg-dim transition-colors hover:bg-white/[0.06] hover:text-fg sm:inline-block">
+            {l}
+          </Link>
+        ))}
+        <Link href="/floor" className="ml-2 inline-flex h-9 items-center rounded-full bg-paper px-4 text-[13.5px] font-semibold text-ink">
+          Enter the plant
+        </Link>
+      </nav>
+    </header>
   );
 }

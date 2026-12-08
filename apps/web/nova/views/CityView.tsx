@@ -76,7 +76,7 @@ export function CityView() {
               <Kpi tone="solar" icon={<CurrencyInr size={16} weight="bold" />} label="Bill saving potential" value={inr(data.totals.microgrid_cost_saved_inr_per_year)} note="per year, indicative" delay={0.15} />
             </div>
 
-            <div className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
               <Panel
                 kicker="Map"
                 title="Where the carbon is"

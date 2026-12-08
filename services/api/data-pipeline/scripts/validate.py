@@ -42,7 +42,7 @@ def load_benchmarks():
 
 def main():
     ef = load_emission_factors()
-    benchmarks = load_benchmarks()
+    load_benchmarks()
 
     factories = json.loads((SYNTH / "factories_synthetic.json").read_text(encoding="utf-8"))
     ground_truth = json.loads((SYNTH / "anomaly_ground_truth.json").read_text(encoding="utf-8"))

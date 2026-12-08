@@ -1,7 +1,7 @@
 """Hotspot ranking: share of site CO₂e + benchmark severity band."""
 from __future__ import annotations
 
-from ..models import Factory, ProcessNode
+from ..models import Factory
 
 
 def rank_hotspots(f: Factory) -> list[dict]:

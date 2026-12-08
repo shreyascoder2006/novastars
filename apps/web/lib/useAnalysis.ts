@@ -41,7 +41,7 @@ export type EffectiveTag = "ok" | "inspect" | "attention" | "stop" | "scheduled"
 export function useMachineTag(machineId: string, fallback: EffectiveTag): { tag: EffectiveTag; note: string } {
   const wos = useKarkhana((s) => s.workOrders);
   const wo = wos.find((w) => w.machineId === machineId && w.status !== "rejected" && w.status !== "draft");
-  if (wo?.status === "completed") return { tag: "ok", note: "Repaired. Collecting a new baseline." };
+  if (wo?.status === "completed" && fallback === "ok") return { tag: "ok", note: "Repaired. Collecting a new baseline." };
   if (wo && (wo.status === "approved" || wo.status === "in-progress")) return { tag: "scheduled", note: `Repair scheduled: ${wo.window}` };
   return { tag: fallback, note: "" };
 }

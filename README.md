@@ -416,7 +416,6 @@ apps/web/                  The NovaStar app (Next.js 16)
   induscope/               cluster pages, stores, 3D factory twin and assistant (ported from Vite)
   nova/                    the optimiser, ledger and city views and their charts
   lib/                     plant engines (DSP, diagnosis), store, server pipeline
-  firmware/                ESP32 sensor firmware
   tests/                   route handler and Playwright tests
 services/api/
   backend/app/
@@ -460,7 +459,7 @@ Not built yet:
 * Real tariff orders, hourly grid intensity, multi-day optimisation, backup reserve and net-metering rules.
 * Scope 3 starter (materials and transport).
 * Peer-to-peer and virtual net metering across plants, to make the cluster microgrid legally real.
-* A pilot with real meters (the ESP32 firmware and a Modbus gateway).
+* A pilot with real meters (through existing meters and a Modbus gateway).
 * A lighter factory-list endpoint (the cluster pages load about 1 MB on first visit).
 
 The full list is in [docs/ROADMAP.md](docs/ROADMAP.md).

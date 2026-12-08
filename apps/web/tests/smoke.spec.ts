@@ -19,7 +19,7 @@ test("every workspace loads without runtime errors", async ({ page }) => {
     await expect(page.getByRole("link", { name: /NovaStar, home/i })).toBeVisible();
   }
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Clean power for India");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Know what your factory wastes");
   await page.goto("/owner");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errs).toEqual([]);
@@ -47,12 +47,12 @@ test("cost model recalculates and approval creates a work order", async ({ page 
   await expect(page.getByText("Scheduled", { exact: true }).first()).toBeVisible();
   // reset for repeatability
   page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Reset demo" }).click();
+  await page.getByRole("button", { name: "Reset plant demo" }).click();
 });
 
 test("signal workbench selects a peak and associates a component", async ({ page }) => {
   await page.goto("/signals");
-  await expect(page.getByText("Features")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Features" })).toBeVisible();
   const env = page.getByRole("img", { name: /Envelope spectrum/ });
   await env.click({ position: { x: 190, y: 90 } });
   await expect(page.getByText("Selected peak")).toBeVisible();
@@ -60,11 +60,11 @@ test("signal workbench selects a peak and associates a component", async ({ page
 
 test("import workbench validates the sample dataset", async ({ page }) => {
   await page.goto("/data");
-  await page.getByRole("button", { name: "Load the sample dataset" }).click();
+  await page.getByRole("button", { name: /Messy logger export/ }).click();
   await page.getByRole("button", { name: "Validate" }).click();
   await expect(page.getByText(/duplicate timestamps dropped/)).toBeVisible();
-  await expect(page.getByText(/3 missing values/)).toBeVisible();
-  await expect(page.getByText("12800.0 Hz")).toBeVisible();
+  await expect(page.getByText(/7 missing values/)).toBeVisible();
+  await expect(page.getByText("12004.8 Hz")).toBeVisible();
 });
 
 test("vision inspection flags the drawn defect", async ({ page }) => {
@@ -80,7 +80,7 @@ test("PVGIS route validates input", async ({ request }) => {
 
 test("landing runs the engine live and links into the plant", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Clean power for India");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Know what your factory wastes");
   await expect(page.getByText("PIB MSME factsheet, 2026")).toBeAttached();
   const wear = page.getByLabel("Outer-race wear");
   await wear.scrollIntoViewIfNeeded();
@@ -88,7 +88,7 @@ test("landing runs the engine live and links into the plant", async ({ page }) =
   await expect(page.getByText("Inside its own baseline")).toBeVisible({ timeout: 15000 });
   await wear.fill("0.95");
   await expect(page.getByText("Bearing hypothesis raised")).toBeVisible({ timeout: 15000 });
-  await page.locator("#plant-story").getByRole("link", { name: "Enter the plant" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Enter the plant" }).click();
   await expect(page).toHaveURL(/\/floor$/);
 });
 
@@ -181,6 +181,7 @@ test("live console sends a packet that the server analyses", async ({ page }) =>
 
 test("command palette navigates", async ({ page }) => {
   await page.goto("/diagnosis");
+  await expect(page.getByRole("status").filter({ hasText: /Synced/ }).first()).toBeAttached({ timeout: 10000 });
   await page.keyboard.press("Control+k");
   await page.getByLabel("Search commands").fill("line flow");
   await page.keyboard.press("Enter");
@@ -216,7 +217,7 @@ test("incident walkthrough steps from tag to approval", async ({ page }) => {
 
 test("grouped navigation opens and routes", async ({ page }) => {
   await page.goto("/signals");
-  await page.getByRole("button", { name: "Plant" }).click();
+  await page.getByRole("button", { name: "Plant", exact: true }).click();
   await page.getByRole("menuitem", { name: /Digital twins/ }).click();
   await expect(page).toHaveURL(/\/twins\/cnc-04$/);
 });
@@ -238,7 +239,7 @@ test("diagnosis shows the 3D spectral waterfall and energy flows animate", async
   await expect(page.getByRole("img", { name: /3D waterfall of envelope spectra/ })).toBeVisible({ timeout: 30000 });
   await page.goto("/energy");
   const particles = page.locator("svg[aria-label^='Energy flow'] animateMotion");
-  expect(await particles.count()).toBeGreaterThan(10);
+  await expect(particles.nth(10)).toBeAttached({ timeout: 15000 });
 });
 
 test("OEE is computed from current and can be checked against truth", async ({ page }) => {
