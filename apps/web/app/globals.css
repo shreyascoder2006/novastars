@@ -360,34 +360,14 @@ input[type="range"].machined::-moz-range-thumb {
 
 /* ---------- Induscope components ---------- */
 
-/* dark basemap without a keyed tile provider */
-.leaflet-tile-pane {
-  filter: invert(1) hue-rotate(170deg) brightness(0.55) contrast(1.2) saturate(0.3);
-}
-.leaflet-container {
-  font-family: inherit;
-  background: #0b1110;
-}
-.leaflet-tooltip {
-  background: #0f1715;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  color: var(--fg);
-  border-radius: 10px;
-  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
-}
-.leaflet-tooltip-top:before {
-  border-top-color: rgb(255 255 255 / 0.1);
-}
-.leaflet-control-zoom a {
-  background: #0f1715 !important;
-  color: var(--fg) !important;
-  border-color: rgb(255 255 255 / 0.1) !important;
-}
-.leaflet-control-attribution {
-  background: rgb(11 17 16 / 0.7) !important;
-  color: var(--fg-faint) !important;
-}
-.leaflet-control-attribution a { color: var(--fg-dim) !important; }
+/* Cluster labels on the satellite map */
+.map-pin { display: flex; align-items: baseline; gap: 7px; padding: 5px 11px; border-radius: 99px; background: rgb(8 18 16 / 0.82); color: #fff; font-weight: 500; line-height: 1.3; font-size: 12.5px; white-space: nowrap; cursor: pointer; backdrop-filter: blur(6px); transition: background 0.2s; }
+.map-pin b { font-weight: 650; color: #ffd08a; font-variant-numeric: tabular-nums; }
+.map-pin:hover, .map-pin:focus-visible { background: #0b1513; z-index: 3; }
+.map-pin[aria-pressed="true"] { background: var(--color-aurora, #3ee6b0); color: #06140f; z-index: 2; }
+.map-pin[aria-pressed="true"] b { color: #06140f; }
+.map-pin:not([aria-pressed="true"], :hover, :focus-visible) b { display: none; }
+@media (max-width: 640px) { .map-pin { font-size: 11px; padding: 3px 8px; } }
 
 /* Selected-cluster factories drawn as tiny built environments rising from the map */
 .factory-marker-wrap { background: transparent; border: 0; }
@@ -461,3 +441,12 @@ input[type="range"].machined::-moz-range-thumb {
   .page-in { animation: page-in 0.35s ease-out; }
   @keyframes page-in { from { opacity: 0; } }
 }
+
+.persona-dialog::backdrop { background: rgb(4 10 18 / 0.72); backdrop-filter: blur(14px); }
+@media (prefers-reduced-motion: no-preference) {
+  .persona-dialog { animation: persona-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes persona-in { from { opacity: 0; transform: translateY(26px) scale(0.98); } }
+}
+
+/* The filmic tone map is gentle; this gives 3D scenes a photograph's contrast. */
+.film-grade canvas { filter: contrast(1.2) saturate(1.35) brightness(0.97); }

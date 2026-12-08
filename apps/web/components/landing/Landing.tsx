@@ -3,19 +3,15 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Command, Play } from "@phosphor-icons/react";
-import { analyze } from "@/lib/engine/analyze";
-import { DEGRADED, simulateAxis, simulateSpindle } from "@/lib/engine/sim";
-import { decide, DEFAULT_DECISION, inr } from "@/lib/engine/decision";
-import { InspectionTag } from "@/components/world/Tag";
-import { ProvenanceMark } from "@/components/world/Marks";
+import { ArrowRight, ArrowUpRight, Command, LightningSlash, Play } from "@phosphor-icons/react";
 import { hero, heroStage } from "./HeroScene";
+import { EnterButton, PersonaSection } from "./Personas";
 import { NoonSection } from "./NoonSection";
 import { Bento } from "./Bento";
 import { startDemo } from "@/lib/demo/script";
@@ -31,29 +27,40 @@ const STATEMENT =
   "Three in four Indian factories have fewer than five paid workers. Together, small firms ship 48.6% of the country's exports. Only about one in seven uses any AI. Noonshift is built for the rest: the power they pay for, the machines they own, the rupees and carbon they can save.";
 const SOURCES = ["Swarajya, India's productivity problem lies in its smallest factories", "PIB MSME factsheet, 2026", "Analytics India Magazine, MSME AI adoption"];
 
-const MARQUEE_A = ["Microgrid optimiser", "Scope 1 and 2 ledger", "City emissions map", "Rooftop PV on real OSM roofs", "CO₂ exchange", "Envelope analysis", "Owner approval in Hindi", "Costed action plans", "What-if simulator", "Four provenance marks"];
-const MARQUEE_B = ["BPFO 795.1 Hz", "kurtosis 5.13", "96 steps a day", "0.727 kg CO₂/kWh", "planned ₹24,000", "breakdown ₹1,53,900", "17.1 parts/h", "PVGIS 1,532 kWh/kWp", "string 3: 0 A"];
-
-const TWIN_CARDS = [
-  { id: "cnc-04", img: "/renders/cnc-04-xray.jpg", name: "CNC-04", kind: "Vertical machining centre", lines: ["Front bearing spall", "Ball-screw nut wear", "Spindle chiller failure", "Coolant pump wear"] },
-  { id: "lathe-05", img: "/renders/lathe-05.jpg", name: "LATHE-05", kind: "Slant-bed turning centre", lines: ["Chuck imbalance", "Insert flank wear", "Clamp pressure loss"] },
-  { id: "comp-06", img: "/renders/comp-06.jpg", name: "COMP-06", kind: "22 kW screw compressor", lines: ["Air leaks in the header", "Oil cooler fouling", "Motor bearing"] },
-  { id: "pv-roof", img: "/renders/pv-roof-thermal.jpg", name: "PV-ROOF", kind: "13.2 kWp rooftop array", lines: ["Dust soiling", "String 3 diode failure", "Inverter derating"] },
+/* Pictures of the running product, not mock-ups. */
+const SHOWCASE = [
+  { href: "/blackout", img: "/landing/blackout.jpg", name: "Blackout", line: "Cut the power. See what stays on." },
+  { href: "/today", img: "/landing/today.jpg", name: "Today", line: "Is power cheap right now?" },
+  { href: "/wave", img: "/landing/wave.jpg", name: "Noon Wave", line: "A whole cluster moves with the sun." },
+  { href: "/xray", img: "/landing/xray.jpg", name: "Bill X-ray", line: "Find what your bill hides." },
+  { href: "/sunscan", img: "/landing/sunscan.jpg", name: "SunScan", line: "Spot the dust on your solar roof." },
+  { href: "/city", img: "/landing/city.jpg", name: "City map", line: "Every cluster, seen from above." },
 ];
 
 const CAPTIONS = [
-  { at: [0.2, 0.42], title: "Three signals tell you how it runs.", body: "Vibration, current and temperature show what a machine uses, and when it starts to fail." },
-  { at: [0.44, 0.74], title: "The outer race of the front bearing is spalling.", body: "Each ball crossing the spall rings the housing at 795 Hz. Envelope analysis finds it far above this machine's own baseline." },
-  { at: [0.78, 1.01], title: "Every part is addressable. So is the work order.", body: "Evidence, sensors, parts and the repair all point at the same bearing pair you would actually order." },
+  { at: [0.15, 0.27], title: "Morning. Make a plan.", body: "Noonshift reads the sun forecast and finds the cheapest hours for your heavy machines." },
+  { at: [0.29, 0.45], title: "Noon. Power is at its cheapest.", body: "Since April 2026, Gujarat's HT tariff rewards factories for running from 11:00 to 15:00." },
+  { at: [0.48, 0.68], title: "Afternoon. A machine starts to fail.", body: "Noonshift hears the worn bearing early, while the repair is still small." },
+  { at: [0.86, 1.01], title: "Night. The grid fails. You don't.", body: "Solar and battery keep the work that matters running." },
 ];
+const STILLS = ["dawn", "inside", "machine", "night"];
+const stillAt = (p: number) => (p < 0.22 ? 0 : p < 0.46 ? 1 : p < 0.74 ? 2 : 3);
+
+const wideQuery = "(min-width: 768px)";
+const watchWide = (cb: () => void) => {
+  const m = window.matchMedia(wideQuery);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
 
 export function Landing() {
   const reduce = !!useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(() => heroStage(0));
-  const axis = useMemo(() => simulateAxis(DEGRADED), []);
-  const analysis = useMemo(() => analyze(DEGRADED, simulateSpindle(DEGRADED), axis), [axis]);
-  const decision = useMemo(() => decide(DEFAULT_DECISION), []);
+  const [still, setStill] = useState(0);
+  const clock = useRef<HTMLSpanElement>(null);
+  // phones cross-fade real stills of the same shot, which stays smooth on any handset
+  const wideScreen = useSyncExternalStore(watchWide, () => window.matchMedia(wideQuery).matches, () => false);
 
   useEffect(() => {
     const el = root.current;
@@ -77,31 +84,28 @@ export function Landing() {
           scrollTrigger: {
             trigger: "#hero",
             start: "top top",
-            end: motion ? "+=320%" : "+=1",
+            end: motion ? "+=480%" : "+=1",
             pin: motion,
             scrub: motion ? 0.7 : false,
             onUpdate: (self) => {
               hero.p = self.progress;
               const s = heroStage(self.progress);
-              const key = Math.round(s.severity * 20) + (s.mode === "exterior" ? 0 : s.mode === "cutaway" ? 100 : 200);
+              const key = Math.round(s.severity * 10) + (s.near ? 20 : 0) + (s.power === "grid" ? 0 : s.power === "dark" ? 40 : 80);
               if (key !== last) {
                 last = key;
                 setStage(s);
               }
+              setStill(stillAt(self.progress));
             },
           },
         });
         if (motion) {
-          tl.to("#hero-copy", { opacity: 0, y: -60, filter: "blur(6px)", duration: 0.16, ease: "none" }, 0.04);
-          tl.fromTo("#hero-wash", { opacity: 1 }, { opacity: 0.2, duration: 0.2, ease: "none" }, 0.04);
+          tl.to("#hero-copy", { autoAlpha: 0, y: -60, duration: 0.08, ease: "none" }, 0.04);
+          tl.fromTo("#hero-clock", { opacity: 0 }, { opacity: 1, duration: 0.04, ease: "none" }, 0.12);
           CAPTIONS.forEach((cap, i) => {
-            tl.fromTo(`#cap-${i}`, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.05, ease: "none" }, cap.at[0]);
-            if (i < CAPTIONS.length - 1) tl.to(`#cap-${i}`, { opacity: 0, y: -30, duration: 0.04, ease: "none" }, cap.at[1] - 0.04);
+            tl.fromTo(`#cap-${i}`, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.03, ease: "none" }, cap.at[0]);
+            if (i < CAPTIONS.length - 1) tl.to(`#cap-${i}`, { autoAlpha: 0, y: -30, duration: 0.02, ease: "none" }, cap.at[1] - 0.02);
           });
-          tl.fromTo(".hud-chip", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, stagger: 0.02, duration: 0.04, ease: "none" }, 0.24);
-          tl.to(".hud-chip", { opacity: 0, duration: 0.04, ease: "none" }, 0.5);
-          tl.fromTo("#hud-bpfo", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.04, ease: "none" }, 0.52);
-          tl.to("#hud-bpfo", { opacity: 0, duration: 0.03, ease: "none" }, 0.74);
           tl.fromTo("#hero-progress", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0);
         }
 
@@ -117,15 +121,6 @@ export function Landing() {
           const h = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#twins", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
           gsap.utils.toArray<HTMLElement>(".twin-img").forEach((img) => {
             gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img, containerAnimation: h, start: "left right", end: "right left", scrub: true } });
-          });
-        }
-
-        /* ---- decision: stacked cards ---- */
-        if (motion) {
-          const cards = gsap.utils.toArray<HTMLElement>(".stack-card");
-          cards.forEach((card, i) => {
-            if (i === cards.length - 1) return;
-            gsap.to(card, { scale: 0.92, opacity: 0.45, filter: "brightness(0.6)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top 70%", end: "top 14%", scrub: true } });
           });
         }
 
@@ -151,103 +146,56 @@ export function Landing() {
       {/* ================= HERO (pinned) ================= */}
       <div>{/* GSAP re-parents a pinned section, so it gets a parent React never reorders */}
       <section id="hero" className="relative h-[100dvh] w-full overflow-hidden" aria-label="Noonshift">
-        <div className="absolute inset-0">
-          <HeroScene mode={stage.mode} severity={stage.severity} axis={axis} reduce={reduce} />
+        <div className="absolute inset-0 bg-[#1b2a44]">
+          {STILLS.map((n, k) => (wideScreen && k > 0 ? null : <Image key={n} src={wideScreen ? `/landing/${n}.jpg` : `/landing/${n}-tall.jpg`} alt="" fill preload={k === 0} sizes="100vw" className="object-cover transition-[opacity,scale] duration-[1200ms]" style={{ opacity: wideScreen || still === k ? 1 : 0, scale: still === k ? 1.04 : 1 }} />))}
+          {wideScreen ? <div className="absolute inset-0"><HeroScene stage={stage} reduce={reduce} clockRef={clock} /></div> : null}
         </div>
-        <div id="hero-wash" aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_62%_at_50%_10%,rgba(11,13,14,0.96)_0%,rgba(11,13,14,0.78)_42%,transparent_78%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,#0b0d0e_8%,rgba(11,13,14,0.6)_50%,transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-gradient-to-b from-[#071226]/70 via-[#071226]/25 to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-black/80 to-transparent" />
 
-        <div id="hero-copy" className="relative mx-auto flex w-full max-w-7xl flex-col items-center px-5 pt-[16vh] text-center md:pt-[17vh]">
-          <h1 className="font-headline text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1] tracking-[-0.035em] text-fg">
+        <div id="hero-copy" className="relative mx-auto flex w-full max-w-7xl flex-col items-center px-5 pt-[15vh] text-center md:pt-[16vh]">
+          <h1 className="font-headline text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-white [text-shadow:0_2px_40px_rgba(4,12,28,.55)]">
             Know what your factory wastes.
-            <br />
-            <span className="text-fg-dim">Before the bill does.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-fg-dim md:text-[19px]">
-            Noonshift plans clean power for India&apos;s small factories, tracks every tonne of carbon, and hears the machines that waste energy before they fail.
+          <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-white [text-shadow:0_1px_16px_rgba(4,12,28,.8)] md:text-[21px]">
+            Cheaper power, less carbon and fewer breakdowns for India&apos;s small factories.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/today" className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper pl-6 pr-2 text-[15px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
-              See today&apos;s plan
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:translate-x-0.5">
-                <ArrowRight size={15} weight="bold" />
-              </span>
-            </Link>
-            <button type="button" onClick={() => startDemo()} className="group inline-flex h-12 items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] pl-2 pr-6 text-[15px] font-medium text-fg backdrop-blur-md transition-colors hover:bg-white/[0.09]">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition-transform group-hover:scale-110">
-                <Play size={13} weight="fill" />
-              </span>
-              Watch it work
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <EnterButton className="group inline-flex h-14 items-center gap-3 rounded-full bg-white pl-7 pr-2.5 text-[16.5px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
+              Enter the plant
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:translate-x-0.5"><ArrowRight size={16} weight="bold" /></span>
+            </EnterButton>
+            <button type="button" onClick={() => startDemo()} className="inline-flex h-14 items-center gap-2.5 rounded-full bg-black/35 px-6 text-[16px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/55">
+              <Play size={15} weight="fill" /> Watch it work
             </button>
           </div>
         </div>
 
-        {/* HUD chips */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
-          {[
-            { l: "Vibration", s: "spindle housing · 12.8 kHz", x: "58%", y: "40%" },
-            { l: "Temperature", s: "front bearing · 1 Hz", x: "34%", y: "52%" },
-            { l: "Current", s: "drive phase · 2 kHz", x: "68%", y: "60%" },
-          ].map((c) => (
-            <div key={c.l} className="hud-chip glass absolute rounded-full px-3.5 py-1.5 opacity-0" style={{ left: c.x, top: c.y }}>
-              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#7fd6c4] align-middle" />
-              <span className="text-[12.5px] font-medium text-fg">{c.l}</span>
-              <span className="ml-2 font-mono text-[10.5px] text-fg-faint">{c.s}</span>
-            </div>
-          ))}
-          <div id="hud-bpfo" className="glass absolute left-[56%] top-[24%] rounded-[12px] px-4 py-3 opacity-0">
-            <div className="font-mono text-[10.5px] uppercase text-fg-faint">Envelope at BPFO · 795.1 Hz</div>
-            <div className="mt-1 flex items-baseline gap-3">
-              <span className="font-headline text-[34px] font-semibold tabular-nums tracking-[-0.02em] text-[#ff8a6b]">{analysis.sf.bpfoEnv.toFixed(3)} g</span>
-              <span className="font-mono text-[12px] text-fg-dim">{analysis.z.bpfoEnv > 99 ? "over 99" : analysis.z.bpfoEnv.toFixed(0)} sigma above baseline</span>
-            </div>
-          </div>
-        </div>
-
-        {/* scrubbed captions */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-10 md:px-12 md:pb-14">
-          <div className="relative mx-auto h-[150px] max-w-6xl">
+          <div className="relative mx-auto flex h-[190px] max-w-[1400px] items-end justify-between">
             {CAPTIONS.map((c, i) => (
-              <div key={c.title} id={`cap-${i}`} className="absolute bottom-0 left-0 max-w-[560px] opacity-0">
-                <h2 className="font-headline text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-fg">{c.title}</h2>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-fg-dim">{c.body}</p>
+              <div key={c.title} id={`cap-${i}`} className="invisible absolute bottom-0 left-0 max-w-[640px] opacity-0">
+                <h2 className="font-headline text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1] tracking-[-0.035em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,.6)]">{c.title}</h2>
+                <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-white [text-shadow:0_1px_12px_rgba(0,0,0,.8)]">{c.body}</p>
+                {i === CAPTIONS.length - 1 ? <Link href="/blackout" className="pointer-events-auto mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15.5px] font-semibold text-ink"><LightningSlash size={18} weight="fill" /> Try a power cut</Link> : null}
               </div>
             ))}
+            <span id="hero-clock" aria-hidden className="ml-auto hidden font-headline text-[64px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-white opacity-0 [text-shadow:0_2px_24px_rgba(0,0,0,.6)] md:block"><span ref={clock}>07:00</span></span>
           </div>
-          <div className="mx-auto mt-6 h-px max-w-6xl bg-white/10">
-            <div id="hero-progress" className="h-px origin-left bg-paper" />
+          <div className="mx-auto mt-7 h-[3px] max-w-[1400px] overflow-hidden rounded-full bg-white/25">
+            <div id="hero-progress" className="h-full origin-left scale-x-0 rounded-full bg-[#ffc86b]" />
           </div>
         </div>
       </section>
       </div>
 
-      {/* ================= MARQUEE ================= */}
-      <section aria-label="Capabilities" className="relative border-y border-white/[0.07] bg-[#0d1011] py-7">
-        <div className="marquee-row font-headline text-[clamp(1.6rem,3.4vw,3rem)] font-semibold tracking-[-0.025em] text-fg">
-          <div className="marquee-track flex w-max flex-nowrap">
-            {[...MARQUEE_A, ...MARQUEE_A].map((w, i) => (
-              <span key={i} className="mx-6 inline-flex items-center gap-6 whitespace-nowrap">
-                {w}
-                <span aria-hidden className="inline-block h-2 w-2 rotate-45 bg-brass" />
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="marquee-row mt-3 font-mono text-[13px] uppercase tracking-[0.08em] text-fg-faint">
-          <div className="marquee-track marquee-reverse flex w-max flex-nowrap">
-            {[...MARQUEE_B, ...MARQUEE_B, ...MARQUEE_B].map((w, i) => (
-              <span key={i} className="mx-8 whitespace-nowrap">
-                {w}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PersonaSection />
 
       {/* ================= STATEMENT (pinned scrub) ================= */}
       <div>{/* GSAP re-parents a pinned section, so it gets a parent React never reorders */}
       <section id="statement" className="relative flex min-h-[100dvh] items-center px-5 md:px-12" aria-label="Why this matters">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_60%,rgba(201,164,106,0.08),transparent_70%)]" />
+        <Image src="/landing/inside.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0b0d0e] via-[#0b0d0e]/80 to-[#0b0d0e]" />
         <div className="relative mx-auto w-full max-w-6xl">
           <p className="font-headline text-[clamp(1.9rem,4.2vw,4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-fg">
             {words.map((w, i) => (
@@ -256,7 +204,7 @@ export function Landing() {
               </span>
             ))}
           </p>
-          <ol className="mt-10 flex flex-col gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-faint md:flex-row md:gap-8">
+          <ol className="mt-10 flex flex-col gap-1.5 text-[13px] text-fg-dim md:flex-row md:gap-8">
             {SOURCES.map((s, i) => (
               <li key={s}>
                 [{i + 1}] {s}
@@ -269,32 +217,20 @@ export function Landing() {
 
       {/* ================= TWINS (pinned horizontal) ================= */}
       <div>
-      <section id="twins" className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden py-16 md:py-0" aria-label="Digital twins">
-        <div className="mx-auto mb-8 flex w-full max-w-[1400px] items-end justify-between gap-6 px-5 md:mb-10 md:px-12">
-          <h2 className="max-w-[18ch] font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">Four machines. Thirteen ways to fail.</h2>
-          <p className="hidden max-w-[40ch] text-[15.5px] leading-relaxed text-fg-dim md:block">Each twin replays a failure from first symptom to repair, with the channels that prove it. Rendered straight from the twin viewer.</p>
-        </div>
+      <section id="twins" className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden py-16 md:py-0" aria-label="Features">
+        <h2 className="mx-auto mb-8 w-full max-w-[1400px] px-5 font-headline text-[clamp(2.4rem,5vw,4.8rem)] font-semibold leading-none tracking-[-0.04em] text-fg md:mb-10 md:px-12">See it, then use it.</h2>
         <div id="twin-track" className="flex w-full flex-col gap-5 px-5 md:w-max md:flex-row md:px-12">
-          {TWIN_CARDS.map((t) => (
-            <Link key={t.id} href={`/twins/${t.id}`} className="group relative block h-[62vh] min-h-[420px] w-full overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#111415] md:w-[58vw] lg:w-[46vw]">
-              <Image src={t.img} alt={`${t.name} digital twin render`} fill sizes="(min-width: 1024px) 46vw, 90vw" className="twin-img object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" />
-              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,12,13,0.92)_0%,rgba(10,12,13,0.3)_45%,transparent_70%)]" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-faint">{t.kind}</p>
-                  <h3 className="mt-1 font-headline text-[clamp(2rem,3.2vw,3.2rem)] font-semibold leading-none tracking-[-0.03em] text-fg">{t.name}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {t.lines.map((l) => (
-                      <li key={l} className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-fg-dim backdrop-blur-md">
-                        {l}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-ink transition-transform duration-500 group-hover:rotate-45">
-                  <ArrowUpRight size={18} weight="bold" />
+          {SHOWCASE.map((t) => (
+            <Link key={t.href} href={t.href} className="group relative block h-[56vw] min-h-[260px] w-full overflow-hidden rounded-[30px] bg-[#111415] md:h-[64vh] md:w-[62vw] lg:w-[56vw]">
+              <Image src={t.img} alt={`${t.name} in Noonshift`} fill sizes="(min-width: 1024px) 56vw, 92vw" className="twin-img object-cover" />
+              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-9">
+                <span>
+                  <span className="block font-headline text-[clamp(2rem,3.6vw,3.6rem)] font-semibold leading-none tracking-[-0.035em] text-white">{t.name}</span>
+                  <span className="mt-2 block text-[16px] text-white md:text-[19px]">{t.line}</span>
                 </span>
-              </div>
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-45"><ArrowUpRight size={21} weight="bold" /></span>
+              </span>
             </Link>
           ))}
         </div>
@@ -318,107 +254,29 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ================= DECISION (stacked cards) ================= */}
-      <section className="relative px-4 pb-24 md:px-8" aria-labelledby="decide-h">
-        <div className="mx-auto max-w-[1400px]">
-          <h2 id="decide-h" className="reveal mb-10 max-w-[22ch] font-headline text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.035em] text-fg">
-            From a tag to a signature in four steps.
-          </h2>
-          <div className="flex flex-col gap-6">
-            <StackCard n="Tag" title="The machine hangs its own tag." body="When evidence crosses the line, CNC-04 gets the inspection tag Indian shops already use: state, component and the next check, in words a supervisor reads in two seconds.">
-              <div className="grid h-full place-items-center">
-                <InspectionTag state={analysis.tag} machine="CNC-04" note="Front spindle bearing. Inspect at the next stop." size="lg" />
-              </div>
-            </StackCard>
-            <StackCard n="Evidence" title="It shows the signal that proves it." body="Each feature is scored against this machine's own baseline at matched speed, load and feed. Strength is a score of evidence, never a fake probability.">
-              <div className="flex h-full flex-col justify-center gap-4">
-                {analysis.hypotheses[0].evidence.slice(0, 4).map((e) => (
-                  <div key={e.id}>
-                    <div className="flex justify-between gap-4 text-[13.5px]">
-                      <span className="text-fg-dim">{e.label}</span>
-                      <span className="font-mono tabular-nums text-fg">{Number.isFinite(e.z) ? `${e.z > 99 ? "over 99" : e.z.toFixed(1)} σ` : "n/a"}</span>
-                    </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className={clsx("h-full rounded-full", e.supports ? "bg-[#ff8a6b]" : "bg-white/25")} style={{ width: `${Math.min(100, Math.max(3, (Math.min(e.z, 40) / 40) * 100))}%` }} />
-                    </div>
-                  </div>
-                ))}
-                <div className="flex items-center gap-2 pt-1">
-                  <ProvenanceMark kind="calculated" />
-                  <span className="text-[12px] text-fg-faint">Computed live in this page from the simulation.</span>
-                </div>
-              </div>
-            </StackCard>
-            <StackCard n="Cost" title="It prices waiting in rupees." body="A planned Sunday repair against a breakdown on a working day: parts, labour, lost contribution, secondary damage and penalties, each an input the owner can change.">
-              <div className="flex h-full flex-col justify-center gap-6">
-                {[
-                  { k: "Planned repair", v: decision.planned.total, c: "bg-[#43c47a]" },
-                  { k: "Breakdown", v: decision.breakdown.total, c: "bg-[#ff6b55]" },
-                ].map((r) => (
-                  <div key={r.k}>
-                    <div className="flex items-baseline justify-between">
-                      <span className="text-[14px] text-fg-dim">{r.k}</span>
-                      <span className="font-headline text-[34px] font-semibold tabular-nums tracking-[-0.02em] text-fg">{inr(r.v)}</span>
-                    </div>
-                    <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className={clsx("h-full rounded-full", r.c)} style={{ width: `${(r.v / decision.breakdown.total) * 100}%` }} />
-                    </div>
-                  </div>
-                ))}
-                <p className="text-[15px] text-fg">
-                  Planning saves <span className="font-semibold text-[#43c47a]">{inr(decision.difference)}</span> and {decision.downtimeSavedH.toFixed(0)} production hours.
-                </p>
-              </div>
-            </StackCard>
-            <StackCard n="Approval" title="The owner tears the stub." body="On a phone, in Hindi or English. The approval reaches the desk on any device through the plant server, and nothing is ever ordered without it.">
-              <div className="grid h-full place-items-center">
-                <div className="w-[230px] rounded-[30px] border border-white/10 bg-[#0e1112] p-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
-                  <div className="rounded-[22px] bg-[#15191a] p-4">
-                    <div className="font-mono text-[10px] uppercase text-fg-faint">आपकी मंज़ूरी बाकी</div>
-                    <div className="mt-2 text-[15px] font-medium text-fg">CNC-04 · front bearing</div>
-                    <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
-                      <div className="rounded-[10px] bg-white/[0.05] p-2">
-                        <div className="text-fg-faint">Planned</div>
-                        <div className="font-mono text-fg">{inr(decision.planned.total)}</div>
-                      </div>
-                      <div className="rounded-[10px] bg-white/[0.05] p-2">
-                        <div className="text-fg-faint">Breakdown</div>
-                        <div className="font-mono text-fg">{inr(decision.breakdown.total)}</div>
-                      </div>
-                    </div>
-                    <Link href="/owner" className="mt-4 flex h-10 items-center justify-center rounded-full bg-paper text-[13.5px] font-semibold text-ink">
-                      मंज़ूर करें
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </StackCard>
-          </div>
-        </div>
-      </section>
-
       {/* ================= ACTION ================= */}
       <section className="relative overflow-hidden border-t border-white/[0.07] px-5 pb-10 pt-24 md:px-12 md:pt-32" aria-labelledby="cta-h">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_100%,rgba(127,214,196,0.08),transparent_70%)]" />
+        <Image src="/landing/night.jpg" alt="" fill sizes="100vw" className="object-cover object-[50%_30%]" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0b0d0e] via-[#0b0d0e]/35 via-35% to-[#0b0d0e] to-80%" />
         <div className="relative mx-auto max-w-[1400px]">
           <h2 id="cta-h" className="reveal font-headline text-[clamp(2.6rem,7.5vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-fg">
             Cut what&apos;s wasted.
             <br />
-            <span className="text-fg-dim">Then invest in what&apos;s next.</span>
+            <span>Then build what&apos;s next.</span>
           </h2>
           <div className="reveal mt-10 flex flex-wrap gap-3">
-            <Link href="/today" className="group inline-flex h-14 items-center gap-2 rounded-full bg-paper pl-7 pr-2 text-[16px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
-              See today&apos;s plan
+            <EnterButton className="group inline-flex h-14 items-center gap-2 rounded-full bg-paper pl-7 pr-2 text-[16px] font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]">
+              Enter the plant
               <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper">
                 <ArrowRight size={17} weight="bold" />
               </span>
-            </Link>
+            </EnterButton>
             <Link href="/grid" className="inline-flex h-14 items-center rounded-full border border-white/15 px-7 text-[16px] font-medium text-fg hover:bg-white/[0.06]">
               Plan clean power
             </Link>
           </div>
 
-          <footer className="mt-24 grid grid-cols-2 gap-10 border-t border-white/[0.07] pt-10 text-[14px] md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <footer className="mt-[34vh] grid grid-cols-2 gap-10 border-t border-white/[0.07] pt-10 text-[14px] md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div className="col-span-2 md:col-span-1">
               <div className="font-display text-[22px] font-bold uppercase tracking-[0.16em] text-fg">Noonshift</div>
               <p className="mt-3 max-w-[36ch] leading-relaxed text-fg-faint">Clean power for India&apos;s industrial clusters. The factories, demo plant and prices are synthetic and labelled as such. Plant tools built on our own Karkhana AI.</p>
@@ -434,21 +292,6 @@ export function Landing() {
       </section>
       <AttractPrompt />
     </div>
-  );
-}
-
-function StackCard({ n, title, body, children }: { n: string; title: string; body: string; children: React.ReactNode }) {
-  return (
-    <article className="stack-card sticky top-[12vh] grid min-h-[64vh] origin-top grid-cols-1 gap-8 overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(160deg,#15191a,#0f1213)] p-7 shadow-[0_-20px_60px_-30px_rgba(0,0,0,0.9)] md:grid-cols-[1fr_1fr] md:p-12">
-      <div className="flex flex-col justify-between">
-        <span className="inline-flex w-fit items-center rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-brass">{n}</span>
-        <div className="mt-10 md:mt-0">
-          <h3 className="font-headline text-[clamp(1.8rem,3.4vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-fg">{title}</h3>
-          <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-fg-dim">{body}</p>
-        </div>
-      </div>
-      <div className="min-h-[280px] rounded-[18px] border border-white/[0.06] bg-black/20 p-6">{children}</div>
-    </article>
   );
 }
 
@@ -483,18 +326,18 @@ function Nav() {
           Noonshift
         </Link>
         {[
-          ["/city", "City"],
-          ["/grid", "Grid"],
+          ["/today", "Today"],
+          ["/blackout", "Blackout"],
+          ["/city", "City map"],
           ["/ledger", "Carbon"],
-          ["/twins/cnc-04", "Twins"],
         ].map(([h, l]) => (
           <Link key={h} href={h} className="hidden rounded-full px-3.5 py-2 text-[13.5px] text-fg-dim transition-colors hover:bg-white/[0.06] hover:text-fg sm:inline-block">
             {l}
           </Link>
         ))}
-        <Link href="/today" className="ml-2 inline-flex h-9 items-center rounded-full bg-paper px-4 text-[13.5px] font-semibold text-ink">
-          See today&apos;s plan
-        </Link>
+        <EnterButton className="ml-2 inline-flex h-10 items-center rounded-full bg-paper px-5 text-[14px] font-semibold text-ink">
+          Enter the plant
+        </EnterButton>
       </nav>
     </header>
   );
