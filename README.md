@@ -55,6 +55,9 @@ A city planner or regulator sees the same gap one level up. There is no view of 
 
 | Start here | What it does |
 |---|---|
+| **Today** (`/today`) | Says in plain English, Hindi or Gujarati whether power is cheap now and what to do, by text or voice |
+| **Bill X-ray** (`/xray`) | Reveals avoidable charges in a bill (excess demand, power factor, peak hours) and prices each fix |
+| **Blackout** (`/blackout`) | A 3D power cut: choose what stays on and see how long solar and battery carry it |
 | **Noon Dial** (`/noon`) | Moves flexible jobs around a 24-hour clock to the cheapest, sunniest hours, with a live sunlight forecast |
 | **Noon Wave** (`/wave`) | Coordinates a whole cluster in 3D: factories take turns in the sun, so shifting does not just build a new peak |
 | **Bill to plan** (`/bill`) | Reads one electricity bill in the browser and compares five solar and battery systems with the optimiser |
@@ -65,7 +68,7 @@ Noonshift works at four scales in one interface, with one navigation, one design
 | Scale | Question it answers | Main pages |
 |---|---|---|
 | **City** | Where is the carbon, and what would a shared microgrid per cluster do? | `/wave`, `/city`, `/regulator`, `/co2-exchange`, `/portfolio`, `/consent` |
-| **Grid** | How should this plant use solar, battery and grid, minute by minute? | `/noon`, `/bill`, `/sunscan`, `/grid`, `/energy`, `/growth` |
+| **Grid** | How should this plant use solar, battery and grid, minute by minute? | `/today`, `/noon`, `/xray`, `/blackout`, `/bill`, `/sunscan`, `/grid`, `/energy`, `/growth` |
 | **Carbon** | Which fuel, process and month drives the footprint, and what is the cheapest way down? | `/ledger`, `/hotspots`, `/simulate`, `/plan`, `/carbon` |
 | **Plant** | Which machine is failing or wasting power, and what should we do about it? | `/floor`, `/twins/cnc-04`, `/live`, `/diagnosis`, `/maintenance`, `/signals`, `/oee`, `/flow`, `/jobs`, `/machines`, `/alerts`, `/inspect`, `/vision`, `/andon` |
 | **Platform** | Onboarding, data, developer API, reports, settings | `/intake`, `/deploy`, `/onboard`, `/data`, `/developers`, `/carbon-api`, `/owner`, `/record`, `/validation`, `/story`, `/learn`, `/settings`, `/report/[factoryId]` |
