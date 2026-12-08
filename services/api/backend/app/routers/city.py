@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -90,3 +90,35 @@ def overview(
             f"Clusters with fewer than {MIN_CELL} factories are shown without numbers (k-anonymity).",
         ],
     }
+
+
+def wave_rows(factories: list[dict], min_cell: int = MIN_CELL) -> tuple[list[dict], int]:
+    """Rows safe to show one by one, and how many were left out. Factories that share data keep
+    their name and energy. The rest are anonymised and given their pooled mean, or left out when
+    the pool is too small to hide an individual."""
+    shared = [{k: f[k] for k in ("id", "name", "sector", "daily_kwh")} for f in factories if f["consent"]]
+    hidden = [f for f in factories if not f["consent"]]
+    if len(hidden) < min_cell:
+        return shared, len(hidden)
+    mean = sum(f["daily_kwh"] for f in hidden) / len(hidden)
+    pooled = [{"id": f"anon-{i + 1}", "name": f"Anonymised unit {i + 1}", "sector": None, "daily_kwh": mean} for i in range(len(hidden))]
+    return shared + pooled, 0
+
+
+@router.get("/clusters/{cluster_id}/wave")
+def wave(cluster_id: str, session: Session = Depends(get_db)):
+    """Each factory's daily electricity, for the cluster-wide load-shifting view."""
+    c = session.get(db.Cluster, cluster_id)
+    if c is None:
+        raise HTTPException(404, f"cluster '{cluster_id}' not found")
+    rows = []
+    for f in session.scalars(select(db.Factory).where(db.Factory.cluster_id == cluster_id)).all():
+        annual = plant.annual_electricity_kwh(session, f.id)
+        if annual:
+            rows.append({"id": f.id, "name": f.name.replace(" (Synthetic)", ""), "sector": f.sector,
+                         "consent": f.consent_to_share, "daily_kwh": plant.daily_kwh_from_annual(annual)})
+    out, omitted = wave_rows(rows)
+    if len(out) < MIN_CELL:
+        raise HTTPException(403, "Too few factories share data in this cluster to show it.")
+    return {"cluster": {"id": c.id, "name": c.name, "lat": c.lat, "lon": c.lon}, "omitted": omitted,
+            "factories": [{**r, "daily_kwh": round(r["daily_kwh"], 1)} for r in out]}

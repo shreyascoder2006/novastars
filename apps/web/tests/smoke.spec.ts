@@ -330,3 +330,18 @@ test("bill to plan compares systems and reports a saving", async ({ page }) => {
   await page.getByRole("button", { name: /Small solar/ }).click();
   await expect(page.getByText(/You picked/)).toBeVisible();
 });
+
+test("noon wave cuts the cluster peak more than rushing does", async ({ page }) => {
+  await page.goto("/wave");
+  const peak = page.getByTestId("wave-peak");
+  await expect(peak).toContainText("MW", { timeout: 20000 });
+  const value = async (name: RegExp) => {
+    await page.getByRole("button", { name }).click();
+    await expect(peak).toContainText("%");
+    return Number((await peak.innerText()).replace("−", "-").replace("%", ""));
+  };
+  const rush = await value(/Everyone rushes/);
+  const wave = await value(/Noon Wave/);
+  expect(wave).toBeLessThan(0);
+  expect(wave).toBeLessThan(rush);
+});

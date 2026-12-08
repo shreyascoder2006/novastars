@@ -142,3 +142,14 @@ def test_custom_source_uses_the_daily_energy_it_is_given():
     assert s.load_kw.sum() * DT == pytest.approx(745.6)
     with pytest.raises(SourceError):
         build_source(None, "custom", None)
+
+
+def test_wave_never_exposes_a_factory_that_does_not_share():
+    from app.routers.city import wave_rows
+
+    f = lambda i, consent, kwh: {"id": f"f{i}", "name": f"Factory {i}", "sector": "x", "consent": consent, "daily_kwh": kwh}
+    rows, omitted = wave_rows([f(1, True, 10.0), f(2, False, 99.0)])
+    assert [r["id"] for r in rows] == ["f1"] and omitted == 1
+    rows, omitted = wave_rows([f(1, True, 10.0), f(2, False, 10.0), f(3, False, 20.0), f(4, False, 60.0)])
+    assert omitted == 0
+    assert [r["daily_kwh"] for r in rows if r["id"].startswith("anon")] == [30.0] * 3

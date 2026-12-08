@@ -52,6 +52,7 @@ import {
   Toolbox,
   UploadSimple,
   Waveform,
+  Waves,
   Wrench,
   X,
 } from "@phosphor-icons/react";
@@ -72,6 +73,7 @@ export const GROUPS: Group[] = [
     label: "City",
     blurb: "Industrial clusters as smart-city districts",
     items: [
+      { href: "/wave", label: "Noon Wave", desc: "A whole cluster shifts to the sun, in 3D", icon: Waves },
       { href: "/city", label: "City view", desc: "Clusters, emissions and shared microgrids on the map", icon: MapTrifold },
       { href: "/regulator", label: "Regulator rollup", desc: "State and cluster totals with a privacy floor", icon: Bank },
       { href: "/co2-exchange", label: "CO₂ exchange", desc: "Match capturable CO₂ to nearby buyers", icon: ArrowsLeftRight },

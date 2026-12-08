@@ -45,7 +45,7 @@ export function NoonSection() {
           <h2 id="noon-h" className="reveal font-headline text-[clamp(2.4rem,5vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-fg">The cheapest hour moved. Has your factory?</h2>
           <p className="reveal mt-6 max-w-[48ch] text-[17px] leading-relaxed text-fg-dim">For years, running at night earned a discount. In April 2026 Gujarat replaced it with one at noon, when the sun is out.</p>
           <ul className="mt-10 border-t border-white/10">
-            {[["/noon", "Noon Dial", "Drag your jobs around the clock to where power is cheap"], ["/bill", "Bill to plan", "Turn one electricity bill into a solar and battery plan"], ["/sunscan", "SunScan", "Find the dust and damage draining your solar roof"]].map(([h, t, d]) => (
+            {[["/noon", "Noon Dial", "Drag your jobs around the clock to where power is cheap"], ["/wave", "Noon Wave", "Watch a whole cluster ride the sun and flatten its peak"], ["/bill", "Bill to plan", "Turn one electricity bill into a solar and battery plan"], ["/sunscan", "SunScan", "Find the dust and damage draining your solar roof"]].map(([h, t, d]) => (
               <li key={h} className="border-b border-white/10">
                 <Link href={h} className="group flex items-center justify-between gap-6 py-5">
                   <span><span className="block text-[21px] font-semibold tracking-[-0.015em] text-fg">{t}</span><span className="mt-1 block text-[15px] text-fg-dim">{d}</span></span>

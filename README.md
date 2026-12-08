@@ -56,6 +56,7 @@ A city planner or regulator sees the same gap one level up. There is no view of 
 | Start here | What it does |
 |---|---|
 | **Noon Dial** (`/noon`) | Moves flexible jobs around a 24-hour clock to the cheapest, sunniest hours, with a live sunlight forecast |
+| **Noon Wave** (`/wave`) | Coordinates a whole cluster in 3D: factories take turns in the sun, so shifting does not just build a new peak |
 | **Bill to plan** (`/bill`) | Reads one electricity bill in the browser and compares five solar and battery systems with the optimiser |
 | **SunScan** (`/sunscan`) | Computer vision for solar panels: find faults, correct the labels, price the loss, export COCO, YOLO or Pascal VOC |
 
@@ -63,7 +64,7 @@ Noonshift works at four scales in one interface, with one navigation, one design
 
 | Scale | Question it answers | Main pages |
 |---|---|---|
-| **City** | Where is the carbon, and what would a shared microgrid per cluster do? | `/city`, `/regulator`, `/co2-exchange`, `/portfolio`, `/consent` |
+| **City** | Where is the carbon, and what would a shared microgrid per cluster do? | `/wave`, `/city`, `/regulator`, `/co2-exchange`, `/portfolio`, `/consent` |
 | **Grid** | How should this plant use solar, battery and grid, minute by minute? | `/noon`, `/bill`, `/sunscan`, `/grid`, `/energy`, `/growth` |
 | **Carbon** | Which fuel, process and month drives the footprint, and what is the cheapest way down? | `/ledger`, `/hotspots`, `/simulate`, `/plan`, `/carbon` |
 | **Plant** | Which machine is failing or wasting power, and what should we do about it? | `/floor`, `/twins/cnc-04`, `/live`, `/diagnosis`, `/maintenance`, `/signals`, `/oee`, `/flow`, `/jobs`, `/machines`, `/alerts`, `/inspect`, `/vision`, `/andon` |

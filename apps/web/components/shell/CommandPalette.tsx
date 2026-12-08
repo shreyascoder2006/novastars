@@ -33,6 +33,7 @@ export function CommandPalette() {
       { id: "film", group: "Story", label: "Watch the plant story", hint: "autopilot", keywords: "demo film tour movie autoplay", run: () => startDemo() },
       { id: "home", group: "Go to", label: "Noonshift home", hint: "/", run: go("/") },
       // City
+      { id: "wave", group: "City", label: "Noon Wave", hint: "/wave", keywords: "cluster coordination peak shift 3d factories together", run: go("/wave") },
       { id: "city", group: "City", label: "City emissions map", hint: "/city", keywords: "smart city cluster district map sizing", run: go("/city") },
       { id: "regulator", group: "City", label: "Regulator dashboard", hint: "/regulator", keywords: "gpcb policy compliance district", run: go("/regulator") },
       { id: "exchange", group: "City", label: "CO₂ exchange", hint: "/co2-exchange", keywords: "co2 capture utilisation symbiosis deal provider", run: go("/co2-exchange") },

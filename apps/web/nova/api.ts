@@ -164,3 +164,6 @@ export const cityOverview = (solarShare = 0.3, batteryShare = 0.12) =>
 
 export const factories = () => api<FactoryLite[]>("/api/factories/summary");
 export const ledger = (id: string) => api<Ledger>(`/api/carbon/factories/${encodeURIComponent(id)}/ledger`);
+
+export type WaveData = { cluster: { id: string; name: string; lat: number; lon: number }; omitted: number; factories: { id: string; name: string; sector: string | null; daily_kwh: number }[] };
+export const clusterWave = (id: string) => api<WaveData>(`/api/city/clusters/${encodeURIComponent(id)}/wave`);

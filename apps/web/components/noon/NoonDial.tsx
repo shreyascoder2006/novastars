@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import clsx from "clsx";
 import { animate } from "motion/react";
-import { ArrowCounterClockwise, Check, Copy, MagicWand } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, ArrowRight, Check, Copy, MagicWand } from "@phosphor-icons/react";
 import { CITIES, HABIT, STEPS, TARIFF, autoShift, clearSky, clock, isPeak, isSolarHour, score, solarKw, type Category, type Job } from "@/lib/noon/model";
 import { inr, num } from "@/nova/format";
 import { PageHero, Panel, ProvenanceList, Segmented, Slider, selectCls } from "@/nova/ui";
@@ -203,6 +204,11 @@ export function NoonDial() {
             <Slider label="Peak-hour charge" value={peakC} min={0} max={2} step={0.05} onChange={setPeakC} format={(v) => `₹${v.toFixed(2)}`} />
           </Panel>
         </div>
+
+        <Link href="/wave" className="group flex items-center justify-between gap-4 rounded-[20px] border border-white/10 px-6 py-5 hover:border-aurora/50 xl:col-span-2">
+          <span className="text-[17px] font-semibold text-fg">What if every factory did this at once? <span className="font-normal text-fg-dim">See the Noon Wave.</span></span>
+          <ArrowRight size={20} className="shrink-0 text-aurora transition-transform group-hover:translate-x-1" />
+        </Link>
 
         <Panel title="What is real here" className="xl:col-span-2">
           <ProvenanceList items={[
