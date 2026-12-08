@@ -59,13 +59,17 @@ export function loadOf(jobs: Job[]) {
 }
 
 export function score(jobs: Job[], pv: number[], c: Category, peakCharge: number) {
-  const load = loadOf(jobs);
+  return scoreLoad(loadOf(jobs), pv, c, peakCharge);
+}
+
+/** Price a day of half-hourly load (kW). `upTo` prices only the first part of the day. */
+export function scoreLoad(load: number[], pv: number[], c: Category, peakCharge: number, upTo = STEPS) {
   let cost = 0;
   let kg = 0;
   let peak = 0;
   let used = 0;
   let total = 0;
-  for (let i = 0; i < STEPS; i++) {
+  for (let i = 0; i < upTo; i++) {
     const grid = Math.max(0, load[i] - pv[i]);
     const spill = Math.max(0, pv[i] - load[i]);
     cost += (grid * priceAt(i / 2, c, 7.5, peakCharge) - spill * EXPORT) / 2;
