@@ -66,19 +66,32 @@ export const SolarMap = forwardRef<
     m.on("load", () => {
       // hide the base style's own buildings; ours carry the analysis
       for (const l of m.getStyle().layers ?? []) if (l.id.includes("building")) m.setLayoutProperty(l.id, "visibility", "none");
+      // natural ground: satellite colour under the streets, no icons or borders in the way
+      const layers = m.getStyle().layers ?? [];
+      for (const l of layers) {
+        if (/^poi|boundary|shield|arrow|label_(country|state)/.test(l.id)) m.setLayoutProperty(l.id, "visibility", "none");
+        if (l.id === "background" && l.type === "background") m.setPaintProperty(l.id, "background-color", "#a39d87");
+        if (/residential/.test(l.id) && l.type === "fill") m.setPaintProperty(l.id, "fill-opacity", 0.12);
+        if (/wood|grass|park$|pitch/.test(l.id) && l.type === "fill") { m.setPaintProperty(l.id, "fill-color", "#5f7a47"); m.setPaintProperty(l.id, "fill-opacity", 0.55); }
+        if (l.type === "line" && /^(road|bridge|tunnel)_/.test(l.id) && !/rail/.test(l.id)) m.setPaintProperty(l.id, "line-color", /casing/.test(l.id) ? "#45443f" : /motorway|trunk|primary/.test(l.id) ? "#7d7a70" : "#8f8b7e");
+        if (l.type === "symbol" && /label|highway-name/.test(l.id)) { m.setPaintProperty(l.id, "text-color", "#ffffff"); m.setPaintProperty(l.id, "text-halo-color", "#20261f"); m.setPaintProperty(l.id, "text-halo-width", 1.5); }
+      }
+      m.addSource("sat", { type: "raster", tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"], tileSize: 256, maxzoom: 14, attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX (modified Copernicus data 2016, 2017)' });
+      m.addLayer({ id: "sat", type: "raster", source: "sat", paint: { "raster-opacity": 0.82, "raster-brightness-min": 0.16, "raster-contrast": 0.05 } }, layers[1]?.id);
+      m.setSky({ "sky-color": "#6fb0e6", "horizon-color": "#e2edf2", "fog-color": "#c9d6d8", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.5, "fog-ground-blend": 0.7 });
       const empty: FC = { type: "FeatureCollection", features: [] };
       m.addSource("shadows", { type: "geojson", data: empty });
       m.addSource("bld", { type: "geojson", data: cb.current.buildings });
       m.addSource("sel", { type: "geojson", data: empty });
       m.addSource("panels", { type: "geojson", data: empty });
       m.addSource("draw", { type: "geojson", data: empty });
-      m.addLayer({ id: "shadows", type: "fill", source: "shadows", paint: { "fill-color": "#0d1311", "fill-opacity": 0.42 } });
+      m.addLayer({ id: "shadows", type: "fill", source: "shadows", paint: { "fill-color": "#10151c", "fill-opacity": 0.5 } });
       m.addLayer({
         id: "bld",
         type: "fill-extrusion",
         source: "bld",
         paint: {
-          "fill-extrusion-color": ["case", ["boolean", ["feature-state", "hover"], false], "#d6d2c4", "#b8b4a8"],
+          "fill-extrusion-color": ["case", ["boolean", ["feature-state", "hover"], false], "#f4ead2", ["match", ["%", ["to-number", ["id"], 0], 5], 0, "#d8cdb8", 1, "#c9b29b", 2, "#bfc4c4", 3, "#dcd8cd", "#c7a68c"]],
           "fill-extrusion-height": ["coalesce", ["get", "h"], 8],
           "fill-extrusion-opacity": 0.92,
           "fill-extrusion-vertical-gradient": true,
