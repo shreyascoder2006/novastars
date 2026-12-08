@@ -29,7 +29,7 @@ def onboard_factory(payload: schemas.OnboardFactoryIn, session: Session = Depend
     multi-month time series to establish a baseline, which a freshly-onboarded
     factory does not have yet (and even with one, app/intelligence/anomaly.py
     currently only ever runs against the precomputed seed table, not a live
-    feature pipeline — see data-pipeline roadmap / Induscope vision doc §04).
+    feature pipeline — see data-pipeline roadmap / Noonshift vision doc §04).
     Returning a fabricated "no anomalies detected" would look like a clean
     bill of health that was never actually checked — the opposite of what
     this project is for.

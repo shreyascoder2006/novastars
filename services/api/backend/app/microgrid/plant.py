@@ -2,11 +2,11 @@
 
 Two sources:
 
-1. `demo_plant` - the Karkhana AI demo plant: nine consumers with stated rated power, load
-   factor and run/idle hours (ported from Karkhana's lib/energy.ts). Daily energy is
+1. `demo_plant` - the demo plant: nine consumers with stated rated power, load
+   factor and run/idle hours (the same model as the web app lib/energy.ts). Daily energy is
    reproduced exactly; the within-day shape is a two-shift pattern (06:00-22:00) with a
    lunch dip, and the compressor's air-leak load runs in the off-hours. Synthetic.
-2. `factory_load` - a factory from the Induscope database. Its annual grid electricity
+2. `factory_load` - a factory from the Noonshift database. Its annual grid electricity
    (kWh, from seeded synthetic energy records) is spread over working days and shaped with
    the same two-shift template. The SHAPE is a template; only the daily energy is data.
 """
@@ -39,7 +39,7 @@ class Consumer:
     off_hours: float = 0.0
 
 
-# Ported 1:1 from Karkhana AI lib/energy.ts. All values are stated assumptions (synthetic).
+# Same values as the web app lib/energy.ts. All values are stated assumptions (synthetic).
 CONSUMERS: tuple[Consumer, ...] = (
     Consumer("cnc-01", "CNC-01", "Production", 15, 13, 0.42, 3, 0.18),
     Consumer("cnc-02", "CNC-02", "Production", 15, 12.5, 0.42, 3.5, 0.18),
@@ -52,7 +52,7 @@ CONSUMERS: tuple[Consumer, ...] = (
     Consumer("hvac", "Fans and office AC", "Building", 8, 10, 0.60, 0, 0.0),
 )
 
-# Karkhana's stated savings assumptions for the two operational fixes
+# Stated savings assumptions for the two operational fixes
 LEAK_REDUCTION = 0.70  # share of off-hour compressor load removed by fixing leaks
 IDLE_REDUCTION = 0.50  # share of idle energy removed by auto power-down
 
@@ -67,7 +67,7 @@ RESTART_SURGE = 1.30  # warm-up + compressor refill in the first 15 minutes afte
 def _production_shape(hours: np.ndarray) -> np.ndarray:
     """Relative production intensity across the shift. Breaks dip; the first 15 minutes after
     the shift start and after each break surge, because every machine warms up while the
-    compressor refills the receiver. This is the restart peak Karkhana's demand guard targets;
+    compressor refills the receiver. This is the restart peak the demand guard targets;
     the surge size is a stated assumption."""
     shape = np.where(_shift_mask(hours), 1.0, 0.0)
     breaks = ((10.0, 10, 0.75), (12.5, 30, 0.55), (14.0, 15, 0.75), (18.0, 10, 0.75), (20.5, 30, 0.55))
@@ -104,7 +104,7 @@ def demo_plant_breakdown(efficiency_fixes: bool = False) -> dict:
 
 
 def demo_plant_load(efficiency_fixes: bool = False) -> np.ndarray:
-    """kW at each 15-minute step. Energy per consumer matches the Karkhana model exactly."""
+    """kW at each 15-minute step. Energy per consumer matches the web app model exactly."""
     hours = step_hours()
     in_shift = _shift_mask(hours)
     prod_shape = _production_shape(hours)

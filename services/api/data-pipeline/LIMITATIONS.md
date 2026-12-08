@@ -112,7 +112,7 @@ than hidden because it is exactly the failure mode (false positives from normal 
 this whole project is designed around avoiding — see `CLAUDE.md`. **This is a stopgap, not
 a fix**: the real long-term answer is Phase 3's
 PyTorch autoencoder, which can learn each factory's own seasonal shape instead of applying
-one flat threshold to a raw monthly series — see the Induscope roadmap.
+one flat threshold to a raw monthly series — see the Noonshift roadmap.
 
 ## 8. Per-factory output-scale ranges are illustrative, not sourced
 

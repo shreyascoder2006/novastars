@@ -66,8 +66,8 @@ function dev(requested) {
       process.exit(2);
     }
   }
-  if (names.includes("api") && !existsSync(join(API_DIR, "induscope.db"))) {
-    console.warn("No database found at services/api/backend/induscope.db. Run: node scripts/noonshift.mjs seed\n");
+  if (names.includes("api") && !existsSync(join(API_DIR, "noonshift.db"))) {
+    console.warn("No database found at services/api/backend/noonshift.db. Run: node scripts/noonshift.mjs seed\n");
   }
 
   const width = Math.max(...names.map((n) => n.length));

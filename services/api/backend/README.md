@@ -1,6 +1,6 @@
 # backend
 
-Phase 2 (database) + Phase 4 basics (API) of the Induscope build plan. FastAPI +
+Phase 2 (database) + Phase 4 basics (API) of the Noonshift build plan. FastAPI +
 SQLAlchemy over a 12-table schema, seeded from `data-pipeline/`'s Phase-1 output by
 actually running it through the engine/intelligence code below — nothing in the
 database is hand-typed.
@@ -90,6 +90,4 @@ symbiosis matcher (140 real matches), and the tool-calling Ollama explainer
 (`POST /api/factories/{id}/ask`). The PyTorch anomaly autoencoder was built and
 evaluated but does NOT beat the existing z-score rule — documented and kept out of
 production (see `ml/LIMITATIONS.md`); the z-score rule below is still the real
-in-production anomaly detector, not a placeholder. `ModelRegistry` (lazy-loading
-wrapper for the above) is the one remaining piece — see `[[induscope_build_plan]]`
-memory for the full phase history.
+in-production anomaly detector, not a placeholder. `ModelRegistry` (`ml/registry.py`) loads them lazily.

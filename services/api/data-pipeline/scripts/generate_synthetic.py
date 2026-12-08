@@ -1,5 +1,5 @@
 """
-Induscope data pipeline — synthetic factory generator (Phase 1).
+Noonshift data pipeline — synthetic factory generator (Phase 1).
 
 Produces RAW monthly activity data (fuel/electricity quantities, output tonnage,
 waste tonnage) for 120 factories across the 9 real Gujarat clusters in

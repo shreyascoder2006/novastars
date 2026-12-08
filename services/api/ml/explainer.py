@@ -361,7 +361,7 @@ TOOL_IMPL = {
 }
 
 SYSTEM_PROMPT = (
-    "You are Induscope's explainer for an industrial-emissions dashboard covering "
+    "You are Noonshift's explainer for an industrial-emissions dashboard covering "
     "120 factories across 9 Gujarat industrial clusters. "
     "You have tools that compute REAL numbers from a real database. "
     "NEVER state a CO2e, cost, or payback figure that did not come from a tool "

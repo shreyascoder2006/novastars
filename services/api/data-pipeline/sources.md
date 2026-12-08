@@ -1,4 +1,4 @@
-# Sources — Induscope data pipeline
+# Sources — Noonshift data pipeline
 
 Every figure the product shows traces to one of the rows below, or is explicitly tagged
 `is_placeholder` in the data. This file is the audit trail: what was fetched, on what date,
@@ -112,7 +112,7 @@ Retrieved 2026-09-12 (see per-row dates where a source has multiple versions).
   these sectors in this session. Their existing benchmark values are retained but
   relabeled `documented estimate (cleaner-production audit norms), confidence: medium` —
   not tied to a specific named government publication, matching the honesty discipline the
-  Induscope vision doc requires (never assert a source that isn't real).
+  Noonshift vision doc requires (never assert a source that isn't real).
 - **Confidence tier:** `real` (Textiles, PAT Cycle-1) / `documented estimate, medium`
   (Ceramics, Chemicals, Engineering).
 

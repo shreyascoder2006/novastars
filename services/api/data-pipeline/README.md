@@ -1,6 +1,6 @@
 # data-pipeline
 
-Phase 1 of the Induscope build plan: real sourced data in, a calibrated synthetic dataset out,
+Phase 1 of the Noonshift build plan: real sourced data in, a calibrated synthetic dataset out,
 nothing asserted without a path back to where it came from.
 
 ```
@@ -65,5 +65,4 @@ the frontend — see `LIMITATIONS.md` #5.
 
 Load `clean/*.csv` and `synth/factories_synthetic.json` into the 12-table Postgres schema,
 then run every factory through `backend/app/engine` + `backend/app/intelligence` to produce
-the actual hotspots/benchmarks/root-causes the frontend will eventually read via the API —
-see `[[induscope_build_plan]]` for the full phase sequence.
+the actual hotspots/benchmarks/root-causes the frontend will eventually read via the API.

@@ -272,7 +272,7 @@ class Recommendation(Base):
 
 class SymbiosisMatch(Base):
     """Populated by ml/symbiosis_model.py (Phase 3c) — MiniLM semantic
-    similarity + quantity fit + proximity, weighted 50/25/25 per the Induscope
+    similarity + quantity fit + proximity, weighted 50/25/25 per the Noonshift
     vision doc. The full score breakdown is stored, not just the blend, so
     the API/frontend can show why a match ranked where it did rather than a
     bare number. co2_avoided_tpy is always is_placeholder=True: no sourced

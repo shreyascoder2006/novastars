@@ -75,7 +75,7 @@ python -m ml.anomaly_model
 ## Symbiosis matcher (`symbiosis_model.py`)
 
 Matches one factory's tagged waste stream to another's accepted input — 50% MiniLM
-semantic similarity / 25% quantity fit / 25% haversine proximity, per the Induscope
+semantic similarity / 25% quantity fit / 25% haversine proximity, per the Noonshift
 vision doc's weighting. This was blocked until this phase added real schema: Phase 1/2
 only tracked aggregate hazardous/general waste tonnage, not typed streams, so this
 phase added `WasteStream`/`AcceptedInput` tables, a sourced tag vocabulary
@@ -121,7 +121,7 @@ under a 20 lakh budget"* — by actually calling a real optimizer
 (`backend/app/intelligence/simulator.py`, a new Python port of the frontend's
 what-if simulator) against real database data, not by guessing or template-matching
 keywords. This was an explicit requirement carried over from planning, not part of
-the original Induscope vision doc's explainer scope.
+the original Noonshift vision doc's explainer scope.
 
 ```bash
 cd ..

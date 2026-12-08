@@ -6,7 +6,7 @@ API can pass the label through to the UI:
 * solar: clear-sky irradiance (Meinel/Kasten-Young air mass) on a south-facing tilted plane,
   times a performance ratio and a cloud factor. It is NOT PVGIS or a satellite series.
   The sun-position maths is the NOAA general solar position algorithm, ported from the
-  Karkhana AI solar planner (lib/solar.ts).
+  solar planner (lib/solar.ts).
 * tariff: time-of-day blocks entered by the user. Defaults are demo values, not a tariff order.
 * carbon intensity: the annual mean is the CEA CO2 Baseline Database v19.0 figure
   (0.727 kgCO2/kWh); the hourly SHAPE around that mean is illustrative, because no sourced

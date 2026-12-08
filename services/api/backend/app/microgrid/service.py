@@ -34,7 +34,7 @@ class SimInputs:
     power_factor: float = 0.95
     grid_kg_per_kwh: float = CEA_V19_GRID_KG_PER_KWH
     ci_shape_strength: float = 1.0
-    carbon_shadow_inr_per_kg: float = 0.9  # ~INR 900 per tCO2e, the indicative CCTS price used in Induscope
+    carbon_shadow_inr_per_kg: float = 0.9  # ~INR 900 per tCO2e, the indicative CCTS price used in Noonshift
 
 
 def run(inp: SimInputs) -> dict:

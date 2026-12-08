@@ -46,13 +46,13 @@ def test_solar_is_zero_at_night_and_plausible_by_day():
     assert noon == pv.max() or noon > 0.9 * pv.max()
 
 
-def test_demo_plant_matches_the_karkhana_energy_model():
+def test_demo_plant_matches_the_web_energy_model():
     b = plant.demo_plant_breakdown()
-    # Karkhana's lib/energy.ts gives about 923 kWh/day for these nine consumers
+    # The web app lib/energy.ts gives about 923 kWh/day for these nine consumers
     assert 915 < b["total_kwh"] < 930
     load = plant.demo_plant_load()
     assert load.sum() * DT == pytest.approx(b["total_kwh"], rel=1e-6)
-    # idle 47.3 kWh + leaks 60 kWh of ~923 kWh, the same split Karkhana's energy page shows
+    # idle 47.3 kWh + leaks 60 kWh of ~923 kWh, the same split the energy page shows
     assert b["no_work_share"] == pytest.approx((47.31 + 60.0) / b["total_kwh"], rel=1e-3)
 
 

@@ -2,7 +2,7 @@
 
 Matches one factory's tagged waste stream to another factory's accepted
 input, scored 50% semantic similarity (MiniLM embeddings, compared via FAISS)
-/ 25% quantity fit / 25% proximity — the weighting the Induscope vision doc
+/ 25% quantity fit / 25% proximity — the weighting the Noonshift vision doc
 specifies. Writes results into the SymbiosisMatch table built (empty, by
 design) in Phase 2.
 
